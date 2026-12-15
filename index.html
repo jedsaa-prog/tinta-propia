@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tinta propia</title>
 <meta name="claude:search" content="Taller de escritura asistida que extrae el ADN de escritura en cinco dimensiones lingüísticas, hace un triage del encargo (propósito, tono, extensión, profundidad) y traza un rumbo con pregunta problematizadora y enfoques. Mientras se escribe, una brújula ubica el texto en una escalera de complejidad, lo problematiza y un interlocutor pregunta y sugiere en la voz del autor; corrige con criterios anti-IA, verifica citas APA 7 y arma el producto final. Interfaz con franja granate, hoja de escritura y panel de tutor.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
 <style>
@@ -35,14 +37,18 @@ pre,.scroll{overflow-x:auto}
 <body>
 
 <style>
-header{background:var(--band);color:#fff}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:22px 0 16px}
+header{color:#fff;background:#861327 url(img/cabecera.jpg) no-repeat right center/auto 100%}
+@media(max-width:900px){header{background:linear-gradient(90deg,#861327 35%,rgba(134,19,39,.55)),#861327 url(img/cabecera.jpg) no-repeat right center/auto 100%}}
+.logo{display:block;height:64px;width:auto;margin-bottom:18px}
+@media(max-width:600px){.logo{height:44px}}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:26px 0 22px;min-height:clamp(250px,24vw,320px)}
 .brand{font-size:14px;opacity:.9;margin-bottom:6px}
 .brand b{letter-spacing:.02em}
 header h1{font-size:clamp(34px,5vw,50px);font-weight:700}
 .lema{font-family:Literata,serif;font-style:italic;opacity:.92;margin-top:6px;max-width:60ch}
 .status{display:flex;gap:8px;flex-wrap:wrap}
-.status .chip{border-color:rgba(255,255,255,.4);color:#fff}
+.status .chip{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(94,14,28,.55)}
+.status{align-self:flex-start}
 .dot{width:8px;height:8px;border-radius:50%;background:#ffffff88}
 .dot.on{background:#7dffb4}.dot.off{background:#ff9aa6}
 nav{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory}
@@ -55,7 +61,8 @@ nav a[aria-current=page] span{background:var(--band);color:#fff}
  <div class="wrap">
   <div class="top">
    <div>
-    <div class="brand"><b>uao · CRAI</b> · Ruta de Investigación Asistida por IA</div>
+    <img class="logo" src="img/logo-uao-crai-blanco.png" alt="uao · CRAI, Centro de Recursos para el Aprendizaje y la Investigación" width="232" height="64">
+    <div class="brand">Ruta de Investigación Asistida por IA · RIAA</div>
     <h1>Tinta propia</h1>
     <p class="lema">Para que su trabajo quede serio, no para que se lo hagan. La herramienta pregunta, revisa y verifica; el texto es suyo.</p>
    </div>
