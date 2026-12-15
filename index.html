@@ -305,6 +305,7 @@ main.wrap{padding-top:32px;padding-bottom:60px}
 .rules div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
 .rules div:first-child{font-weight:700;font-size:13px;color:var(--mute)}
 .ticl{display:grid;gap:8px;font-size:15px}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--band);color:#fff;font-weight:700;text-decoration:none}
 .ticl div{border-left:3px solid var(--warn);padding-left:10px}
 .stack3{display:grid;gap:12px}
 </style>
@@ -325,6 +326,11 @@ main.wrap{padding-top:32px;padding-bottom:60px}
   <div class="stack3">
    <div class="box"><h3 style="margin-bottom:12px">Termómetro de voz</h3><div class="meter" id="meter"><span class="note">Escriba al menos 120 palabras y extraiga su ADN para comparar.</span></div></div>
    <div class="box"><h3 style="margin-bottom:12px">Uniones por revisar</h3><div class="ticl" id="frg"><span class="note">Ningún párrafo arranca como respuesta suelta.</span></div></div>
+   <div class="box ext"><h3 style="margin-bottom:8px">Verificación externa de IA</h3>
+    <p style="margin:0 0 10px;font-size:15px">Si su docente o una revista usa detectores, puede revisar el texto en el detector de SciSpace. Copie el texto y péguelo allá.</p>
+    <div class="row"><button id="bCopySS">Copiar mi texto</button><a class="btnlink" href="https://scispace.com/ai-detector" target="_blank" rel="noopener">Abrir el detector de SciSpace</a></div>
+    <p class="note" style="margin:10px 0 0">Ningún detector da certezas: entrega probabilidades, falla más en español y en textos cortos, y no distingue un texto propio corregido con IA de uno generado por IA. Úselo como una señal más, no como veredicto.</p>
+   </div>
    <div class="box"><h3 style="margin-bottom:12px">Rasgos de IA en su texto</h3><div class="ticl" id="ticl"><span class="note">Sin rasgos detectados.</span></div></div>
   </div>
   <div class="stack3" id="sugs"><div class="empty">Las propuestas aparecerán aquí. Lo que está bien escrito se deja como está.</div></div>
@@ -545,11 +551,11 @@ function frags(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).fil
 let sample=null,mcp=null,dls=null,webOK=false,busy=false;
 const stat=(id,on,txt)=>{$('#st'+id).className='dot '+(on===null?'':on?'on':'off');$('#st'+id+'t').textContent=txt};
 if(window.claude&&claude.use){
- claude.use('sample').then(async s=>{sample=s;stat('C',!!s,s?'Claude: listo':'Claude: no disponible');if(s&&s.limits){try{webOK=!!(await s.limits()).webSearch}catch(e){}}});
+ claude.use('sample').then(async s=>{sample=s;stat('C',!!s,s?'Claude: listo':'Claude: inicie sesión en claude.ai');if(s&&s.limits){try{webOK=!!(await s.limits()).webSearch}catch(e){}}});
  claude.use('mcp').then(async m=>{mcp=m;if(!m){stat('S',false,'Scite: no disponible aquí');return}
   try{const l=await m.listTools('Scite');const sv=l.servers[0];stat('S',sv&&sv.tools.length?(sv.authStatus==='needs_reauth'?false:true):false,!sv?'Scite: no conectado':sv.authStatus==='needs_reauth'?'Scite: reconectar':'Scite: disponible')}catch(e){stat('S',null,'Scite: se confirma al usarlo')}});
  claude.use('downloads').then(d=>{dls=d;if(d)$('#bDl').hidden=false});
-}else{stat('C',false,'Claude: abra la página en claude.ai');stat('S',false,'Scite: no disponible')}
+}else{stat('C',false,'Claude: inicie sesión en claude.ai');stat('S',false,'Scite: no disponible')}
 const aiMsg=e=>({not_granted:'Esta vista no tiene permiso para usar Claude. Ábrala en claude.ai.',rate_limited:'Se alcanzó el límite de uso; espere un momento y vuelva a intentarlo.',no_sample:'Claude no está disponible en esta vista. Abra la página dentro de claude.ai.'}[e&&e.code]||'No se obtuvo respuesta ('+((e&&(e.code||e.message))||'error')+'). Intente de nuevo.');
 function parseJ(s){const a=s.indexOf('{'),b=s.lastIndexOf('}');return JSON.parse(s.slice(a,b+1))}
 async function ai(prompt,o={}){
@@ -809,6 +815,7 @@ $('#bIntNo').onclick=()=>{$('#integ').hidden=true};
 $('#ticN').onclick=()=>{location.hash='corregir'};
 async function copy(txt,b){try{await navigator.clipboard.writeText(txt);if(b){const o=b.textContent;b.textContent='Copiado';setTimeout(()=>b.textContent=o,1400)}}catch(e){if(b)b.textContent='Seleccione y copie a mano'}}
 $('#bCopyDoc').onclick=e=>copy(doc.value,e.currentTarget);
+$('#bCopySS').onclick=e=>{copy(doc.value,e.currentTarget);log('Verificación externa','Texto copiado para el detector de SciSpace')};
 $('#bDl').onclick=async()=>{if(!dls)return;try{await dls.save({filename:'mi-texto-tinta-propia.txt',data:new Blob([doc.value],{type:'text/plain'})});log('Descarga','Texto descargado')}catch(e){}};
 function renderLive(){const L=S.live||[];
  $('#live').innerHTML=L.length?L.map((s,i)=>s.tipo==='arranque'?`<div class="lv"><span class="tag">Arranque en su voz</span><p class="frag">«${esc(s.texto)}…»</p>${s.st?'<span class="note">Usado en su respuesta</span>':`<div class="row"><button data-lu="${i}">Usar en mi respuesta</button></div>`}</div>`
@@ -924,10 +931,12 @@ $('#bArt').onclick=async()=>{
    return resCard({cls:bad?'b-bad':'b-ok',badge:bad||'Verificado con Scite',text:r.text,extra:p.printedDoi?`<span class="note">El DOI impreso (${esc(p.printedDoi)}) no corresponde; se usó ${esc(d)}.</span>`:'',note:(p.contrastingEvidence?'Hay trabajos posteriores con evidencia en contra; léalos antes de apoyarse en este. ':'')+(r.cita?'Cita en el texto: '+r.cita:''),add:k})}).join('')||'<p class="note">Scite no devolvió resultados.</p>';
   log('Verificación Scite',ok.length+' de '+P.length+' verificadas')
  }catch(e){
-  $('#mCit').textContent=mcpMsg(e)+(sample?' Puede verificar cada referencia con Claude y búsqueda web:':'');
-  if(sample)$('#cres').innerHTML=lines.map((l,i)=>`<div class="res"><span>${esc(l)}</span><div class="row"><button data-wv="${i}">Verificar con búsqueda web</button></div></div>`).join('');
-  $('#cres').querySelectorAll('[data-wv]').forEach(btn=>btn.onclick=async()=>{const l=lines[+btn.dataset.wv];hold(btn,true,'Buscando…');
-   try{const r=await webVerify('articulo',{referencia:l});btn.closest('.res').outerHTML=webCard(r,'articulo')}catch(x){btn.textContent=aiMsg(x)}})
+  if(!sample){$('#mCit').textContent=(mcp?mcpMsg(e):'Scite no está disponible en esta vista.')+' Para verificar con búsqueda web, abra la página con su sesión de claude.ai.';hold(b,false);return}
+  $('#mCit').textContent=(mcp?mcpMsg(e)+' ':'')+'Verificando con Claude y búsqueda web en catálogos y bases académicas.';
+  const L2=lines.slice(0,10);$('#cres').innerHTML=L2.map((l,i)=>`<div class="res" id="wv${i}"><span>${esc(l)}</span><span class="note">En cola…</span></div>`).join('')+(lines.length>10?'<p class="note">Se verifican las primeras 10; envíe el resto después.</p>':'');
+  for(let i=0;i<L2.length;i++){b.textContent='Verificando '+(i+1)+' de '+L2.length+'…';const el=$('#wv'+i);el.querySelector('.note').textContent='Buscando…';
+   try{const r=await webVerify('articulo',{referencia:L2[i]});el.outerHTML=webCard(r,'articulo')}catch(x){el.querySelector('.note').textContent=aiMsg(x);if(x&&x.code==='rate_limited')break}}
+  log('Verificación web',L2.length+' referencias')
  }
  hold(b,false)};
 function webCard(r,kind){
