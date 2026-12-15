@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinta propia</title>
+<meta name="claude:search" content="Taller de escritura asistida que extrae el ADN de escritura en cinco dimensiones lingüísticas, hace un triage del encargo (propósito, tono, extensión, profundidad) y traza un rumbo con pregunta problematizadora y enfoques. Mientras se escribe, una brújula ubica el texto en una escalera de complejidad, lo problematiza y un interlocutor pregunta y sugiere en la voz del autor; corrige con criterios anti-IA, verifica citas APA 7 y arma el producto final. Interfaz con franja granate, hoja de escritura y panel de tutor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141113);--ink:light-dark(#1d1517,#f2eaec);--mute:light-dark(#6b5d61,#b3a5a9);--line:light-dark(#e6dcdf,#3a2f33);--soft:light-dark(#f7f1f2,#1f191b);--band:light-dark(#8a1428,#5e0e1c);--gr:light-dark(#8a1428,#f07a8c);--red:#ff051e;--ok:light-dark(#1f6b4a,#7fd1a8);--warn:light-dark(#9a4a00,#ffb469)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+button.pri{background:var(--band);color:#fff;border-color:var(--band);font-weight:700}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;width:100%}
+textarea{resize:vertical}
+label{font-size:14px;color:var(--mute);display:block;margin:0 0 4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.note{font-size:13px;color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--soft);margin-top:10px}
+.msg:empty{display:none}
+pre,.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:22px 0 16px}
+.brand{font-size:14px;opacity:.9;margin-bottom:6px}
+.brand b{letter-spacing:.02em}
+header h1{font-size:clamp(34px,5vw,50px);font-weight:700}
+.lema{font-family:Literata,serif;font-style:italic;opacity:.92;margin-top:6px;max-width:60ch}
+.status{display:flex;gap:8px;flex-wrap:wrap}
+.status .chip{border-color:rgba(255,255,255,.4);color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff88}
+.dot.on{background:#7dffb4}.dot.off{background:#ff9aa6}
+nav{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;min-height:44px;display:flex;gap:8px;align-items:center;scroll-snap-align:start}
+nav a span{font-size:12px;background:rgba(255,255,255,.18);border-radius:99px;width:22px;height:22px;display:inline-grid;place-items:center}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a[aria-current=page] span{background:var(--band);color:#fff}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <div class="brand"><b>uao · CRAI</b> · Ruta de Investigación Asistida por IA</div>
+    <h1>Tinta propia</h1>
+    <p class="lema">Para que su trabajo quede serio, no para que se lo hagan. La herramienta pregunta, revisa y verifica; el texto es suyo.</p>
+   </div>
+   <div class="status">
+    <span class="chip"><i class="dot" id="stC"></i><span id="stCt">Claude: comprobando</span></span>
+    <span class="chip"><i class="dot" id="stS"></i><span id="stSt">Scite: comprobando</span></span>
+   </div>
+  </div>
+  <nav aria-label="Pasos">
+   <a href="#adn" data-v="adn"><span>1</span>Mi ADN</a>
+   <a href="#escribir" data-v="escribir"><span>2</span>Escribir</a>
+   <a href="#corregir" data-v="corregir"><span>3</span>Corregir</a>
+   <a href="#citas" data-v="citas"><span>4</span>Citas APA 7</a>
+   <a href="#final" data-v="final"><span>5</span>Producto final</a>
+   <a href="#registro" data-v="registro"><span>6</span>Registro</a>
+  </nav>
+ </div>
+</header>
+
+<style>
+main.wrap{padding-top:32px;padding-bottom:60px}
+.view{display:none}.view.on{display:block}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:flex-end;margin-bottom:20px}
+.head p{margin:8px 0 0;color:var(--mute);max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:14px;padding:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);background:var(--soft);padding:12px;border-radius:10px;margin:12px 0}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px}
+.dims{display:grid;gap:14px}
+.dim{border:1px solid var(--line);border-radius:14px;padding:16px;border-top:6px solid var(--band)}
+.dim h3{display:flex;gap:10px;align-items:baseline}
+.dim h3 i{font-style:normal;font-size:13px;color:#fff;background:var(--band);border-radius:99px;width:24px;height:24px;display:inline-grid;place-items:center;flex:none}
+.met{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.met div{background:var(--soft);border-radius:10px;padding:8px 10px}
+.met b{display:block;font-size:20px}
+.met small{color:var(--mute);font-size:13px}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+@media(max-width:600px){.gm{grid-template-columns:minmax(0,1fr)}}
+.gm h4{margin:0 0 6px;font-size:14px}
+.gm ul{margin:0;padding-left:18px;font-size:15px}
+.gm li{margin-bottom:6px}
+.gm q{color:var(--mute);font-family:Literata,serif;font-size:14px}
+.modo{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.modo legend{font-size:14px;color:var(--mute);margin-bottom:6px;padding:0}
+.modo label{display:flex;gap:8px;align-items:center;margin:0;color:var(--ink);font-size:15px;min-height:44px}
+.modo input{width:20px;height:20px}
+.sam{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px;display:grid;gap:8px}
+.sam select{width:auto;flex:1}
+.sam .x{min-height:36px;font-size:14px}
+.up{cursor:pointer;margin:0;color:var(--ink);min-height:44px;padding:0 14px}
+.ptab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.ptab th,.ptab td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:start}
+.ptab td+td,.ptab th+th{text-align:end}
+.alc{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--gr);margin-bottom:10px}
+.gene h4{color:var(--ok)}.mut h4{color:var(--red)}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:28px;color:var(--mute);text-align:center}
+.sum{font-family:Literata,serif;font-size:19px;line-height:1.45;margin:0 0 14px}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-adn">
+ <div class="head">
+  <div><h2>Primero, su ADN de escritura</h2>
+  <p>Traiga textos que haya escrito usted sin ayuda de IA, idealmente de dos o más tipos: un trabajo académico, un correo, un ensayo, una crónica. Así el ADN separa lo que es suyo de lo que pide cada género. Si solo tiene textos académicos, también sirve. Mínimo 300 palabras; lo ideal son 600 o más.</p></div>
+ </div>
+ <div class="cols">
+  <div class="box">
+   <fieldset class="modo"><legend>¿Qué textos tiene?</legend>
+    <label><input type="radio" name="modo" value="varios"> Varios tipos de texto</label>
+    <label><input type="radio" name="modo" value="academico"> Solo textos académicos</label>
+   </fieldset>
+   <div class="steps" id="cov"></div>
+   <div id="sams"></div>
+   <div class="row" style="margin-top:10px;justify-content:space-between">
+    <span class="note" id="sampN"></span>
+    <span class="row"><button id="bAddS">Agregar muestra</button><label class="chip up">Importar .pdf, .docx o .txt<input type="file" id="file" accept=".pdf,.docx,.txt,.md" multiple hidden></label></span>
+   </div>
+   <p class="note">De los PDF y Word se quitan los números de página y la lista de referencias, que no son su prosa. Un PDF escaneado como imagen no se puede leer.</p>
+   <div class="consent"><input type="checkbox" id="cons"><label for="cons" style="margin:0;color:inherit;font-size:14px">Autorizo que mis textos se procesen con Claude para extraer mi perfil, conforme a la Ley 1581 de 2012 y la política de tratamiento de datos de la UAO. El perfil queda guardado solo en este navegador. Evito incluir números de documento, teléfonos o datos de terceros.</label></div>
+   <div class="row">
+    <button class="pri" id="bAdn">Extraer mi ADN</button>
+    <button id="bDemo">Probar con un texto de ejemplo</button>
+   </div>
+   <div class="msg" id="mAdn" role="status"></div>
+  </div>
+  <div id="prof"><div class="empty">Aquí aparecerá su ficha de genoma: cinco dimensiones, cada una con sus genes dominantes (rasgos que se conservan) y sus mutaciones (debilidades que se reparan).</div></div>
+ </div>
+</section>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.tool{grid-template-columns:minmax(0,1fr)}}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+@media(max-width:700px){.setup{grid-template-columns:minmax(0,1fr)}}
+.paper{border:1px solid var(--line);border-radius:14px;background:light-dark(#fff,#1a1517);box-shadow:0 1px 0 var(--line)}
+.paper textarea{border:0;border-radius:14px 14px 0 0;min-height:56vh;padding:28px clamp(18px,4vw,44px);font:18px/1.75 Literata,Georgia,serif;background:transparent}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 14px;font-size:14px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.steps .chip.done{background:var(--band);color:#fff;border-color:var(--band)}
+.steps .chip.now{border-color:var(--red);border-width:2px}
+.inter{position:sticky;top:12px;display:grid;gap:12px}
+.qcard{background:var(--band);color:#fff;border-radius:14px;padding:18px}
+.qcard small{opacity:.85;font-size:13px}
+.qtext{font-family:Literata,serif;font-size:22px;line-height:1.35;margin:8px 0 6px}
+.qwhy{font-size:14px;opacity:.88;margin:0}
+.qcard textarea{background:rgba(255,255,255,.96);color:#1d1517;border:0;margin-top:12px}
+.qcard .row button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.qcard .row button.pri{background:#fff;color:var(--band);border-color:#fff}
+.hist{max-height:300px;overflow:auto;font-size:14px;display:grid;gap:8px}
+.hist div{border-left:3px solid var(--line);padding-left:10px}
+.hist div.a{border-color:var(--band)}
+.sw{display:flex;gap:8px;align-items:center;font-size:14px}
+.sw input{width:22px;height:22px}
+.live{border-color:var(--band);border-width:2px}
+#live{display:grid;gap:12px}
+.lv{border-left:3px solid var(--band);padding:2px 0 2px 12px;display:grid;gap:6px}
+.lv .tag{font-size:12px;font-weight:700;color:var(--gr)}
+.lv .frag{font-family:Literata,serif;font-size:17px;margin:0}
+.lv .del{text-decoration:line-through;text-decoration-color:var(--red);color:var(--mute)}
+.lv .ins{background:light-dark(#fbe9ec,#3a1a21);border-radius:4px;padding:0 3px}
+.ichg{font-size:13px;opacity:.92;margin:8px 0 0;padding-left:18px}
+.iw{font-size:13px;font-weight:700;color:#ffd39a;margin:6px 0 0}
+.iw:empty,.ichg:empty{display:none}
+.qcard #integT{font-family:Literata,serif;font-size:17px;line-height:1.6}
+.tri{margin-bottom:14px}
+.tri .setup{margin-bottom:12px}
+.rumbo{border-top:1px solid var(--line);margin-top:14px;padding-top:14px;display:grid;gap:14px}
+.rg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:800px){.rg{grid-template-columns:minmax(0,1fr)}}
+.rumbo small{display:block;font-size:12px;font-weight:700;color:var(--gr);margin-bottom:4px}
+.rumbo p{margin:0 0 12px}.rumbo ul{margin:0 0 8px;padding-left:18px}
+.rq{font-family:Literata,serif;font-size:21px;line-height:1.35}
+.enf{display:grid;gap:8px}
+.enf button{text-align:left;padding:10px 12px;display:grid;gap:2px;height:auto}
+.enf button span{font-size:15px}.enf button em{font-size:13px;color:var(--mute)}
+.enf button[aria-pressed=true]{border:2px solid var(--band);background:var(--soft)}
+.alr li{color:var(--warn)}
+.steps .chip small{color:inherit;opacity:.75}
+.extb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.extb .bar{height:8px}
+.extb i.ok{background:var(--ok)}.extb i.over{background:var(--warn)}
+.brj{border-color:var(--ink);border-width:2px}
+.ladder{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.ladder li{font-size:12px;text-align:center;padding:8px 2px;border-radius:8px;background:var(--soft);color:var(--mute);border:2px solid transparent}
+.ladder li.on{background:var(--band);color:#fff}
+.ladder li.meta{border-color:var(--red)}
+.desv{color:var(--warn);font-weight:700;font-size:14px;margin:6px 0 0}.desv:empty{display:none}
+#brjP{display:grid;gap:10px;margin-top:10px}
+.pb{border-left:3px solid var(--ink);padding-left:10px;display:grid;gap:4px}
+.pb .tag{font-size:12px;font-weight:700;color:var(--gr)}
+.pb q{font-family:Literata,serif;font-size:14px;color:var(--mute)}
+.pb p{margin:0;font-size:15px}
+.pb button{justify-self:start;min-height:36px;font-size:14px}
+.tic{color:var(--warn);font-weight:700;background:none;border:0;padding:0 4px;min-height:32px;text-decoration:underline}
+</style>
+<section class="view" id="v-escribir">
+ <div class="head">
+  <div><h2>La página no está en blanco: tiene preguntas</h2>
+  <p>Primero haga el triage y trace el rumbo. Luego escriba lo que salga: la Brújula lee su texto, lo problematiza y le muestra cómo subir de nivel. Cuando haga una pausa, el interlocutor le hace una pregunta y le sugiere arranques y reparaciones hechos con su propio ADN. Al llevar su respuesta a la hoja, la herramienta la integra como prosa con sus mismas palabras: completa la oración y la enlaza con lo anterior, sin agregar ideas. Usted revisa y decide.</p></div>
+ </div>
+ <div class="box tri">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Triage: qué necesita escribir</h3><button id="bTriT" hidden>Editar triage</button></div>
+  <div class="setup" id="triF">
+   <div><label for="gen">Tipo de texto</label><select id="gen"></select></div>
+   <div><label for="pur">¿Sobre qué quiere escribir?</label><input id="pur" placeholder="Ej.: resultados de Tu Break Cultural en 2026"></div>
+   <div><label for="rdr">¿Quién lo va a leer?</label><input id="rdr" placeholder="Ej.: la dirección del CRAI"></div>
+   <div><label for="tProp">Propósito</label><select id="tProp"><option>Argumentar una postura</option><option>Informar o explicar</option><option>Reportar resultados o una gestión</option><option>Solicitar o reclamar</option><option>Narrar una experiencia</option><option>Reflexionar</option><option>Persuadir o convencer</option><option>Crear (literario)</option></select></div>
+   <div><label for="tEnc">Encargo y contexto</label><input id="tEnc" placeholder="Ej.: informe semestral; convocatoria de VOCES; tarea de un curso"></div>
+   <div><label for="tTono">Tono</label><select id="tTono"><option>Académico formal</option><option>Institucional</option><option>Crítico y reflexivo</option><option>Cercano y personal</option><option>Narrativo periodístico</option><option>Literario o lírico</option><option>Respetuoso y firme</option></select></div>
+   <div><label for="tExt">Extensión</label><select id="tExt"><option value="150">150 palabras · media página</option><option value="300">300 palabras · 1 página</option><option value="600" selected>600 palabras · 2 páginas</option><option value="1000">1000 palabras · 3 a 4 páginas</option><option value="1500">1500 palabras · 5 páginas</option><option value="2500">2500 palabras · 8 a 9 páginas</option><option value="4000">4000 palabras · 13 a 14 páginas</option><option value="6000">6000 palabras · 20 páginas</option></select></div>
+   <div><label for="tPart">Punto de partida</label><select id="tPart"><option>Solo una idea vaga</option><option>Tengo una idea clara</option><option>Tengo datos, notas o lecturas</option><option>Tengo un borrador</option></select></div>
+   <div><label for="tProf">Profundidad que pide el encargo</label><select id="tProf"><option value="2">Descriptiva</option><option value="3">Analítica</option><option value="4" selected>Crítica</option><option value="5">Propositiva</option></select></div>
+   <div style="grid-column:1/-1"><label for="tReq">Requisitos: rúbrica, norma, fecha de entrega, autores obligatorios</label><textarea id="tReq" rows="2"></textarea></div>
+  </div>
+  <div class="row" id="triB"><button class="pri" id="bRumbo">Trazar rumbo</button><span class="note" id="mRumbo">Páginas calculadas a doble espacio en Arial 11.</span></div>
+  <div id="rumbo"></div>
+ </div>
+ <div class="steps" id="steps"></div>
+ <p class="note" id="gtip"></p>
+ <div class="tool">
+  <div class="paper">
+   <textarea id="doc" aria-label="Su texto" placeholder="Empiece por cualquier parte. Una frase torpe vale más que una hoja vacía."></textarea>
+   <div class="extb"><div class="bar"><i id="extI"></i></div><span id="extT"></span></div>
+   <div class="pbar"><span id="wc">0 palabras</span><span>Rasgos de IA: <button class="tic" id="ticN">0</button></span><span class="row"><button id="bCopyDoc">Copiar</button><a href="#final"><button class="pri" tabindex="-1">Producto final</button></a><button id="bDl" hidden>Descargar .txt</button></span></div>
+  </div>
+  <aside class="inter">
+   <div class="qcard" aria-live="polite">
+    <small id="qstage">Interlocutor</small>
+    <p class="qtext" id="qtext">Haga el triage, trace el rumbo y pulse «Primera pregunta». También puede empezar a escribir: la Brújula lo leerá.</p>
+    <p class="qwhy" id="qwhy"></p>
+    <textarea id="ans" rows="4" placeholder="Responda como se lo diría a un amigo. Sin pulir."></textarea>
+    <div class="row" style="margin-top:10px">
+     <button class="pri" id="bIns">Llevar al texto</button>
+     <button id="bAsk">Primera pregunta</button>
+     <button id="bStuck">Estoy bloqueado</button>
+    </div>
+    <div id="integ" hidden>
+     <small style="display:block;margin-top:16px">Así quedaría en su texto. Puede editarlo antes de llevarlo.</small>
+     <textarea id="integT" rows="7"></textarea>
+     <ul class="ichg" id="integC"></ul>
+     <p class="iw" id="integW"></p>
+     <div class="row" style="margin-top:10px"><button class="pri" id="bIntOk">Llevar esta versión</button><button id="bIntRaw">Mi respuesta tal cual</button><button id="bIntNo">Volver</button></div>
+    </div>
+   </div>
+   <div class="box brj">
+    <div class="row" style="justify-content:space-between"><h3>Brújula</h3><span class="note" id="brjL"></span></div>
+    <ol class="ladder" id="ladder"></ol>
+    <p id="brjR" style="margin:10px 0 0"></p>
+    <p class="desv" id="brjD"></p>
+    <div id="brjP"></div>
+   </div>
+   <div class="box live">
+    <h3 style="margin-bottom:10px">Sugerencias desde su ADN</h3>
+    <div id="live"></div>
+   </div>
+   <div class="box">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Preguntas</h3><span class="row"><label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="auto" checked> En tiempo real</label><label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="integOn" checked> Integrar con mi ADN</label></span></div>
+    <div class="hist" id="hist"><span class="note">Aún no hay preguntas.</span></div>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<style>
+.sug{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}
+.sug.done{opacity:.55}
+.sug .tag{font-size:12px;font-weight:700;color:var(--gr)}
+.del{text-decoration:line-through;text-decoration-color:var(--red);color:var(--mute)}
+.ins{background:light-dark(#fbe9ec,#3a1a21);border-radius:4px;padding:0 3px}
+.frag{font-family:Literata,serif;font-size:17px}
+.warnb{font-size:13px;color:var(--warn);font-weight:700}
+.meter{display:grid;gap:10px}
+.mrow{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--band)}
+.rules{display:grid;gap:0;font-size:15px}
+.rules div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rules div:first-child{font-weight:700;font-size:13px;color:var(--mute)}
+.ticl{display:grid;gap:8px;font-size:15px}
+.ticl div{border-left:3px solid var(--warn);padding-left:10px}
+.stack3{display:grid;gap:12px}
+</style>
+<section class="view" id="v-corregir">
+ <div class="head">
+  <div><h2>Corrección con su ADN, no con el de la máquina</h2>
+  <p>La herramienta revisa el texto de la hoja y propone cambios mínimos, uno por uno, explicados. Usted acepta o rechaza cada uno. Si una propuesta suena a IA, se lo advierte.</p></div>
+  <div class="row">
+   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fM" checked> Mutaciones de mi ADN</label>
+   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fN" checked> Norma y ortotipografía</label>
+   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fK" checked> Cohesión y fragmentos</label>
+   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fC"> Claridad</label>
+   <button class="pri" id="bRev">Revisar mi texto</button>
+  </div>
+ </div>
+ <div class="msg" id="mRev" role="status"></div>
+ <div class="cols" style="margin-top:14px">
+  <div class="stack3">
+   <div class="box"><h3 style="margin-bottom:12px">Termómetro de voz</h3><div class="meter" id="meter"><span class="note">Escriba al menos 120 palabras y extraiga su ADN para comparar.</span></div></div>
+   <div class="box"><h3 style="margin-bottom:12px">Uniones por revisar</h3><div class="ticl" id="frg"><span class="note">Ningún párrafo arranca como respuesta suelta.</span></div></div>
+   <div class="box"><h3 style="margin-bottom:12px">Rasgos de IA en su texto</h3><div class="ticl" id="ticl"><span class="note">Sin rasgos detectados.</span></div></div>
+  </div>
+  <div class="stack3" id="sugs"><div class="empty">Las propuestas aparecerán aquí. Lo que está bien escrito se deja como está.</div></div>
+ </div>
+ <details class="box" style="margin-top:24px">
+  <summary style="cursor:pointer;font-weight:700;min-height:32px">Por qué esta corrección es anti-IA</summary>
+  <div class="rules" style="margin-top:10px">
+   <div><span>Lo que suele hacer la IA al corregir</span><span>Lo que hace Tinta propia</span></div>
+   <div><span>Reescribe párrafos enteros y deja todos los textos parecidos entre sí.</span><span>Cambia solo el fragmento con problema y conserva su léxico, incluso el regional.</span></div>
+   <div><span>Empuja la postura hacia la neutralidad y suaviza las afirmaciones.</span><span>Mantiene la fuerza de cada afirmación: un «es» no se vuelve «podría ser».</span></div>
+   <div><span>Iguala la longitud de las oraciones.</span><span>Respeta su ritmo: si usted alterna largas y cortas, se queda así.</span></div>
+   <div><span>Agrega conectores de manual: «asimismo», «cabe destacar», «en definitiva».</span><span>No añade conectores que usted no usa ni datos, ejemplos u opiniones.</span></div>
+   <div><span>Infla la importancia: «juega un papel fundamental», «marca un hito».</span><span>Pide el hecho concreto en lugar del adjetivo.</span></div>
+   <div><span>Cierra con moraleja, tríadas y contrastes del tipo «no se trata de X, sino de Y».</span><span>Termina en su último punto real.</span></div>
+   <div><span>Pasa a voz pasiva o impersonal lo que usted dice en activa.</span><span>Deja visible quién hace qué.</span></div>
+  </div>
+  <p class="note">Base: Padmakumar y He (2024), <a href="https://arxiv.org/abs/2309.05196">reducción de diversidad al coescribir con IA</a>; Sourati et al. (2025), <a href="https://arxiv.org/abs/2502.11266">homogeneización del lenguaje tras los LLM</a>; <a href="https://arxiv.org/abs/2603.18161">estudio de 2026</a> sobre ensayos que se vuelven neutrales al revisarlos con IA; guía de Wikipedia <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI writing</a>.</p>
+ </details>
+</section>
+
+<style>
+.ctabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.ctabs button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.f2{grid-template-columns:minmax(0,1fr)}}
+.ref{padding-left:2em;text-indent:-2em;font-family:Literata,serif;font-size:16px;margin:0 0 12px}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;margin-top:10px}
+.badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;display:inline-block}
+.b-ok{background:light-dark(#e3f4ec,#183a2b);color:var(--ok)}
+.b-no{background:light-dark(#fff1e0,#3d2a14);color:var(--warn)}
+.b-bad{background:var(--red);color:#fff}
+.src a{font-size:13px;display:inline-block;margin-right:10px}
+</style>
+<section class="view" id="v-citas">
+ <div class="head">
+  <div><h2>Citas en APA 7, verificadas antes de citarlas</h2>
+  <p>Los artículos se comprueban con Scite: existencia, DOI correcto, retractaciones y revistas depredadoras. Los libros impresos se contrastan con la página legal del ejemplar y con catálogos bibliográficos.</p></div>
+  <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="useY" checked> «y» entre autores (APA en español)</label>
+ </div>
+ <div class="cols">
+  <div class="box">
+   <div class="ctabs" role="group" aria-label="Tipo de fuente">
+    <button data-c="art" aria-pressed="true">Artículo o DOI</button>
+    <button data-c="lib" aria-pressed="false">Libro impreso</button>
+   </div>
+   <div id="c-art">
+    <label for="artIn">Una referencia o DOI por línea (máximo 20)</label>
+    <textarea id="artIn" rows="6" placeholder="10.1038/s41586-020-2649-2&#10;Padmakumar, V., & He, H. (2024). Does writing with language models reduce content diversity?"></textarea>
+    <div class="row" style="margin-top:10px"><button class="pri" id="bArt">Verificar y formatear</button></div>
+   </div>
+   <div id="c-lib" hidden>
+    <p class="note" style="margin-top:0">Tome los datos de la página legal del libro (reverso de la portada), no de la cubierta.</p>
+    <div class="f2">
+     <div style="grid-column:1/-1"><label for="lAu">Autores: «Apellido, Nombre», uno por línea</label><textarea id="lAu" rows="2" placeholder="García Márquez, Gabriel"></textarea></div>
+     <div style="grid-column:1/-1"><label for="lTi">Título y subtítulo</label><input id="lTi" placeholder="Cien años de soledad"></div>
+     <div><label for="lYr">Año de esta edición</label><input id="lYr" inputmode="numeric" placeholder="2007"></div>
+     <div><label for="lEd">Edición (si no es la 1.ª)</label><input id="lEd" inputmode="numeric" placeholder="2"></div>
+     <div><label for="lPu">Editorial</label><input id="lPu" placeholder="Alfaguara"></div>
+     <div><label for="lIs">ISBN</label><input id="lIs" placeholder="978-958-..."></div>
+     <div style="grid-column:1/-1"><label for="lDo">DOI o URL (solo si existe)</label><input id="lDo"></div>
+    </div>
+    <p class="note" id="isbnM"></p>
+    <div class="row"><button class="pri" id="bLib">Verificar en catálogos</button><button id="bLibAdd">Formatear sin verificar</button></div>
+   </div>
+   <div class="msg" id="mCit" role="status"></div>
+   <div id="cres"></div>
+  </div>
+  <div class="box">
+   <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Referencias</h3><span class="row"><button id="bCopyRef">Copiar lista</button><button id="bClrRef">Vaciar</button></span></div>
+   <div id="refs"><span class="note">La lista se ordena alfabéticamente con sangría francesa.</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.log{display:grid;gap:6px;font-size:14px;max-height:420px;overflow:auto}
+.log div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
+.decl{font-family:Literata,serif;font-size:17px;background:var(--soft);border-radius:12px;padding:16px;margin:0 0 12px}
+</style>
+<style>
+.fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;align-items:start}
+@media(max-width:900px){.fin{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;gap:12px}
+.chk{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px;font-size:15px}
+.chk li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:start}
+.chk li>span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff;background:var(--ok)}
+.chk li.no>span{background:var(--warn)}
+.chk a{font-size:14px;color:var(--gr)}
+.sheet{background:#fff;color:#000;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.18);padding:clamp(22px,6vw,64px);max-height:80vh;overflow:auto}
+.sheet p{font-size:15px!important}
+</style>
+<section class="view" id="v-final">
+ <div class="head">
+  <div><h2>Su texto, listo para entregar</h2>
+  <p>La herramienta arma el documento según el tipo de texto: portada y referencias en APA 7 para lo académico, encabezado y firma para cartas y derechos de petición. Revise la lista, complete los datos y descárguelo.</p></div>
+ </div>
+ <div class="fin">
+  <div class="box">
+   <div class="fields">
+    <div data-g="academico ensayo cuento poema cronica"><label for="fTit">Título</label><input id="fTit"></div>
+    <div><label for="fAut">Nombre de quien escribe y firma</label><input id="fAut"></div>
+    <div data-g="academico ensayo"><label for="fCur">Curso, docente o institución</label><input id="fCur" placeholder="Comunicación Social · Universidad Autónoma de Occidente"></div>
+    <div data-g="carta formal peticion"><label for="fCity">Ciudad y fecha</label><input id="fCity"></div>
+    <div data-g="formal peticion"><label for="fDest">Destinatario: nombre, cargo y entidad (una línea cada uno)</label><textarea id="fDest" rows="3"></textarea></div>
+    <div data-g="formal peticion"><label for="fAsu">Asunto</label><input id="fAsu"></div>
+    <div data-g="formal peticion"><label for="fAnx">Anexos, uno por línea</label><textarea id="fAnx" rows="2"></textarea></div>
+    <label class="sw" data-g="academico ensayo cronica" style="margin:0;color:var(--ink)"><input type="checkbox" id="fRef"> Incluir la lista de referencias</label>
+    <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fDecl"> Incluir la declaración de uso de IA al final</label>
+   </div>
+   <h3 style="margin-top:20px">Antes de entregar</h3>
+   <ul class="chk" id="chk"></ul>
+   <div class="row">
+    <button class="pri" id="bFinCopy">Copiar con formato</button>
+    <button id="bFinDoc" hidden>Descargar para Word (.doc)</button>
+    <button id="bFinTxt" hidden>Descargar .txt</button>
+   </div>
+   <p class="note" id="mFin">Pegue en Word o Google Docs: se conservan cursivas, sangrías y el interlineado.</p>
+  </div>
+  <div class="sheet" id="prev" aria-label="Vista previa del documento"></div>
+ </div>
+</section>
+
+<section class="view" id="v-registro">
+ <div class="head">
+  <div><h2>Registro de autoría</h2>
+  <p>Todo lo que la IA preguntó, propuso y verificó, y lo que usted decidió. Sirve para declarar el uso de IA con honestidad ante un docente o una revista.</p></div>
+  <button id="bReset">Borrar todo lo guardado</button>
+ </div>
+ <div class="cols">
+  <div class="box"><h3 style="margin-bottom:12px">Declaración de uso de IA</h3><p class="decl" id="decl"></p><button id="bCopyDecl">Copiar declaración</button></div>
+  <div class="box"><h3 style="margin-bottom:12px">Bitácora</h3><div class="log" id="log"><span class="note">Sin actividad todavía.</span></div></div>
+ </div>
+ <p class="note" style="margin-top:20px">Tinta propia es un desarrollo del servicio RIAA del CRAI de la Universidad Autónoma de Occidente. Sus textos, su perfil y su bitácora se guardan solo en este navegador.</p>
+</section>
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ital=s=>esc(s).replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const KEY='tintaPropia.v1';
+let S={profile:null,samples:'',consent:false,doc:'',genre:'ensayo',purpose:'',reader:'',covered:[],qs:[],refs:[],log:[],sugs:[],live:[],tri:{},rumbo:null,enfoque:null,brj:null,fin:{tit:'',aut:'',cur:'',city:'',dest:'',asu:'',anx:'',ref:true,decl:false}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={...S,...o,fin:{...S.fin,...(o.fin||{})}}}catch(e){}
+let tSave;const save=()=>{clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
+const now=()=>{const d=new Date();return d.toLocaleDateString('es-CO',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})};
+const log=(tipo,det)=>{S.log.push({t:now(),tipo,det:String(det).slice(0,220)});save();renderLog()};
+
+/* ---------- géneros ---------- */
+const G={
+ academico:{n:'Texto académico (artículo, informe, ponencia)',p:[['problema','Problema y pregunta'],['contexto','Contexto y antecedentes'],['tesis','Objetivo o tesis'],['metodo','Método o enfoque'],['hallazgos','Hallazgos o argumentos'],['discusion','Diálogo con autores'],['cierre','Conclusión y alcance']],tip:'Cada idea ajena necesita su cita en APA 7: búsquela en la pestaña 4.'},
+ ensayo:{n:'Ensayo',p:[['inquietud','Inquietud de partida'],['tesis','Tesis'],['argumento','Argumentos'],['evidencia','Evidencia o ejemplo'],['contra','Contraargumento'],['respuesta','Respuesta'],['cierre','Cierre abierto']],tip:'Un ensayo es una opinión defendida: la herramienta le preguntará qué piensa, no qué dicen todos.'},
+ carta:{n:'Carta personal',p:[['destinatario','A quién y por qué ahora'],['motivo','Lo que quiere decir'],['recuerdo','Un hecho o recuerdo concreto'],['pedido','Lo que espera o propone'],['despedida','Despedida']],tip:''},
+ formal:{n:'Carta formal',p:[['destinatario','Destinatario y cargo'],['asunto','Asunto en una línea'],['contexto','Antecedentes'],['solicitud','Solicitud o información central'],['soporte','Soportes o anexos'],['cierre','Cierre y datos de contacto']],tip:'Vaya al punto en el primer párrafo.'},
+ peticion:{n:'Derecho de petición',p:[['autoridad','Autoridad o entidad destinataria'],['peticionario','Datos del peticionario'],['objeto','Objeto de la petición'],['hechos','Hechos'],['razones','Razones y fundamento'],['anexos','Relación de documentos'],['notificacion','Notificación y firma']],tip:'Artículo 23 de la Constitución y Ley 1755 de 2015 (art. 16). Plazo general de respuesta: 15 días hábiles; 10 para documentos e información; 30 para consultas. Mientras trabaja con la IA escriba [CÉDULA] y [DIRECCIÓN] en lugar de sus datos reales.'},
+ cuento:{n:'Cuento o microrrelato',p:[['personaje','Personaje y deseo'],['mundo','Lugar y atmósfera'],['conflicto','Conflicto'],['giro','Giro o tensión'],['final','Final']],tip:''},
+ poema:{n:'Poema',p:[['imagen','Imagen inicial'],['emocion','Emoción sin nombrarla'],['sonido','Ritmo y sonido'],['quiebre','Quiebre o vuelta'],['cierre','Último verso']],tip:'La herramienta no le sugerirá versos: le preguntará por lo que vio, oyó y sintió.'},
+ cronica:{n:'Crónica',p:[['escena','Escena de apertura'],['personajes','Personajes y voces'],['datos','Datos verificados'],['contexto','Contexto'],['mirada','Mirada del cronista'],['cierre','Cierre']],tip:''}
+};
+$('#gen').innerHTML=Object.entries(G).map(([k,g])=>`<option value="${k}">${esc(g.n)}</option>`).join('');
+
+/* ---------- métricas locales ---------- */
+const CONN=['además','asimismo','sin embargo','no obstante','por lo tanto','por tanto','así que','es decir','en efecto','por otro lado','por otra parte','en cambio','aunque','pues','porque','ya que','dado que','de hecho','incluso','en conclusión','en definitiva','en resumen','por ejemplo','o sea','entonces','mientras','lo anterior','de este modo','también','finalmente','por último','cabe destacar'];
+const STOP=new Set('el la los las un una unos unas de del al a en y o u que se su sus es por con para no lo le les me mi te tu nos como más pero sí si ya ha han fue ser era son esto esta este estos estas eso esa ese hay muy sin sobre entre cuando donde también porque todo toda todos todas otro otra'.split(' '));
+const W=t=>t.match(/[\p{L}\p{N}]+(?:['’-]\p{L}+)*/gu)||[];
+const SENT=t=>t.split(/(?<=[.!?…])\s+|\n+/).map(s=>s.trim()).filter(s=>W(s).length);
+const T=(p,f='giu')=>new RegExp('(?<![\\p{L}])(?:'+p+')(?![\\p{L}])',f);
+const r1=n=>Math.round(n*10)/10;
+function stats(t){
+ const w=W(t),N=w.length,lw=w.map(x=>x.toLowerCase()),ss=SENT(t),L=ss.map(s=>W(s).length),ns=L.length||1;
+ const mean=L.reduce((a,b)=>a+b,0)/ns,sd=Math.sqrt(L.reduce((a,b)=>a+(b-mean)**2,0)/ns);
+ const win=Math.min(100,N);let m=0,c=0;if(N){for(let i=0;i+win<=N;i+=10){m+=new Set(lw.slice(i,i+win)).size/win;c++}}
+ const k=n=>N?r1(n*1000/N):0,cnt=re=>(t.match(re)||[]).length;
+ const conns=CONN.map(x=>[x,cnt(T(x))]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ const ger=lw.filter(x=>x.length>5&&/(ando|iendo|yendo)$/.test(x)&&!['cuando','comando','fernando','orlando','armando','rolando','blando'].includes(x)).length;
+ const gram=(n,min)=>{const h={};for(let i=0;i+n<=lw.length;i++){const g=lw.slice(i,i+n);if(g.every(x=>STOP.has(x))||/\d/.test(g.join('')))continue;const s=g.join(' ');h[s]=(h[s]||0)+1}return Object.entries(h).filter(x=>x[1]>=min)};
+ const ng=[...gram(3,2),...gram(2,3)].sort((a,b)=>b[1]*b[0].length-a[1]*a[0].length).slice(0,6);
+ const st={};ss.forEach(s=>{const a=W(s).slice(0,2).join(' ').toLowerCase();if(a)st[a]=(st[a]||0)+1});
+ const starts=Object.entries(st).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const par=t.split(/\n\s*\n/).filter(p=>W(p).length);
+ const q=cnt(/[«»]/g)?'angulares « »':cnt(/[“”]/g)?'inglesas “ ”':cnt(/"/g)?'rectas " "':'no usa';
+ return {N,mean:r1(mean),sd:r1(sd),longP:Math.round(L.filter(x=>x>35).length*100/ns),mattr:Math.round((c?m/c:0)*100),wl:r1(N?lw.join('').length/N:0),
+  longW:Math.round(lw.filter(x=>x.length>=7).length*100/(N||1)),ger:k(ger),comma:k(cnt(/,/g)),semi:k(cnt(/;/g)),colon:k(cnt(/:/g)),paren:k(cnt(/\(/g)),dash:k(cnt(/—|–| - /g)),q,
+  qOpen:Math.max(0,cnt(/\?/g)-cnt(/¿/g))+Math.max(0,cnt(/!/g)-cnt(/¡/g)),conns:conns.slice(0,5),connR:k(conns.reduce((a,b)=>a+b[1],0)),
+  first:k(cnt(T('yo|me|mi|mis|mí|conmigo|nosotros|nosotras|nos|nuestro|nuestra|nuestros|nuestras'))),ques:k(cnt(/\?/g)),parW:Math.round(N/(par.length||1)),ng,starts};
+}
+
+/* ---------- detector de rasgos de IA ---------- */
+const TICS=[
+ {n:'Apertura de manual',re:T('en (?:el|la|nuestra|nuestro) (?:mundo|era|sociedad|época|contexto) (?:actual|de hoy|digital|globalizad[oa]|contemporáne[oa]|moderno)'),fix:'Empiece por su primera idea concreta.'},
+ {n:'Anuncio del texto',re:T('en (?:este|el presente) (?:ensayo|artículo|texto|trabajo|escrito|documento),? (?:se )?(?:explora|analiza|aborda|examina|presenta)\\p{L}*'),fix:'Diga la tesis en lugar de anunciarla.'},
+ {n:'Relleno de énfasis',re:T('(?:cabe|vale la pena) (?:destacar|mencionar|señalar|resaltar|subrayar|recalcar)|es (?:importante|fundamental|crucial|esencial|clave|necesario) (?:destacar|señalar|mencionar|resaltar|subrayar|tener en cuenta|recalcar)'),fix:'Borre la fórmula y deje la idea.'},
+ {n:'Importancia inflada',re:T('(?:juega|desempeña|cumple) un (?:papel|rol) (?:fundamental|crucial|clave|esencial|vital|primordial|determinante|importante)|(?:es|constituye|representa) un (?:testimonio|reflejo) de|marca un (?:antes y un después|hito)'),fix:'Diga qué hace exactamente, con un hecho.'},
+ {n:'Marco de contraste',re:/no se trata (?:solo |solamente |simplemente )?de [^.;]{1,90}?,? sino (?:de|que)/giu,fix:'Afirme directamente la segunda parte.'},
+ {n:'Pregunta que se responde sola',re:/¿[^?]{3,90}\?\s*(?:La respuesta|Sencillo|Simple|Muy simple|Porque)/gu,fix:'Afirme la respuesta como oración.'},
+ {n:'Matizadores apilados',re:T('(?:podría|puede|pueden|podrían) (?:potencialmente|posiblemente|eventualmente)|(?:quizás|tal vez) (?:podría|pueda)'),fix:'Deje un solo matiz.'},
+ {n:'Marcas de Markdown',re:/\*\*[^*\n]+\*\*|^#{1,4}\s/gmu,fix:'Quite negritas y almohadillas: el texto va en prosa.'},
+ {n:'«No solo… sino también»',re:/no (?:solo|sólo|solamente) [^.;]{1,80}? sino (?:que )?también/giu,fix:'Úsela solo si corrige una expectativa real.',cl:1},
+ {n:'Cierre recapitulador',re:T('en (?:definitiva|resumen|conclusión|síntesis|última instancia)|a fin de cuentas|en pocas palabras'),fix:'Termine en su último punto, sin moraleja.',cl:1},
+ {n:'Certeza de relleno',re:T('sin (?:lugar a )?dudas?(?: alguna)?|indudablemente'),fix:'Si es cierto, el dato lo demuestra.',cl:1},
+ {n:'Abanico genérico',re:T('(?:un|una) (?:amplio|amplia|vasto|vasta|gran) (?:abanico|gama|variedad|espectro|sinfín)'),fix:'Nombre los elementos concretos.',cl:1},
+ {n:'Conector en cabeza',re:/(?:^|[.!?]\s+)(?:Además|Asimismo|Por otro lado|Por otra parte|De igual (?:manera|forma)|Del mismo modo|Adicionalmente|En este sentido)(?![\p{L}])/gmu,fix:'Si la relación ya es clara, quite el conector.',cl:1},
+ {n:'Léxico comodín',re:T('potenci(?:ar|a|an)|foment(?:ar|a|an)|abord(?:ar|a|an)|adentr(?:arse|amos)|sinergias?|panorama|holístic[oa]s?|robust[oa]s?|transformador(?:a|es|as)?|innovador(?:a|es|as)?|empoder\\p{L}*|tapiz|crucial(?:es)?|primordial(?:es)?|resiliencia'),fix:'Cambie por la palabra exacta que usted usaría.',cl:1},
+ {n:'Fórmula de correo',re:T('espero que (?:este (?:mensaje|correo) (?:le |te )?encuentre bien|se encuentre bien|te encuentres bien)|no dude en (?:contactar\\p{L}*|comunicar\\p{L}*|escribir\\p{L}*)'),fix:'Abra con el asunto y cierre con lo que necesita.',cl:1}
+];
+function scan(t){
+ const out=TICS.map(x=>({...x,hits:t.match(x.re)||[]})).filter(x=>x.hits.length);
+ const n=W(t).length,d=(t.match(/—/g)||[]).length;
+ if(d>=3&&d*1000/(n||1)>6)out.push({n:'Exceso de rayas',hits:Array(d).fill('—'),fix:'Use coma, dos puntos o paréntesis según el caso.'});
+ const clN=out.filter(x=>x.cl).reduce((a,b)=>a+b.hits.length,0),cluster=clN>=3;
+ out.forEach(x=>x.flag=!x.cl||cluster);
+ return {list:out,count:out.filter(x=>x.flag).reduce((a,b)=>a+b.hits.length,0)};
+}
+
+function frags(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).filter(x=>/^(?:Que|Porque|Poder|Haber|Para que|El hecho de que|Lo de que)(?![\p{L}])/u.test(x)).map(x=>x.split(/(?<=[.!?…])\s/)[0].slice(0,120).replace(/[.…]+$/,''))}
+/* ---------- Claude y conectores ---------- */
+let sample=null,mcp=null,dls=null,webOK=false,busy=false;
+const stat=(id,on,txt)=>{$('#st'+id).className='dot '+(on===null?'':on?'on':'off');$('#st'+id+'t').textContent=txt};
+if(window.claude&&claude.use){
+ claude.use('sample').then(async s=>{sample=s;stat('C',!!s,s?'Claude: listo':'Claude: no disponible');if(s&&s.limits){try{webOK=!!(await s.limits()).webSearch}catch(e){}}});
+ claude.use('mcp').then(async m=>{mcp=m;if(!m){stat('S',false,'Scite: no disponible aquí');return}
+  try{const l=await m.listTools('Scite');const sv=l.servers[0];stat('S',sv&&sv.tools.length?(sv.authStatus==='needs_reauth'?false:true):false,!sv?'Scite: no conectado':sv.authStatus==='needs_reauth'?'Scite: reconectar':'Scite: disponible')}catch(e){stat('S',null,'Scite: se confirma al usarlo')}});
+ claude.use('downloads').then(d=>{dls=d;if(d)$('#bDl').hidden=false});
+}else{stat('C',false,'Claude: abra la página en claude.ai');stat('S',false,'Scite: no disponible')}
+const aiMsg=e=>({not_granted:'Esta vista no tiene permiso para usar Claude. Ábrala en claude.ai.',rate_limited:'Se alcanzó el límite de uso; espere un momento y vuelva a intentarlo.',no_sample:'Claude no está disponible en esta vista. Abra la página dentro de claude.ai.'}[e&&e.code]||'No se obtuvo respuesta ('+((e&&(e.code||e.message))||'error')+'). Intente de nuevo.');
+function parseJ(s){const a=s.indexOf('{'),b=s.lastIndexOf('}');return JSON.parse(s.slice(a,b+1))}
+async function ai(prompt,o={}){
+ if(!sample)throw{code:'no_sample'};
+ const opts={modelTier:o.tier||'default'};if(o.web&&webOK)opts.webSearch=true;
+ if(sample.json){const v=await sample.json(prompt,opts);return typeof v==='string'?parseJ(v):v}
+ return parseJ((await sample(prompt,opts)).text);
+}
+const hold=(b,on,txt)=>{b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=txt}else if(b.dataset.t)b.textContent=b.dataset.t};
+
+const ANTI=['PRINCIPIOS ANTI-IA (obligatorios):',
+'1. Intervención mínima: cambie solo el fragmento con problema; nunca reescriba párrafos completos.',
+'2. No añada nada: ni datos, ni ejemplos, ni opiniones, ni sentimientos, ni conectores que el autor no usa.',
+'3. Conserve la fuerza y la postura del autor: no neutralice, no suavice, no convierta afirmaciones en "podría".',
+'4. Conserve el ritmo: no iguale la longitud de las oraciones.',
+'5. Conserve el léxico propio, regional o técnico del autor; no lo cambie por sinónimos genéricos.',
+'6. Prohibido introducir: "cabe destacar", "es importante señalar", "juega un papel fundamental", "no solo… sino también", "no se trata de… sino de", "en definitiva", "asimismo" o "además" en cabeza de oración, rayas donde el autor usa comas, tríadas de adjetivos, cierres moralizantes, preguntas que se responden solas, negritas.',
+'7. No esconda al actor: no pase a pasiva o "se" impersonal lo que el autor dice en activa.',
+'8. Lo correcto se deja como está.'].join('\n');
+const profTxt=()=>{const p=S.profile;if(!p||!p.ai)return 'No hay perfil de ADN: corrija solo por norma y claridad.';
+ return 'ADN DEL AUTOR\nResumen: '+p.ai.resumen+'\n'+((p.ai.estables||[]).length?'Rasgos estables en todos sus tipos de texto (prioridad al conservar): '+p.ai.estables.join('; ')+'\n':'')+((p.ai.por_tipo||[]).length?'Cómo cambia según el género: '+p.ai.por_tipo.map(x=>x.tipo+': '+x.rasgo).join('; ')+'\n':'')+(p.alcance&&p.alcance!=='varios'?'Alcance: el perfil viene solo de textos de tipo '+(p.tipos||[])[0]+'; en otros géneros conserve los rasgos estables y ajuste el registro al género sin forzar los rasgos propios de ese tipo.\n':'')+p.ai.dimensiones.map(d=>'- '+d.nombre+': '+d.rasgo+'\n  Genes que se conservan: '+(d.genes||[]).map(g=>g.rasgo).join('; ')+'\n  Mutaciones que se reparan: '+(d.mutaciones||[]).map(g=>g.rasgo+' → '+g.reparacion).join('; ')).join('\n')+'\nFórmulas propias: '+(p.ai.formulas||[]).join('; ')+'\nMétricas: '+p.m.mean+' palabras por oración (desv. '+p.m.sd+'), variedad léxica '+p.m.mattr+'%, comas '+p.m.comma+'/1000.'};
+
+/* ---------- vistas ---------- */
+const VIEWS=['adn','escribir','corregir','citas','final','registro'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(S.profile?'escribir':'adn');
+ $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+ if(v==='corregir'){renderMeter();renderTics()}if(v==='registro')renderDecl();if(v==='final')syncFinal()}
+addEventListener('hashchange',route);
+
+/* ---------- 1. ADN ---------- */
+const DIMS=[['lexico','Léxico'],['sintaxis','Sintaxis'],['puntuacion','Puntuación y ortotipografía'],['discurso','Discurso y retórica'],['identidad','Marcadores de identidad']];
+const metOf=(id,m)=>({
+ lexico:[['Variedad léxica (MATTR)',m.mattr+'%'],['Palabras de 7+ letras',m.longW+'%'],['Letras por palabra',m.wl]],
+ sintaxis:[['Palabras por oración',m.mean],['Variación del ritmo',m.sd],['Oraciones de +35 palabras',m.longP+'%'],['Gerundios por 1000',m.ger]],
+ puntuacion:[['Comas por 1000',m.comma],['Punto y coma',m.semi],['Dos puntos',m.colon],['Paréntesis',m.paren],['Rayas y guiones',m.dash],['Comillas',m.q],['¿? ¡! sin apertura',m.qOpen]],
+ discurso:[['Conectores',m.conns.map(x=>x[0]).join(', ')||'pocos'],['Conectores por 1000',m.connR],['Primera persona por 1000',m.first],['Palabras por párrafo',m.parW]],
+ identidad:[['Expresiones recurrentes',m.ng.map(x=>'«'+x[0]+'»').join(', ')||'ninguna repetida'],['Arranques frecuentes',m.starts.map(x=>'«'+x[0]+'…»').join(', ')||'variados']]
+}[id]);
+function renderProf(){
+ const p=S.profile;if(!p){return}
+ const ad=p.ai?Object.fromEntries(p.ai.dimensiones.map(d=>[d.id,d])):{};
+ const alc={varios:'ADN completo · '+(p.tipos||[]).length+' tipos de texto',academico:'ADN académico · solo textos académicos',un_tipo:'ADN de un solo tipo de texto'}[p.alcance]||'';
+ $('#prof').innerHTML=(alc?`<span class="alc">${esc(alc)}</span>`:'')+(p.ai?`<p class="sum">${esc(p.ai.resumen)}</p>`:`<p class="msg">Métricas calculadas en su navegador. La interpretación de Claude no está disponible en esta vista.</p>`)+
+ `<div class="dims">${DIMS.map(([id,n],i)=>{const d=ad[id]||{};return `<article class="dim"><h3><i>${i+1}</i>${esc(n)}</h3>
+  ${d.rasgo?`<p style="margin:8px 0 0">${esc(d.rasgo)}</p>`:''}
+  <div class="met">${metOf(id,p.m).map(x=>`<div><b>${esc(x[1])}</b><small>${esc(x[0])}</small></div>`).join('')}</div>
+  ${p.ai?`<div class="gm"><div class="gene"><h4>Genes dominantes · se conservan</h4><ul>${(d.genes||[]).map(g=>`<li>${esc(g.rasgo)}${g.evidencia?` <q>${esc(g.evidencia)}</q>`:''}</li>`).join('')||'<li>—</li>'}</ul></div>
+  <div class="mut"><h4>Mutaciones · se reparan</h4><ul>${(d.mutaciones||[]).map(g=>`<li>${esc(g.rasgo)}${g.evidencia?` <q>${esc(g.evidencia)}</q>`:''}${g.reparacion?`<br><span class="note">${esc(g.reparacion)}</span>`:''}</li>`).join('')||'<li>—</li>'}</ul></div></div>`:''}
+ </article>`}).join('')}</div>
+ ${p.ai&&((p.ai.estables||[]).length||(p.ai.por_tipo||[]).length||p.ai.nota_alcance)?`<div class="box" style="margin-top:14px"><h3>Lo estable y lo que cambia con el género</h3>${(p.ai.estables||[]).length?`<p style="margin:8px 0 4px"><b>Rasgos estables, su ADN más firme:</b></p><ul style="margin:0;padding-left:18px">${p.ai.estables.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(p.ai.por_tipo||[]).length?`<p style="margin:10px 0 4px"><b>Según el tipo de texto:</b></p><ul style="margin:0;padding-left:18px">${p.ai.por_tipo.map(x=>`<li><b>${esc(String(x.tipo||'').split(' (')[0])}:</b> ${esc(x.rasgo)}</li>`).join('')}</ul>`:''}${p.ai.nota_alcance?`<p class="note" style="margin:10px 0 0">${esc(p.ai.nota_alcance)}</p>`:''}</div>`:''}
+ ${(p.porTipo||[]).length>1?`<div class="box scroll" style="margin-top:14px"><h3>Sus métricas por tipo de texto</h3><table class="ptab"><thead><tr><th>Tipo</th><th>Palabras</th><th>Palabras por oración</th><th>Variedad léxica</th><th>Comas /1000</th><th>1.ª persona /1000</th></tr></thead><tbody>${p.porTipo.map(t=>`<tr><td>${esc(t.tipo.split(' (')[0])}</td><td>${t.N}</td><td>${t.mean}</td><td>${t.mattr}%</td><td>${t.comma}</td><td>${t.first}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${p.ai&&p.ai.formulas&&p.ai.formulas.length?`<div class="box" style="margin-top:14px"><h3>Su huella</h3><p style="margin:8px 0 0">${p.ai.formulas.map(f=>'«'+esc(f)+'»').join(' · ')}</p></div>`:''}
+ <div class="row" style="margin-top:14px"><a href="#escribir"><button class="pri">Empezar a escribir con este ADN</button></a><button id="bCopyProf">Copiar ficha</button></div>`;
+ $('#bCopyProf').onclick=()=>copy(profTxt(),$('#bCopyProf'));
+}
+const DEMO='Siempre he creído que uno no elige los libros, que los libros lo eligen a uno, y que esa elección ocurre en los lugares menos pensados: en la fila del banco, en un bus que se demora más de la cuenta, en la sala de espera de un médico que nunca llega a tiempo. A mí me pasó en el MIO, entre Chiminangos y la Universidad, con un libro de crónicas que alguien había dejado olvidado en la silla.\n\nLo abrí por aburrimiento. Lo seguí por terquedad. Y lo terminé porque, de alguna manera que todavía no sé explicar bien, las historias de ese señor se parecían a las de mi barrio, a las de mi abuela, a las que uno oye en la tienda de la esquina cuando nadie cree que está escuchando.\n\nDesde entonces leo en los buses. No porque sea más productivo, que no lo es, sino porque el ruido de la ciudad me obliga a meterme más adentro del libro, como quien se tapa con la cobija cuando afuera llueve. Lo anterior no significa que todo el mundo deba leer así; significa que cada quien tiene su lugar, y que encontrarlo es la mitad del trabajo.\n\nHay gente que me pregunta cómo hago para concentrarme. La verdad es que no me concentro: me distraigo hacia adentro.';
+const TIPOS=['Académico (artículo, tesis, ponencia)','Ensayo u opinión','Informe o documento institucional','Correo o carta','Narrativo o literario','Reflexivo o personal (diario, crónica, blog)','Otro'];
+const ACAD=TIPOS[0];
+if(!Array.isArray(S.sams)){S.sams=S.samples&&S.samples.trim()?[{tipo:'',texto:S.samples.trim(),src:'pegado'}]:[{tipo:'',texto:'',src:''}]}
+if(!S.modo)S.modo='varios';
+function renderSams(){const solo=S.modo==='academico';
+ $('#sams').innerHTML=S.sams.map((s,i)=>`<div class="sam"><div class="row"><select data-st="${i}" aria-label="Tipo de texto de la muestra ${i+1}" ${solo?'disabled':''}><option value="">Elija el tipo de texto</option>${TIPOS.map(t=>`<option ${(solo?ACAD:s.tipo)===t?'selected':''}>${esc(t)}</option>`).join('')}</select><span class="note">${W(s.texto).length} palabras${s.src&&s.src!=='pegado'?' · '+esc(s.src):''}</span><button class="x" data-sx="${i}" aria-label="Quitar muestra ${i+1}">Quitar</button></div><textarea data-sv="${i}" rows="6" placeholder="Pegue aquí un texto suyo completo, escrito sin ayuda de IA.">${esc(s.texto)}</textarea></div>`).join('');
+ renderCov()}
+function samTipo(s){return S.modo==='academico'?ACAD:s.tipo}
+function renderCov(){const ok=S.sams.filter(s=>W(s.texto).length>=80),tipos=[...new Set(ok.map(samTipo).filter(Boolean))],n=ok.reduce((a,s)=>a+W(s.texto).length,0);
+ $('#cov').innerHTML=(S.modo==='academico'?[ACAD]:TIPOS.slice(0,6)).map(t=>`<span class="chip ${tipos.includes(t)?'done':''}">${tipos.includes(t)?'✓ ':''}${esc(t.split(' (')[0])}</span>`).join('');
+ $('#sampN').textContent=n+' palabras útiles en '+ok.length+(ok.length===1?' muestra':' muestras')+' · '+tipos.length+(tipos.length===1?' tipo':' tipos')+' de texto'+(S.modo==='varios'&&tipos.length<2?' · faltan tipos distintos':'')}
+$('#sams').oninput=e=>{const i=e.target.dataset.sv;if(i==null)return;S.sams[+i].texto=e.target.value;e.target.previousElementSibling.querySelector('.note').textContent=W(e.target.value).length+' palabras';renderCov();save()};
+$('#sams').onchange=e=>{const i=e.target.dataset.st;if(i==null)return;S.sams[+i].tipo=e.target.value;renderCov();save()};
+$('#sams').onclick=e=>{const i=e.target.dataset.sx;if(i==null)return;S.sams.splice(+i,1);if(!S.sams.length)S.sams.push({tipo:'',texto:'',src:''});renderSams();save()};
+$('#bAddS').onclick=()=>{S.sams.push({tipo:'',texto:'',src:''});renderSams();save();const t=$$('#sams textarea');t[t.length-1].focus()};
+$$('input[name=modo]').forEach(r=>{r.checked=r.value===S.modo;r.onchange=()=>{S.modo=r.value;renderSams();save()}});
+$('#cons').checked=S.consent;
+$('#cons').onchange=()=>{S.consent=$('#cons').checked;save()};
+const loadJS=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+async function pdfText(f){
+ if(!window.pdfjsLib){await loadJS(PDFJS+'pdf.worker.min.js');await loadJS(PDFJS+'pdf.min.js')}
+ const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;let out=[];
+ for(let i=1;i<=Math.min(pdf.numPages,60);i++){const c=await (await pdf.getPage(i)).getTextContent();let line='',lines=[],y=null;
+  c.items.forEach(it=>{const yy=Math.round(it.transform[5]);if(y!==null&&Math.abs(yy-y)>2){lines.push(line);line=''}line+=it.str;y=yy;if(it.hasEOL){lines.push(line);line='';y=null}});lines.push(line);out.push(lines.join('\n'))}
+ return out.join('\n')}
+function limpiar(t){let x=t.replace(/\r/g,'').replace(/(\p{L})-\n(\p{L})/gu,'$1$2').split('\n').filter(l=>!/^\s*(?:\d{1,4}|página \d+(?: de \d+)?|page \d+)\s*$/i.test(l)).join('\n');
+ const m=[...x.matchAll(/^\s*(?:referencias(?: bibliográficas)?|bibliografía|references|obras citadas|lista de referencias)\s*$/gim)].pop();
+ if(m&&m.index>x.length*.55)x=x.slice(0,m.index);
+ return x.replace(/([^\n.:;!?»”"])\n(?=[\p{Ll}(«“"])/gu,'$1 ').replace(/\n{3,}/g,'\n\n').trim()}
+$('#file').onchange=async e=>{const msgs=[];
+ for(const f of e.target.files){let t='';$('#mAdn').textContent='Leyendo '+f.name+'…';
+  try{if(/\.pdf$/i.test(f.name)){t=limpiar(await pdfText(f));if(W(t).length<30){msgs.push(f.name+' no tiene texto seleccionable (parece escaneado). Copie el texto o use otra versión.');continue}}
+   else if(/\.docx$/i.test(f.name)){if(!window.mammoth)await loadJS('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js');t=limpiar((await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value)}
+   else t=await f.text()}
+  catch(x){msgs.push('No se pudo leer '+f.name+'. Copie y pegue el texto.');continue}
+  const empty=S.sams.findIndex(s=>!s.texto.trim());const s={tipo:S.modo==='academico'?ACAD:'',texto:t.trim(),src:f.name};
+  if(empty>=0)S.sams[empty]=s;else S.sams.push(s);msgs.push(f.name+': '+W(t).length+' palabras'+(S.modo==='varios'?'. Indique de qué tipo es.':'.'))}
+ renderSams();save();$('#mAdn').textContent=msgs.join(' ');e.target.value=''};
+const DEMO2='La lectura en voz alta, en el contexto de los clubes universitarios, ha sido abordada como una práctica de mediación que excede la transmisión de contenidos. En este trabajo se analizan las sesiones del primer semestre de 2026, en las que participaron estudiantes de distintos programas, con el fin de identificar qué condiciones favorecen la permanencia de los asistentes. Lo anterior supone una pregunta metodológica: ¿cómo medir la permanencia sin reducirla al número de asistentes por sesión? Para responderla se tomó como unidad de análisis la recurrencia, es decir, la asistencia de una misma persona a tres o más sesiones consecutivas. Los resultados muestran que la recurrencia aumenta cuando la sesión combina un texto breve, una pregunta abierta y un producto colectivo, y que disminuye cuando la lectura previa es extensa. Esto va más allá de una preferencia de formato: indica que la permanencia depende de que el asistente perciba que su lectura, por mínima que sea, tiene un lugar en la conversación.';
+$('#bDemo').onclick=()=>{S.modo='varios';$$('input[name=modo]').forEach(r=>r.checked=r.value==='varios');S.sams=[{tipo:'Reflexivo o personal (diario, crónica, blog)',texto:DEMO,src:'ejemplo'},{tipo:ACAD,texto:DEMO2,src:'ejemplo'}];renderSams();save();$('#mAdn').textContent='Dos textos de ejemplo cargados, escritos para esta demostración: uno reflexivo y uno académico. Marque la autorización y pulse «Extraer mi ADN».'};
+let soloOk=false;
+$('#bAdn').onclick=async()=>{const b=$('#bAdn');
+ const ok=S.sams.filter(s=>W(s.texto).length>=80),n=ok.reduce((a,s)=>a+W(s.texto).length,0),tipos=[...new Set(ok.map(samTipo).filter(Boolean))];
+ if(ok.some(s=>!samTipo(s))){$('#mAdn').textContent='Indique el tipo de texto de cada muestra.';return}
+ if(n<300){$('#mAdn').textContent='Necesito al menos 300 palabras útiles (cada muestra cuenta desde 80 palabras). Lo ideal son 600 o más.';return}
+ if(S.modo==='varios'&&tipos.length<2&&!soloOk){soloOk=true;$('#mAdn').textContent='Solo hay textos de un tipo ('+tipos[0].split(' (')[0]+'). Con varios tipos el ADN separa lo que es suyo de lo que pide cada género. Agregue otro tipo de texto o pulse otra vez «Extraer mi ADN» para seguir con este perfil.';return}
+ if(!S.consent){$('#mAdn').textContent='Marque la autorización de tratamiento de datos para continuar.';return}
+ soloOk=false;
+ const all=ok.map(s=>s.texto).join('\n\n'),m=stats(all),porTipo=tipos.map(t=>{const tx=ok.filter(s=>samTipo(s)===t).map(s=>s.texto).join('\n\n'),st=stats(tx);return {tipo:t,N:st.N,mean:st.mean,sd:st.sd,mattr:st.mattr,comma:st.comma,first:st.first,connR:st.connR}});
+ const alcance=tipos.length>=2?'varios':tipos[0]===ACAD?'academico':'un_tipo';
+ S.profile={m,ai:null,at:now(),tipos,porTipo,alcance};renderProf();save();
+ if(!sample){$('#mAdn').textContent=aiMsg({code:'no_sample'});return}
+ hold(b,true,'Leyendo su escritura…');$('#mAdn').textContent='';
+ const per=Math.floor(16000/ok.length);
+ const prompt=['Usted es lingüista y editor del servicio RIAA del CRAI UAO. Extraiga el ADN de escritura del autor de estas muestras en español, en cinco dimensiones: lexico, sintaxis, puntuacion (puntuación y ortotipografía), discurso (discurso y retórica) e identidad (marcadores de identidad: giros, muletillas, fórmulas propias).',
+ alcance==='varios'?'Las muestras son de tipos distintos ('+tipos.join('; ')+'). Compárelas: el ADN verdadero son los rasgos que se mantienen en todos los tipos ("estables"); lo que cambia según el género va en "por_tipo". Base los genes sobre todo en los rasgos estables.':'Todas las muestras son de un solo tipo ('+tipos[0]+'). Advierta en "nota_alcance" qué rasgos podrían deberse al género y no al autor; deje "por_tipo" con ese único tipo.',
+ 'Reglas: describa rasgos observables con evidencia literal de menos de 15 palabras copiada de las muestras, sin tomarla de citas de otros autores. No juzgue si el texto fue generado o corregido con IA. "genes" = rasgos valiosos que una corrección debe conservar. "mutaciones" = debilidades recurrentes (errores normativos, vicios, ambigüedades, repeticiones) con una reparación concreta en una línea. Máximo 3 genes y 3 mutaciones por dimensión. Si una dimensión no tiene mutaciones claras, deje la lista vacía. Escriba en español, trato de usted, sin adornos.',
+ 'Métricas de todas las muestras: '+JSON.stringify(m),'Métricas por tipo: '+JSON.stringify(porTipo),
+ 'Devuelva solo JSON con esta forma: {"resumen":"dos oraciones que describan la voz del autor","estables":["rasgos que aparecen en todos los tipos"],"por_tipo":[{"tipo":"","rasgo":"cómo cambia su escritura en ese tipo, una oración"}],"nota_alcance":"","dimensiones":[{"id":"lexico","nombre":"Léxico","rasgo":"una oración","genes":[{"rasgo":"","evidencia":""}],"mutaciones":[{"rasgo":"","evidencia":"","reparacion":""}]}],"formulas":["fórmulas o giros propios, literales"]} con las cinco dimensiones en el orden indicado.',
+ ok.map((s,i)=>'MUESTRA '+(i+1)+' — tipo: '+samTipo(s)+'\n"""\n'+s.texto.slice(0,per)+'\n"""').join('\n\n')].join('\n\n');
+ try{const r=await ai(prompt,{tier:'complex'});if(!r||!Array.isArray(r.dimensiones))throw{message:'formato'};S.profile.ai=r;save();renderProf();log('ADN','Perfil extraído de '+n+' palabras en '+tipos.length+(tipos.length===1?' tipo':' tipos')+' de texto');$('#mAdn').textContent='Listo. Revise su ficha: si algo no le suena a usted, agregue otra muestra y vuelva a extraer.'}
+ catch(e){$('#mAdn').textContent=aiMsg(e)}
+ hold(b,false);
+};
+renderSams();
+renderProf();
+
+/* ---------- 2. Escribir ---------- */
+const doc=$('#doc');let cur=null,lastAsk='',tIdle;
+doc.value=S.doc;$('#gen').value=S.genre;$('#pur').value=S.purpose;$('#rdr').value=S.reader;
+function renderSteps(){const g=G[S.genre],q=S.qs[S.qs.length-1];
+ $('#steps').innerHTML=parts().map(([id,n,w,f])=>`<span class="chip ${S.covered.includes(id)?'done':''} ${q&&!q.ans&&q.etapa===id?'now':''}" title="${esc(f||'')}">${esc(n)}${w?` <small>· ${w}</small>`:''}</span>`).join('');
+ $('#gtip').textContent=g.tip||''}
+function renderQ(){const q=S.qs[S.qs.length-1];
+ if(q&&!q.done){$('#qtext').textContent=q.q;$('#qwhy').textContent=q.why||'';$('#qstage').textContent='Pregunta '+S.qs.length+' · '+((parts().find(x=>x[0]===q.etapa)||[])[1]||'Interlocutor')}
+ $('#bAsk').textContent=S.qs.length?'Otra pregunta':'Primera pregunta';
+ const h=S.qs.slice(-10).reverse();
+ $('#hist').innerHTML=h.length?h.map(x=>`<div class="${x.ans?'a':''}"><b>${esc(x.q)}</b>${x.ans?`<br><span class="note">Respondida y llevada al texto</span>`:x.done?`<br><span class="note">Saltada</span>`:''}</div>`).join(''):'<span class="note">Aún no hay preguntas.</span>';
+ renderSteps()}
+function counts(){const n=W(doc.value).length;$('#wc').textContent=n+' palabras';$('#ticN').textContent=scan(doc.value).count;if(typeof renderExt==='function')renderExt()}
+const keepCur=()=>{cur=doc.selectionStart};
+doc.addEventListener('keyup',keepCur);doc.addEventListener('click',keepCur);
+doc.oninput=()=>{S.doc=doc.value;keepCur();counts();save();
+ clearTimeout(tIdle);if($('#auto').checked)tIdle=setTimeout(()=>{const q=S.qs[S.qs.length-1],grow=doc.value.length-lastAsk.length;
+  if(Math.abs(grow)>=60&&(!q||q.done||q.ans||grow>=200))ask('pausa')},7000)};
+['gen','pur','rdr'].forEach(id=>$('#'+id).onchange=()=>{S.genre=$('#gen').value;S.purpose=$('#pur').value;S.reader=$('#rdr').value;if(id==='gen'){S.covered=[];if(S.rumbo){S.rumbo=null;S.enfoque=null;S.brj=null;renderRumbo();renderBrj();$('#mRumbo').textContent='Cambió el tipo de texto: vuelva a trazar el rumbo.'}}save();renderSteps()});
+/* ---------- Triage, rumbo y brújula ---------- */
+const LIT=()=>['cuento','poema'].includes(S.genre);
+const LV=()=>LIT()?['Contar','Mostrar','Tensionar','Sugerir','Resignificar']:['Enunciar','Explicar','Relacionar','Problematizar','Proponer'];
+const LVD=()=>LIT()?'1 Contar: dice lo que pasa; 2 Mostrar: escenas, imágenes y sentidos en lugar de explicaciones; 3 Tensionar: deseo, obstáculo o conflicto; 4 Sugerir: subtexto, ambigüedad, lo no dicho; 5 Resignificar: el final o la imagen cambian el sentido de todo':'1 Enunciar: afirma o describe; 2 Explicar: da causas y razones; 3 Relacionar: conecta con datos, autores u otros casos; 4 Problematizar: examina supuestos, tensiones y contraejemplos; 5 Proponer: toma posición, responde objeciones y abre consecuencias';
+function parts(){return S.rumbo&&Array.isArray(S.rumbo.estructura)&&S.rumbo.estructura.length?S.rumbo.estructura.map(e=>[e.id,e.nombre,e.palabras,e.funcion]):G[S.genre].p}
+const TRI={tProp:'prop',tEnc:'enc',tTono:'tono',tExt:'ext',tPart:'part',tProf:'prof',tReq:'req'};
+Object.entries(TRI).forEach(([id,k])=>{$('#'+id).value=S.tri[k]||$('#'+id).value;S.tri[k]=$('#'+id).value;$('#'+id).onchange=$('#'+id).oninput=()=>{S.tri[k]=$('#'+id).value;save();if(k==='ext'||k==='prof'){counts();renderBrj()}}});
+function triTxt(){const t=S.tri;return 'ENCARGO: tipo de texto '+G[S.genre].n+'; tema: '+(S.purpose||'sin definir')+'; lector: '+(S.reader||'sin definir')+'; propósito: '+t.prop+'; contexto: '+(t.enc||'sin definir')+'; tono: '+t.tono+'; extensión meta: '+t.ext+' palabras; punto de partida: '+t.part+'; profundidad meta: nivel '+t.prof+' de 5'+(t.req?'; requisitos: '+t.req:'')+'.'}
+function rumboTxt(){const r=S.rumbo;if(!r)return 'Aún no hay rumbo trazado.';const e=r.enfoques&&S.enfoque!=null?r.enfoques[S.enfoque]:null;
+ return 'RUMBO: pregunta problematizadora: '+r.problema+'\nSupuestos por examinar: '+(r.supuestos||[]).join('; ')+'\nEnfoque elegido: '+(e?e.nombre+' — '+e.pregunta:'ninguno todavía')+'\nPautas de tono: '+(r.tono||[]).join('; ')}
+function triOpen(on){$('#triF').hidden=!on;$('#triB').hidden=!on;$('#bTriT').hidden=on||!S.rumbo}
+$('#bTriT').onclick=()=>triOpen(true);
+function renderRumbo(){const r=S.rumbo,el=$('#rumbo');
+ if(!r){el.innerHTML='';triOpen(true);return}
+ triOpen(false);
+ el.innerHTML=`<div class="rumbo">
+  <div class="rg">
+   <div><small>Diagnóstico</small><p>${esc(r.diagnostico)}</p>
+    <small>Pregunta problematizadora</small><p class="rq">${esc(r.problema)}</p>
+    ${(r.supuestos||[]).length?`<small>Supuestos que su texto debe examinar</small><ul>${r.supuestos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   </div>
+   <div><small>Elija un enfoque</small><div class="enf">${(r.enfoques||[]).map((e,i)=>`<button data-enf="${i}" aria-pressed="${S.enfoque===i}"><b>${esc(e.nombre)}</b><span>${esc(e.pregunta)}</span><em>${esc(e.por_que||'')}</em></button>`).join('')}</div></div>
+  </div>
+  <div class="rg">
+   <div><small>Tono</small><ul>${(r.tono||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   ${(r.alertas||[]).filter(Boolean).length?`<div><small>Alertas del encargo</small><ul class="alr">${r.alertas.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  </div></div>`}
+$('#rumbo').onclick=e=>{const b=e.target.closest('[data-enf]');if(!b)return;S.enfoque=+b.dataset.enf;save();renderRumbo();log('Enfoque elegido',S.rumbo.enfoques[S.enfoque].nombre);if($('#auto').checked)ask('enfoque')};
+$('#bRumbo').onclick=async()=>{const b=$('#bRumbo');
+ if(!S.purpose&&!doc.value.trim()){$('#mRumbo').textContent='Escriba primero sobre qué quiere escribir.';$('#pur').focus();return}
+ if(!sample){$('#mRumbo').textContent=aiMsg({code:'no_sample'});return}
+ hold(b,true,'Trazando rumbo…');$('#mRumbo').textContent='';
+ const prompt=['Usted es la Brújula de escritura del CRAI UAO (servicio RIAA). Haga un triage exhaustivo de lo que esta persona necesita escribir y trace el rumbo. No escriba el texto ni frases para él.',
+ triTxt(),
+ 'Problematice el tema como lo haría un buen asesor: encuentre la tensión central, los lugares comunes y los supuestos que el texto debería examinar, y proponga 3 enfoques distintos que conserven las palabras clave del tema. En textos literarios, problematizar es encontrar el conflicto, la tensión o la imagen que inquieta, y los enfoques son puntos de vista, narradores o tonos posibles. En un derecho de petición la estructura sigue el artículo 16 de la Ley 1755 de 2015 y el problema es qué se pide exactamente y con qué fundamento.',
+ 'La estructura reparte la extensión meta entre partes adecuadas al género (la suma debe dar la meta; ids en minúsculas sin espacios). Las pautas de tono son concretas (persona gramatical, registro, longitud de oraciones, qué evitar) y se ajustan al ADN del autor cuando lo hay. En "alertas" señale riesgos reales del encargo: extensión poco realista para la profundidad, plazos legales, norma APA, datos personales, requisitos sin cumplir. Trato de usted.',
+ profTxt(),
+ doc.value.trim()?'Texto ya escrito:\n"""\n'+doc.value.slice(0,4000)+'\n"""':'Aún no hay texto escrito.',
+ 'Devuelva solo JSON: {"diagnostico":"2 o 3 oraciones","problema":"una pregunta","supuestos":[""],"enfoques":[{"nombre":"","pregunta":"","por_que":""}],"estructura":[{"id":"","nombre":"","palabras":0,"funcion":""}],"tono":[""],"nivel_meta":'+S.tri.prof+',"alertas":[""]}'].join('\n\n');
+ try{const r=await ai(prompt,{tier:'complex'});if(!r||!r.problema||!Array.isArray(r.estructura))throw{message:'formato'};
+  r.estructura=r.estructura.filter(x=>x&&x.id&&x.nombre).map(x=>({...x,id:String(x.id),palabras:Math.max(0,+x.palabras||0)}));
+  S.rumbo=r;S.enfoque=null;S.covered=[];save();renderRumbo();renderSteps();renderBrj();log('Rumbo trazado',r.problema)}
+ catch(e){$('#mRumbo').textContent=aiMsg(e)}
+ hold(b,false)};
+function renderExt(){const n=W(doc.value).length,m=+S.tri.ext||0;if(!m){$('#extT').textContent='';return}
+ const p=n/m,cls=p<.9?'':p<=1.1?'ok':'over';$('#extI').style.width=Math.min(100,p*100)+'%';$('#extI').className=cls;
+ $('#extT').textContent=n+' de '+m+' palabras'+(p>1.1?' · se está pasando':p>=.9?' · en rango':'')}
+function renderBrj(){const B=S.brj,L=LV(),meta=(S.rumbo&&+S.rumbo.nivel_meta)||+S.tri.prof||0,cur2=B?+B.nivel||0:0;
+ $('#ladder').innerHTML=L.map((l,i)=>`<li class="${i+1<=cur2?'on':''} ${i+1===meta?'meta':''}" title="${i+1===meta?'Nivel que pide el encargo':''}">${i+1}. ${esc(l)}</li>`).join('');
+ $('#brjL').textContent=B?'Nivel '+cur2+' de 5'+(meta?' · meta '+meta:''):(meta?'Meta: nivel '+meta:'');
+ $('#brjR').innerHTML=B&&B.rumbo?'<b>Rumbo:</b> '+esc(B.rumbo):'<span class="note">Cuando escriba, la Brújula leerá su texto, lo ubicará en esta escalera y le dirá hacia dónde seguir.</span>';
+ $('#brjD').textContent=B&&B.desvio?B.desvio:'';
+ $('#brjP').innerHTML=B&&(B.problemas||[]).length?B.problemas.map((p,i)=>`<div class="pb"><span class="tag">${esc(p.tipo||'Problema')}</span>${p.fragmento?`<q>${esc(p.fragmento)}</q>`:''}<p>${esc(p.pregunta)}</p><button data-pq="${i}">Responder esta</button></div>`).join(''):''}
+$('#brjP').onclick=e=>{const i=e.target.dataset.pq;if(i==null)return;const p=S.brj.problemas[+i],q=S.qs[S.qs.length-1];if(q&&!q.ans)q.done=true;
+ S.qs.push({q:p.pregunta,why:'Problematiza: '+(p.tipo||'')+(p.fragmento?' · «'+p.fragmento.slice(0,60)+'»':''),etapa:'',ans:null,done:false});save();renderQ();$('#integ').hidden=true;$('#ans').focus();log('Pregunta de la Brújula',p.pregunta)};
+
+async function ask(why){
+ if(busy)return;if(!sample){$('#qtext').textContent=aiMsg({code:'no_sample'});return}
+ const g=G[S.genre],t=doc.value,b=$('#bAsk');busy=true;hold(b,true,'Pensando…');
+ const prev=S.qs.slice(-6).map(x=>'- '+x.q+(x.ans?' (respondió: '+x.ans.slice(0,160)+')':x.done?' (la saltó)':'')).join('\n')||'ninguna';
+ const prompt=['Usted es el interlocutor de un taller de escritura del CRAI UAO. Su trabajo es hacer UNA pregunta que ayude al autor a escribir la siguiente parte de su texto con sus propias ideas, recuerdos, datos u opiniones, y que lo lleve a complejizarlo.',
+ 'Reglas: la pregunta es abierta, concreta y breve (máximo 25 palabras), en trato de usted. Nunca sugiera la respuesta, nunca escriba frases para el texto, nunca dé ejemplos de redacción. Pregunte por algo que solo el autor sabe. No repita preguntas anteriores. '+(why==='bloqueo'?'El autor dice que está bloqueado: cambie de ángulo (un recuerdo sensorial, una escena, un contraejemplo, a quién le discutiría esto) y haga una pregunta muy fácil de responder.':'')+(S.genre==='peticion'?' Para datos personales indique que use marcadores como [CÉDULA].':''),
+ triTxt(),rumboTxt(),
+ 'Partes del texto (id, nombre, palabras previstas): '+parts().map(x=>x[0]+' ('+x[1]+(x[2]?', '+x[2]+' palabras':'')+')').join(', ')+'.',
+ 'BRÚJULA: lea el texto como un todo. Ubíquelo en la escalera de complejidad ('+LVD()+'). Detecte hasta 3 problemas en lo escrito (supuesto no examinado, afirmación sin evidencia, generalización, contradicción, voz ausente, salto lógico, dato sin fuente, desvío del enfoque) con el fragmento literal y una pregunta que lo problematice. La pregunta principal debe empujar el texto al siguiente peldaño de la escalera (no se quede más de dos preguntas en el mismo nivel), atender el problema más importante o la parte del rumbo que falta, y respetar el tono del encargo. En "rumbo" diga en una línea qué hacer ahora, en qué parte y con cuántas palabras aproximadas. En "desvio" avise si el texto se aleja del encargo, del enfoque elegido, del tono o de la extensión; si no, déjelo vacío.'+(why==='enfoque'?' El autor acaba de elegir enfoque: la pregunta debe abrir ese enfoque.':''),
+ profTxt(),
+ 'SUGERENCIAS DESDE EL ADN: además de la pregunta, proponga de 1 a 3 sugerencias que ayuden a escribir lo que sigue con la voz del propio autor. Tipos: "arranque" = el comienzo de una oración (máximo 12 palabras, sin terminar la idea) escrito con los rasgos del autor (sus conectores, sus fórmulas, su ritmo, su registro) para que él lo complete con lo que sabe; "gen" = consejo de una línea para usar uno de sus genes dominantes en la parte que viene, nombrando el rasgo; "reparacion" = solo si el texto ya escrito muestra una de sus mutaciones: copie en "original" el fragmento literal (2 a 25 palabras, con su puntuación exacta) y en "propuesta" el mismo fragmento con el cambio mínimo, y en "texto" explique en una línea qué mutación repara. Nunca escriba párrafos ni complete ideas por el autor. Si no hay ADN, base las sugerencias en el género.',
+ ANTI,
+ 'Preguntas anteriores:\n'+prev,
+ 'Texto hasta ahora ('+W(t).length+' palabras), parte final:\n"""\n'+(t.slice(-2500)||'(página en blanco)')+'\n"""',
+ 'Devuelva solo JSON: {"pregunta":"","porque":"una línea: qué parte del texto ayuda a construir","etapa":"id de la parte","cubiertas":["ids de las partes que el texto ya desarrolla"],"nivel":1,"problemas":[{"tipo":"","fragmento":"","pregunta":""}],"rumbo":"","desvio":"","sugerencias":[{"tipo":"arranque|gen|reparacion","texto":"","original":"","propuesta":""}]}'].join('\n\n');
+ try{const r=await ai(prompt);if(!r||!r.pregunta)throw{message:'formato'};
+  S.live=(Array.isArray(r.sugerencias)?r.sugerencias:[]).filter(s=>s&&s.texto&&(s.tipo==='gen'||(s.tipo==='arranque'&&W(s.texto).length<=14&&!scan(s.texto).count)||(s.tipo==='reparacion'&&s.original&&s.propuesta&&s.original!==s.propuesta&&t.includes(s.original)&&scan(s.propuesta).count<=scan(s.original).count))).slice(0,3);renderLive();
+  const q=S.qs[S.qs.length-1];if(q&&!q.ans)q.done=true;
+  $('#integ').hidden=true;S.qs.push({q:r.pregunta,why:r.porque||'',etapa:r.etapa||'',ans:null,done:false});
+  if(Array.isArray(r.cubiertas))S.covered=r.cubiertas.filter(x=>parts().some(p=>p[0]===x));
+  S.brj={nivel:Math.min(5,Math.max(1,+r.nivel||1)),problemas:(Array.isArray(r.problemas)?r.problemas:[]).filter(x=>x&&x.pregunta).slice(0,3),rumbo:r.rumbo||'',desvio:r.desvio||''};renderBrj();
+  lastAsk=t;save();renderQ();log('Pregunta',r.pregunta)}
+ catch(e){$('#qtext').textContent=aiMsg(e)}
+ busy=false;hold(b,false);renderQ()}
+$('#bAsk').onclick=()=>ask('boton');$('#bStuck').onclick=()=>ask('bloqueo');
+function putText(txt,ans,how){
+ const v=doc.value,p=cur==null?v.length:cur,before=v.slice(0,p).replace(/\s+$/,''),after=v.slice(p).replace(/^\s+/,'');
+ const ins=(before?'\n\n':'')+txt+(after?'\n\n':'');doc.value=before+ins+after;cur=(before+ins).length;S.doc=doc.value;
+ const q=S.qs[S.qs.length-1];if(q&&!q.ans){q.ans=ans;q.done=true}
+ $('#ans').value='';$('#integ').hidden=true;pendAns='';counts();save();renderQ();log(how,txt);doc.focus();doc.setSelectionRange(cur,cur);
+ if($('#auto').checked)ask('respuesta')}
+let pendAns='';
+const cw=s=>new Set(W(s).map(x=>x.toLowerCase()).filter(x=>x.length>3&&!STOP.has(x)));
+function guard(ans,out,ctx){const A=cw(ans),O=cw(out),C=cw(ctx),kept=[...A].filter(x=>O.has(x)).length/(A.size||1),added=[...O].filter(x=>!A.has(x)&&!C.has(x)),w=[];
+ if(kept<.6)w.push('Cambió muchas de sus palabras: compárela con su respuesta.');
+ if(added.length/(O.size||1)>.3)w.push('Trae palabras que usted no usó: '+added.slice(0,6).join(', ')+'. Revise que no agregue ideas.');
+ if(scan(out).count>scan(ans).count)w.push('Introduce un rasgo de IA.');return w.join(' ')}
+$('#bIns').onclick=async()=>{const a=$('#ans').value.trim(),b=$('#bIns');if(!a){$('#ans').focus();return}
+ if(!$('#integOn').checked||!sample){putText(a,a,'Respuesta llevada al texto');return}
+ const v=doc.value,p=cur==null?v.length:cur,q=S.qs[S.qs.length-1],prevT=v.slice(Math.max(0,p-1800),p),nextT=v.slice(p,p+400);
+ hold(b,true,'Integrando…');
+ const prompt=['Usted es el editor del taller de escritura del CRAI UAO. El autor respondió una pregunta y quiere llevar su respuesta al texto. Convierta la respuesta en prosa bien escrita que continúe el texto en el punto indicado.',
+ 'Reglas: use SOLO las ideas, datos y palabras de la respuesta; conserve al máximo su léxico y su orden. Si la respuesta es un fragmento que depende de la pregunta (empieza con «Que…», «Porque…», un infinitivo, o no tiene verbo principal), recupere el sujeto o el verbo desde la pregunta o desde el texto anterior para que cada oración se sostenga sola. Enlace con el párrafo anterior solo si hace falta y con un conector que el autor ya usa según su ADN. Corrija ortografía, puntuación, concordancia y mayúsculas de nombres propios. Si la respuesta trae varias ideas, puede dividirla en párrafos. No agregue datos, ejemplos, opiniones, valoraciones ni frases de cierre. Respete el registro del tipo de texto ('+G[S.genre].n+').',
+ ANTI,profTxt(),
+ 'Pregunta: '+(q?q.q:'(sin pregunta)'),
+ 'Respuesta del autor:\n"""\n'+a+'\n"""',
+ 'Texto anterior al punto de inserción:\n"""\n'+(prevT||'(inicio del texto)')+'\n"""',
+ nextT?'Texto que sigue:\n"""\n'+nextT+'\n"""':'',
+ 'Devuelva solo JSON: {"texto":"la respuesta integrada, lista para pegar","cambios":["una línea por cada cambio que hizo y por qué, en trato de usted"]}'].join('\n\n');
+ try{const r=await ai(prompt);if(!r||!r.texto)throw{message:'formato'};pendAns=a;
+  $('#integT').value=r.texto.trim();$('#integC').innerHTML=(r.cambios||[]).slice(0,6).map(c=>`<li>${esc(c)}</li>`).join('');
+  $('#integW').textContent=guard(a,r.texto,prevT+' '+(q?q.q:''));$('#integ').hidden=false;$('#integT').focus()}
+ catch(e){$('#integW').textContent=aiMsg(e);$('#integ').hidden=false;pendAns=a;$('#integT').value=a}
+ hold(b,false)};
+$('#bIntOk').onclick=()=>{const t=$('#integT').value.trim();if(t)putText(t,pendAns,'Respuesta integrada con su ADN')};
+$('#bIntRaw').onclick=()=>putText(pendAns||$('#ans').value.trim(),pendAns,'Respuesta llevada al texto');
+$('#bIntNo').onclick=()=>{$('#integ').hidden=true};
+$('#ticN').onclick=()=>{location.hash='corregir'};
+async function copy(txt,b){try{await navigator.clipboard.writeText(txt);if(b){const o=b.textContent;b.textContent='Copiado';setTimeout(()=>b.textContent=o,1400)}}catch(e){if(b)b.textContent='Seleccione y copie a mano'}}
+$('#bCopyDoc').onclick=e=>copy(doc.value,e.currentTarget);
+$('#bDl').onclick=async()=>{if(!dls)return;try{await dls.save({filename:'mi-texto-tinta-propia.txt',data:new Blob([doc.value],{type:'text/plain'})});log('Descarga','Texto descargado')}catch(e){}};
+function renderLive(){const L=S.live||[];
+ $('#live').innerHTML=L.length?L.map((s,i)=>s.tipo==='arranque'?`<div class="lv"><span class="tag">Arranque en su voz</span><p class="frag">«${esc(s.texto)}…»</p>${s.st?'<span class="note">Usado en su respuesta</span>':`<div class="row"><button data-lu="${i}">Usar en mi respuesta</button></div>`}</div>`
+ :s.tipo==='reparacion'?`<div class="lv"><span class="tag">Reparación de una mutación</span><p class="frag"><span class="del">${esc(s.original)}</span> → <span class="ins">${esc(s.propuesta)}</span></p><span class="note">${esc(s.texto)}</span>${s.st?`<span class="note">${s.st==='ok'?'Aplicada en la hoja':s.st==='gone'?'El fragmento ya cambió':'Descartada'}</span>`:`<div class="row"><button class="pri" data-la="${i}">Aplicar</button><button data-ld="${i}">Descartar</button></div>`}</div>`
+ :`<div class="lv"><span class="tag">Gen dominante para lo que sigue</span><p style="margin:0">${esc(s.texto)}</p></div>`).join('')
+ :'<span class="note">'+(S.profile&&S.profile.ai?'Llegan con cada pregunta: arranques de oración con sus giros, consejos para usar sus genes y reparaciones de sus mutaciones.':'Extraiga su ADN en la pestaña 1 para recibir sugerencias en su propia voz. Mientras tanto se basan en el tipo de texto.')+'</span>'}
+$('#live').onclick=e=>{const d=e.target.dataset;let s;
+ if(d.lu!=null){s=S.live[+d.lu];const a=$('#ans');a.value=(a.value.trim()?a.value.trim()+' ':'')+s.texto+' ';s.st='ok';a.focus();a.setSelectionRange(a.value.length,a.value.length);log('Arranque usado',s.texto)}
+ if(d.la!=null){s=S.live[+d.la];const ix=doc.value.indexOf(s.original);if(ix<0)s.st='gone';else{doc.value=doc.value.slice(0,ix)+s.propuesta+doc.value.slice(ix+s.original.length);S.doc=doc.value;s.st='ok';counts();log('Reparación aplicada',s.original+' → '+s.propuesta)}}
+ if(d.ld!=null){s=S.live[+d.ld];s.st='no';log('Reparación descartada',s.original)}
+ if(s){save();renderLive()}};
+renderRumbo();renderBrj();counts();renderQ();renderLive();
+
+/* ---------- 3. Corregir ---------- */
+function renderTics(){const fr=frags(doc.value);$('#frg').innerHTML=fr.length?fr.map(x=>`<div><b>Arranca como respuesta suelta</b><br><span class="note">«${esc(x)}…»</span><br>Recupere el sujeto o el verbo principal para que la oración se sostenga sola. «Revisar mi texto» con «Cohesión y fragmentos» le propone cómo.</div>`).join(''):'<span class="note">Ningún párrafo arranca como respuesta suelta.</span>';const r=scan(doc.value);
+ $('#ticl').innerHTML=r.list.length?r.list.map(x=>`<div><b>${esc(x.n)}</b> · ${x.hits.length}${x.flag?'':' <span class="note">(aislado: puede ser suyo)</span>'}<br><span class="note">«${esc(x.hits.slice(0,2).join('» · «').slice(0,140))}»</span><br>${esc(x.fix)}</div>`).join(''):'<span class="note">Sin rasgos detectados.</span>'}
+function voice(){const a=stats(doc.value),b=S.profile.m,rows=[['Largo de oración','mean'],['Ritmo (variación)','sd'],['Variedad léxica','mattr'],['Comas','comma'],['Conectores','connR']].map(([l,k])=>[l,Math.max(0,Math.round(100-Math.min(100,Math.abs(a[k]-b[k])*100/Math.max(b[k],1))))]);return {rows,avg:Math.round(rows.reduce((x,r)=>x+r[1],0)/rows.length)}}
+function renderMeter(){const p=S.profile,n=W(doc.value).length;
+ if(!p||n<120){$('#meter').innerHTML='<span class="note">Escriba al menos 120 palabras y extraiga su ADN para comparar.</span>';return}
+ const a=stats(doc.value),b=p.m,rows=[['Largo de oración','mean'],['Ritmo (variación)','sd'],['Variedad léxica','mattr'],['Comas','comma'],['Conectores','connR']];
+ $('#meter').innerHTML=rows.map(([l,k])=>{const s=Math.max(0,Math.round(100-Math.min(100,Math.abs(a[k]-b[k])*100/Math.max(b[k],1))));return `<div class="mrow"><span>${l}</span><div class="bar"><i style="width:${s}%"></i></div><b>${s}%</b></div>`}).join('')+'<p class="note">Parecido de este texto con su ADN. Por debajo de 60 % la voz se está alejando de la suya.</p>'}
+function renderSugs(){
+ if(!S.sugs.length){$('#sugs').innerHTML='<div class="empty">Las propuestas aparecerán aquí. Lo que está bien escrito se deja como está.</div>';return}
+ $('#sugs').innerHTML=S.sugs.map((s,i)=>{const ai2=scan(s.propuesta).count>scan(s.original).count;
+  return `<article class="sug ${s.st?'done':''}"><span class="tag">${esc((DIMS.find(d=>d[0]===s.dimension)||[,s.dimension||'Norma'])[1])} · ${esc(s.tipo||'')}</span>
+  <div class="frag"><span class="del">${esc(s.original)}</span> → <span class="ins">${esc(s.propuesta)}</span></div>
+  <p style="margin:0;font-size:15px">${esc(s.porque)}</p>${ai2?'<span class="warnb">Esta propuesta introduce un rasgo de IA: le sugiero rechazarla.</span>':''}
+  ${s.st?`<span class="note">${s.st==='ok'?'Aceptada':s.st==='no'?'Rechazada':'El fragmento ya no está en el texto'}</span>`:`<div class="row"><button class="pri" data-a="${i}">Aceptar</button><button data-r="${i}">Rechazar</button></div>`}</article>`}).join('')}
+$('#sugs').onclick=e=>{const a=e.target.dataset.a,r=e.target.dataset.r;
+ if(a!=null){const s=S.sugs[+a],ix=doc.value.indexOf(s.original);if(ix<0)s.st='gone';else{doc.value=doc.value.slice(0,ix)+s.propuesta+doc.value.slice(ix+s.original.length);S.doc=doc.value;s.st='ok';log('Corrección aceptada',s.original+' → '+s.propuesta)}}
+ if(r!=null){const s=S.sugs[+r];s.st='no';log('Corrección rechazada',s.original)}
+ if(a!=null||r!=null){save();renderSugs();counts();renderMeter();renderTics()}};
+$('#bRev').onclick=async()=>{
+ const t=doc.value.trim(),b=$('#bRev');
+ if(W(t).length<20){$('#mRev').textContent='Primero escriba su texto en la pestaña «Escribir».';return}
+ if(!sample){$('#mRev').textContent=aiMsg({code:'no_sample'});return}
+ const f=[$('#fM').checked&&'las mutaciones del ADN del autor',$('#fN').checked&&'la norma ortográfica y ortotipográfica (RAE/ASALE)'+(S.genre==='academico'?' y el estilo APA 7':''),$('#fK').checked&&'la cohesión: párrafos u oraciones que quedaron como respuestas sueltas (empiezan con «Que…», «Porque…», «Poder…» o no tienen verbo principal), arranques repetidos y párrafos sin enlace con el anterior; reconstruya la oración completa con las mismas palabras del autor y el sujeto o verbo que falta, tomado del contexto',$('#fC').checked&&'la claridad (ambigüedades, oraciones que no se entienden)'].filter(Boolean);
+ if(!f.length){$('#mRev').textContent='Elija al menos un foco de revisión.';return}
+ hold(b,true,'Revisando…');$('#mRev').textContent='';
+ const prompt=['Usted es corrector del servicio RIAA del CRAI UAO. Revise el texto según: '+f.join('; ')+'.',ANTI,profTxt(),
+ 'Tipo de texto: '+G[S.genre].n+'.',
+ 'Entregue como máximo 15 propuestas, ordenadas por importancia. "original" debe ser un fragmento copiado LITERALMENTE del texto (entre 2 y 25 palabras, con su puntuación exacta; en problemas de cohesión puede ser la oración completa, hasta 70 palabras) y "propuesta" el mismo fragmento corregido con el mínimo cambio. "porque" explica en una línea, en trato de usted, qué falla y por qué. Si el texto no necesita cambios, devuelva la lista vacía.',
+ 'Devuelva solo JSON: {"sugerencias":[{"original":"","propuesta":"","dimension":"lexico|sintaxis|puntuacion|discurso|identidad","tipo":"mutación|norma|cohesión|claridad","porque":""}],"fortalezas":["máximo 2 rasgos logrados del texto, concretos"]}',
+ 'TEXTO:\n"""\n'+t.slice(0,15000)+'\n"""'].join('\n\n');
+ try{const r=await ai(prompt);const L=(r&&r.sugerencias)||[];
+  S.sugs=L.filter(s=>s.original&&s.propuesta&&s.original!==s.propuesta&&t.includes(s.original));save();renderSugs();
+  $('#mRev').textContent=(r.fortalezas&&r.fortalezas.length?'Lo logrado: '+r.fortalezas.join(' · ')+'. ':'')+(S.sugs.length?S.sugs.length+' propuestas para revisar.':'No hay cambios que proponer: el texto se queda como está.');
+  log('Revisión',S.sugs.length+' propuestas')}
+ catch(e){$('#mRev').textContent=aiMsg(e)}
+ hold(b,false)};
+renderSugs();
+
+/* ---------- 4. Citas ---------- */
+$$('.ctabs button').forEach(b=>b.onclick=()=>{$$('.ctabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#c-art').hidden=b.dataset.c!=='art';$('#c-lib').hidden=b.dataset.c!=='lib'});
+const useY=()=>$('#useY').checked;
+const fixAmp=s=>useY()?s.replace(/,? & /g,(m)=>m.startsWith(',')?', y ':' y '):s;
+const surn=a=>a.split(',')[0].trim();
+function inText(auth,yr){const s=auth.map(surn).filter(Boolean),y=yr||'s. f.';if(!s.length)return '';return '('+(s.length===1?s[0]:s.length===2?s[0]+(useY()?' y ':' & ')+s[1]:s[0]+' et al.')+', '+y+')'}
+function authFromApa(t){const head=t.split(/\s\((?:\d{4}|s\. f\.)/)[0];return [...head.matchAll(/(?:^|,\s|&\s|y\s)([^,&]+?),\s(?:[A-ZÁÉÍÓÚÑ]\.[\s-]?)+/g)].map(m=>m[1].replace(/^(?:&|y)\s/,'').trim())}
+function initials(a){const [s,g]=a.split(',').map(x=>(x||'').trim());if(!g)return s;return s+', '+g.split(/[\s]+/).filter(Boolean).map(n=>n.split('-').map(p=>p[0].toUpperCase()+'.').join('-')).join(' ')}
+function apaBook(d){
+ const A=(d.autores||[]).map(initials).filter(Boolean);
+ const au=!A.length?'':A.length===1?A[0]:A.length<=20?A.slice(0,-1).join(', ')+(useY()?', y ':', & ')+A[A.length-1]:A.slice(0,19).join(', ')+', . . . '+A[A.length-1];
+ const ed=d.edicion&&+d.edicion>1?' ('+(+d.edicion)+'.ª ed.)':'';
+ const tit='*'+String(d.titulo||'').trim().replace(/\.$/,'')+'*';
+ let out=(au?au.replace(/\.?$/,'.')+' ':'')+'('+(d.anio||'s. f.')+'). '+(au?'':'')+tit+ed+'. '+(d.editorial?String(d.editorial).trim().replace(/\.$/,'')+'.':'');
+ if(!au)out=tit+ed+'. ('+(d.anio||'s. f.')+'). '+(d.editorial?d.editorial+'.':'');
+ if(d.doi)out+=' '+(/^10\./.test(d.doi)?'https://doi.org/'+d.doi:d.doi);
+ return out.replace(/\s+/g,' ').trim()}
+function isbnOk(s){const x=String(s).replace(/[^0-9Xx]/g,'').toUpperCase();
+ if(x.length===10){let t=0;for(let i=0;i<10;i++){if(x[i]==='X'&&i!==9)return false;t+=(x[i]==='X'?10:+x[i])*(10-i)}return t%11===0}
+ if(x.length===13&&/^\d+$/.test(x)){let t=0;for(let i=0;i<13;i++)t+=(+x[i])*(i%2?3:1);return t%10===0}return false}
+$('#lIs').oninput=()=>{const v=$('#lIs').value.trim();$('#isbnM').textContent=!v?'':isbnOk(v)?'ISBN válido (dígito de control correcto).':'El ISBN no cuadra: revise cada dígito en la página legal.'};
+function addRef(r){if(S.refs.some(x=>x.text===r.text))return;S.refs.push(r);save();renderRefs();log('Referencia',r.text.replace(/\*/g,''))}
+function renderRefs(){
+ const L=[...S.refs].sort((a,b)=>a.text.replace(/\*/g,'').localeCompare(b.text.replace(/\*/g,''),'es'));
+ $('#refs').innerHTML=L.length?L.map(r=>`<div><p class="ref">${ital(r.text)}</p><div class="row" style="margin:-4px 0 14px 2em"><span class="badge ${r.bad?'b-bad':r.v?'b-ok':'b-no'}">${esc(r.bad||r.v||'Sin verificar')}</span>${r.cita?`<button data-ins="${esc(r.cita)}">Insertar ${esc(r.cita)}</button>`:''}<button data-del="${esc(r.text)}">Quitar</button></div></div>`).join(''):'<span class="note">La lista se ordena alfabéticamente con sangría francesa.</span>'}
+$('#refs').onclick=e=>{const i=e.target.dataset.ins,d=e.target.dataset.del;
+ if(i){const p=cur==null?doc.value.length:cur;doc.value=doc.value.slice(0,p).replace(/\s*$/,' ')+i+doc.value.slice(p);S.doc=doc.value;cur=p+i.length+1;save();counts();e.target.textContent='Insertada en la hoja'}
+ if(d){S.refs=S.refs.filter(x=>x.text!==d);save();renderRefs()}};
+$('#bClrRef').onclick=()=>{S.refs=[];save();renderRefs()};
+$('#bCopyRef').onclick=async e=>{const L=[...S.refs].sort((a,b)=>a.text.replace(/\*/g,'').localeCompare(b.text.replace(/\*/g,''),'es'));if(!L.length)return;
+ const plain=L.map(r=>r.text.replace(/\*/g,'')).join('\n'),html=L.map(r=>`<p style="margin-left:.5in;text-indent:-.5in;font-family:Arial;font-size:11pt">${ital(r.text)}</p>`).join('');
+ try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);e.target.textContent='Copiada con cursivas';setTimeout(()=>e.target.textContent='Copiar lista',1400)}else copy(plain,e.target)}catch(x){copy(plain,e.target)}};
+function resCard(o){return `<div class="res"><div class="row"><span class="badge ${o.cls}">${esc(o.badge)}</span>${o.extra||''}</div>${o.text?`<p class="ref" style="margin:0">${ital(o.text)}</p>`:''}${o.note?`<span class="note">${esc(o.note)}</span>`:''}${o.src||''}${o.add?`<div class="row"><button class="pri" data-add="${o.add}">Añadir a referencias</button></div>`:''}</div>`}
+let pend=[];
+$('#cres').onclick=e=>{const k=e.target.dataset.add;if(k!=null&&pend[+k]){addRef(pend[+k]);e.target.textContent='Añadida';e.target.disabled=true}};
+const mcpMsg=e=>({server_not_connected:'Scite no está conectado en su cuenta. Agréguelo en claude.ai → Configuración → Conectores.',needs_reauth:'Su conexión con Scite venció. Reconéctela en claude.ai → Configuración → Conectores.',not_in_manifest:'Usted no autorizó a esta página a usar Scite.',approval_required:'La consulta a Scite necesita su aprobación; vuelva a pulsar el botón.',blocked_by_policy:'Scite no está disponible para esta página.',held_export:(e&&e.message)||'Los conectores no están disponibles en esta vista.'}[e&&e.code]||'Scite no respondió ('+((e&&e.code)||'error')+').');
+async function webVerify(kind,data){
+ const prompt=['Verifique en fuentes bibliográficas reales si existe esta '+(kind==='libro'?'obra impresa (libro)':'publicación académica')+'. Busque en catálogos y bases confiables (WorldCat, Open Library, Google Books, Biblioteca Nacional de Colombia, Dialnet, Crossref, el sitio de la editorial o de la revista).',
+ 'Datos dados por el usuario: '+JSON.stringify(data),
+ 'Si los datos no coinciden con los registros, explíquelo en "discrepancias". No invente: si no encuentra un registro, responda existe "no_confirmado". Los autores van como "Apellido, Nombre".',
+ 'Devuelva solo JSON: {"existe":"si|no_confirmado","datos":{"autores":[""],"anio":"","titulo":"","edicion":"","editorial":"","isbn":"","doi":"","revista":"","volumen":"","numero":"","paginas":""},"discrepancias":[""],"fuentes":[{"titulo":"","url":"https://..."}],"nota":""}'].join('\n\n');
+ return ai(prompt,{web:true})}
+const srcHtml=f=>(f||[]).filter(x=>/^https:\/\//.test(x.url||'')).slice(0,4).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titulo||x.url)}</a>`).join('');
+$('#bArt').onclick=async()=>{
+ const lines=$('#artIn').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20),b=$('#bArt');if(!lines.length)return;
+ hold(b,true,'Verificando con Scite…');$('#mCit').textContent='';$('#cres').innerHTML='';pend=[];
+ const dois=lines.filter(x=>/^(https?:\/\/(dx\.)?doi\.org\/)?10\.\d{4,}\//i.test(x)).map(x=>x.replace(/^https?:\/\/(dx\.)?doi\.org\//i,''));
+ const refs=lines.filter(x=>!dois.includes(x.replace(/^https?:\/\/(dx\.)?doi\.org\//i,'')));
+ try{
+  if(!mcp)throw{code:'capability_disabled'};
+  const v=(await mcp.callTool('Scite','verify_papers',{dois,references:refs,user_intent:'reference_check'})).payload||{};
+  const P=v.papers||[],ok=P.filter(p=>p.status==='verified'),okD=ok.map(p=>p.doi||p.matchedDoi).filter(Boolean);
+  let apa={};if(okD.length){const bib=(await mcp.callTool('Scite','bibliography',{dois:okD,format:'apa',user_intent:'reference_check'})).payload||{};
+   const nf=new Set((bib.notFound||[]).map(x=>String(x).toLowerCase()));const lines2=String(bib.content||'').split('\n').map(x=>x.trim()).filter(Boolean);let j=0;
+   okD.forEach(d=>{if(!nf.has(d.toLowerCase())&&lines2[j])apa[d.toLowerCase()]=lines2[j++]})}
+  $('#cres').innerHTML=P.map(p=>{const d=p.doi||p.matchedDoi,label=p.reference||d||'';
+   if(p.status!=='verified')return resCard({cls:'b-no',badge:'No se pudo verificar',note:label+(p.reason?' — '+p.reason:'')+'. Esto no significa que sea falsa: revísela antes de citarla o use la verificación en catálogos.'});
+   const t=fixAmp(apa[(d||'').toLowerCase()]||''),notices=(p.editorialNotices||[]).map(n=>n.status).filter(Boolean),bad=notices.length?'Aviso editorial: '+notices.join(', '):p.predatoryJournal?'Revista en lista de depredadoras':'';
+   const r={text:t||(p.title+' ('+(p.year||'s. f.')+'). https://doi.org/'+d),v:'Verificado con Scite',bad,cita:inText(authFromApa(t),p.year)};
+   const k=pend.push(r)-1;
+   return resCard({cls:bad?'b-bad':'b-ok',badge:bad||'Verificado con Scite',text:r.text,extra:p.printedDoi?`<span class="note">El DOI impreso (${esc(p.printedDoi)}) no corresponde; se usó ${esc(d)}.</span>`:'',note:(p.contrastingEvidence?'Hay trabajos posteriores con evidencia en contra; léalos antes de apoyarse en este. ':'')+(r.cita?'Cita en el texto: '+r.cita:''),add:k})}).join('')||'<p class="note">Scite no devolvió resultados.</p>';
+  log('Verificación Scite',ok.length+' de '+P.length+' verificadas')
+ }catch(e){
+  $('#mCit').textContent=mcpMsg(e)+(sample?' Puede verificar cada referencia con Claude y búsqueda web:':'');
+  if(sample)$('#cres').innerHTML=lines.map((l,i)=>`<div class="res"><span>${esc(l)}</span><div class="row"><button data-wv="${i}">Verificar con búsqueda web</button></div></div>`).join('');
+  $('#cres').querySelectorAll('[data-wv]').forEach(btn=>btn.onclick=async()=>{const l=lines[+btn.dataset.wv];hold(btn,true,'Buscando…');
+   try{const r=await webVerify('articulo',{referencia:l});btn.closest('.res').outerHTML=webCard(r,'articulo')}catch(x){btn.textContent=aiMsg(x)}})
+ }
+ hold(b,false)};
+function webCard(r,kind){
+ const d=(r&&r.datos)||{},ok=r&&r.existe==='si';
+ let text='';if(ok){if(kind==='libro')text=apaBook(d);else{const A=(d.autores||[]).map(initials);const au=A.length<=1?(A[0]||''):A.slice(0,-1).join(', ')+(useY()?', y ':', & ')+A[A.length-1];
+  text=(au?au.replace(/\.?$/,'.')+' ':'')+'('+(d.anio||'s. f.')+'). '+(d.titulo||'').replace(/\.$/,'')+'. '+(d.revista?'*'+d.revista+(d.volumen?', '+d.volumen:'')+'*'+(d.numero?'('+d.numero+')':'')+(d.paginas?', '+d.paginas:'')+'.':'')+(d.doi?' https://doi.org/'+d.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//,''):'')}}
+ const rr={text,v:'Verificado en catálogos (web)',cita:inText(d.autores||[],d.anio)};const k=ok?pend.push(rr)-1:null;
+ return resCard({cls:ok?'b-ok':'b-no',badge:ok?'Registro encontrado':'No confirmado',text,note:[(r.discrepancias||[]).filter(Boolean).join(' · '),r.nota,!webOK?'Búsqueda web no disponible: resultado sin confirmar en línea.':''].filter(Boolean).join(' '),src:`<div class="src">${srcHtml(r.fuentes)}</div>`,add:k})}
+const libData=()=>({autores:$('#lAu').value.split('\n').map(x=>x.trim()).filter(Boolean),titulo:$('#lTi').value.trim(),anio:$('#lYr').value.trim(),edicion:$('#lEd').value.trim(),editorial:$('#lPu').value.trim(),isbn:$('#lIs').value.trim(),doi:$('#lDo').value.trim()});
+$('#bLibAdd').onclick=()=>{const d=libData();if(!d.titulo){$('#mCit').textContent='Escriba al menos el título.';return}
+ pend=[{text:apaBook(d),v:'',cita:inText(d.autores,d.anio)}];$('#cres').innerHTML=resCard({cls:'b-no',badge:'Datos del ejemplar, sin verificar',text:pend[0].text,note:'Cita en el texto: '+pend[0].cita,add:0})};
+$('#bLib').onclick=async()=>{const d=libData(),b=$('#bLib');if(!d.titulo&&!d.isbn){$('#mCit').textContent='Escriba el título o el ISBN.';return}
+ if(!sample){$('#mCit').textContent=aiMsg({code:'no_sample'});return}
+ hold(b,true,'Buscando en catálogos…');$('#mCit').textContent='';pend=[];
+ try{const r=await webVerify('libro',d);$('#cres').innerHTML=webCard(r,'libro');log('Verificación de libro',(d.titulo||d.isbn)+': '+(r&&r.existe))}catch(e){$('#mCit').textContent=aiMsg(e)}
+ hold(b,false)};
+$('#useY').onchange=()=>{S.refs.forEach(r=>{r.text=useY()?r.text.replace(/, & /g,', y '):r.text.replace(/, y (?=[A-ZÁÉÍÓÚÑ][^,]*, [A-ZÁÉÍÓÚÑ]\.)/g,', & ')});save();renderRefs()};
+renderRefs();
+
+/* ---------- 5. Registro ---------- */
+function renderLog(){$('#log').innerHTML=S.log.length?S.log.slice(-80).reverse().map(x=>`<div><span class="note">${esc(x.t)}</span><span><b>${esc(x.tipo)}</b> · ${esc(x.det)}</span></div>`).join(''):'<span class="note">Sin actividad todavía.</span>'}
+function declText(){const c=k=>S.log.filter(x=>x.tipo===k).length,ok=c('Corrección aceptada')+c('Reparación aplicada'),no=c('Corrección rechazada')+c('Reparación descartada');
+ return 'En la elaboración de este texto usé Tinta propia (servicio RIAA, CRAI UAO) como interlocutor y revisor. La herramienta '+(S.profile&&S.profile.ai?'extrajo mi perfil de escritura a partir de textos míos, ':'')+'formuló '+(n=>n===1?'1 pregunta':n+' preguntas')(c('Pregunta'))+' que respondí con mis palabras, integró '+c('Respuesta integrada con su ADN')+' de mis respuestas como prosa con mi propio léxico y sin añadir ideas, me ofreció arranques de oración basados en mi propio estilo (usé '+c('Arranque usado')+'), propuso correcciones de las que acepté '+ok+' y rechacé '+no+', y verificó '+(n=>n===1?'1 referencia':n+' referencias')(S.refs.filter(r=>r.v).length)+' con Scite y catálogos bibliográficos. Las ideas, la redacción y las decisiones finales son mías.'}
+function renderDecl(){$('#decl').textContent=declText()}
+$('#bCopyDecl').onclick=e=>{renderDecl();copy($('#decl').textContent,e.currentTarget)};
+let armed=false;$('#bReset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Pulse otra vez para borrar';setTimeout(()=>{armed=false;e.target.textContent='Borrar todo lo guardado'},4000);return}
+ try{localStorage.removeItem(KEY)}catch(x){}location.hash='adn';location.reload()};
+
+/* ---------- 5. Producto final ---------- */
+const sortedRefs=()=>[...S.refs].sort((a,b)=>a.text.replace(/\*/g,'').localeCompare(b.text.replace(/\*/g,''),'es'));
+const today=()=>new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+const FF={fTit:'tit',fAut:'aut',fCur:'cur',fCity:'city',fDest:'dest',fAsu:'asu',fAnx:'anx'};
+function syncFinal(){const f=S.fin,g=S.genre;
+ if(!f.city)f.city='Santiago de Cali, '+today();
+ if(g==='peticion'&&!f.asu)f.asu='Derecho de petición (artículo 23 de la Constitución Política y Ley 1755 de 2015)';
+ if(!f.tit&&S.purpose&&['academico','ensayo','cronica','cuento','poema'].includes(g))f.tit='';
+ Object.entries(FF).forEach(([id,k])=>{$('#'+id).value=f[k]||''});$('#fRef').checked=f.ref;$('#fDecl').checked=f.decl;
+ $$('#v-final [data-g]').forEach(el=>el.hidden=!el.dataset.g.split(' ').includes(g));
+ renderFinal()}
+let tFin;
+Object.entries(FF).forEach(([id,k])=>$('#'+id).oninput=()=>{S.fin[k]=$('#'+id).value;save();clearTimeout(tFin);tFin=setTimeout(renderFinal,250)});
+$('#fRef').onchange=()=>{S.fin.ref=$('#fRef').checked;save();renderFinal()};
+$('#fDecl').onchange=()=>{S.fin.decl=$('#fDecl').checked;save();renderFinal()};
+function finalHTML(){const f=S.fin,g=S.genre,ps=S.doc.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+ const P=(t,st)=>`<p style="${st}">${esc(t).replace(/\n/g,'<br>')}</p>`,C='text-align:center;margin:0;line-height:2';
+ let h='';
+ if(g==='academico'||g==='ensayo'){
+  h=`<p style="${C};font-weight:bold">${esc(f.tit||'Título del texto')}</p>`+[f.aut,f.cur,today()].filter(Boolean).map(x=>`<p style="${C}">${esc(x)}</p>`).join('')+`<p style="margin:0;line-height:2">&nbsp;</p>`+ps.map(p=>P(p,'margin:0;text-indent:.5in;line-height:2')).join('')}
+ else if(g==='formal'||g==='peticion'){
+  const ax=(f.anx||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  h=P(f.city,'margin:0 0 24pt')+(f.dest?P(f.dest,'margin:0 0 18pt;line-height:1.35'):'')+(f.asu?`<p style="margin:0 0 18pt"><b>Asunto:</b> ${esc(f.asu)}</p>`:'')+ps.map(p=>P(p,'margin:0 0 12pt;line-height:1.5;text-align:justify')).join('')+`<p style="margin:24pt 0 0">Atentamente,</p><p style="margin:40pt 0 0">${esc(f.aut||'')}</p>`+(ax.length?`<p style="margin:18pt 0 4pt"><b>Anexos:</b></p>`+ax.map((a,i)=>`<p style="margin:0">${i+1}. ${esc(a)}</p>`).join(''):'')}
+ else if(g==='carta'){h=P(f.city,'margin:0 0 24pt')+ps.map(p=>P(p,'margin:0 0 12pt;line-height:1.5')).join('')+P(f.aut||'','margin:28pt 0 0')}
+ else{h=`<p style="text-align:center;font-weight:bold;margin:0 0 6pt;font-size:13pt">${esc(f.tit||'Título')}</p>`+(f.aut?`<p style="text-align:center;margin:0 0 24pt">${esc(f.aut)}</p>`:'')+ps.map(p=>g==='poema'?P(p,'margin:0 0 14pt;line-height:1.5'):P(p,'margin:0;text-indent:.5in;line-height:1.7')).join('')}
+ if(f.ref&&['academico','ensayo','cronica'].includes(g)&&S.refs.length)h+=`<p style="text-align:center;font-weight:bold;margin:24pt 0 0;line-height:2;page-break-before:always">Referencias</p>`+sortedRefs().map(r=>`<p style="margin:0;padding-left:.5in;text-indent:-.5in;line-height:2">${ital(r.text)}</p>`).join('');
+ if(f.decl)h+=`<p style="margin:24pt 0 0;font-size:9pt;font-style:italic;line-height:1.3">Declaración de uso de IA. ${esc(declText())}</p>`;
+ return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000">${h}</div>`}
+function finalPlain(){const d=document.createElement('div');d.innerHTML=finalHTML();return [...d.querySelectorAll('p')].map(p=>{p.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return p.textContent.trim()}).join('\n\n')}
+function renderChk(){const it=[],n=W(S.doc).length,g={n:G[S.genre].n,p:parts()};
+ const m=+S.tri.ext||0;it.push([m?n>=m*.9&&n<=m*1.1:n>0,m?n+' de '+m+' palabras'+(n<m*.9?' · falta extensión':n>m*1.1?' · se pasa de la extensión':' · en rango'):n+' palabras en el texto','escribir']);
+ if(!S.rumbo)it.push([false,'No se ha trazado el rumbo del texto','escribir']);
+ const meta=(S.rumbo&&+S.rumbo.nivel_meta)||+S.tri.prof||0;if(S.brj&&meta)it.push([S.brj.nivel>=meta,'Complejidad: nivel '+S.brj.nivel+' ('+LV()[S.brj.nivel-1]+') de una meta de '+meta+' ('+LV()[meta-1]+')','escribir']);
+ const miss=g.p.filter(p=>!S.covered.includes(p[0])).map(p=>p[1]);
+ it.push([!miss.length,miss.length?'Partes por desarrollar: '+miss.join(', '):'Todas las partes del texto están desarrolladas','escribir']);
+ const fr=frags(S.doc).length;if(fr)it.push([false,fr+(fr===1?' párrafo arranca':' párrafos arrancan')+' como respuesta suelta («Que…»)','corregir']);
+ const tc=scan(S.doc).count;it.push([!tc,tc?tc+' rasgos de IA por revisar':'Sin rasgos de IA','corregir']);
+ const pd=S.sugs.filter(s=>!s.st).length;if(S.sugs.length)it.push([!pd,pd?pd+' correcciones sin decidir':'Todas las correcciones decididas','corregir']);
+ if(!S.profile)it.push([false,'Sin ADN: la corrección no pudo cuidar su voz','adn']);
+ else if(n>=120){const v=voice().avg;it.push([v>=60,'Parecido con su ADN: '+v+' %'+(v<60?'; la voz se está alejando de la suya':''),'corregir'])}
+ const cites=[...S.doc.matchAll(/\(([A-ZÁÉÍÓÚÑ][\p{L}'’-]+)[^()]{0,60}?,\s?(?:\d{4}|s\. f\.)/gu)].map(m=>m[1]),rt=S.refs.map(r=>r.text).join(' '),orph=[...new Set(cites.filter(c=>!rt.includes(c)))];
+ if(cites.length)it.push([!orph.length,orph.length?'Citas sin referencia en la lista: '+orph.join(', '):(cites.length===1?'La cita del texto tiene':'Las '+cites.length+' citas del texto tienen')+' su referencia','citas']);
+ else if(S.genre==='academico')it.push([false,'El texto académico aún no tiene citas','citas']);
+ const unv=S.refs.filter(r=>!r.v).length;if(S.refs.length)it.push([!unv,unv?unv+' referencias sin verificar':'Todas las referencias verificadas','citas']);
+ const bad=S.refs.filter(r=>r.bad).length;if(bad)it.push([false,bad+' referencias con aviso editorial o revista depredadora','citas']);
+ const ph=S.doc.match(/\[[A-ZÁÉÍÓÚÑ ]{3,}\]/g);if(ph)it.push([false,'Reemplace '+[...new Set(ph)].join(', ')+' con sus datos reales en Word, ya fuera de la herramienta','final']);
+ if(['academico','ensayo','cuento','poema','cronica'].includes(S.genre)&&!S.fin.tit)it.push([false,'Falta el título','final']);
+ if(['formal','peticion'].includes(S.genre)&&!S.fin.dest)it.push([false,'Falta el destinatario','final']);
+ if(!S.fin.aut)it.push([false,'Falta el nombre de quien escribe','final']);
+ $('#chk').innerHTML=it.map(([ok,t,tab])=>`<li class="${ok?'':'no'}"><span>${ok?'✓':'!'}</span><span style="all:unset">${esc(t)}</span>${ok||tab==='final'?'':`<a href="#${tab}">Ir</a>`}</li>`).join('')}
+function renderFinal(){$('#prev').innerHTML=S.doc.trim()?finalHTML():'<p style="color:#666;font-family:Arial">Aún no hay texto. Escríbalo en la pestaña «Escribir».</p>';renderChk();$('#bFinDoc').hidden=$('#bFinTxt').hidden=!dls}
+const fname=ext=>(S.fin.tit||G[S.genre].n).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase().slice(0,60)+'.'+ext;
+$('#bFinCopy').onclick=async e=>{const b=e.currentTarget,html=finalHTML(),plain=finalPlain();
+ try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);b.textContent='Copiado con formato';setTimeout(()=>b.textContent='Copiar con formato',1500)}else await copy(plain,b);log('Producto final','Copiado ('+W(S.doc).length+' palabras)')}catch(x){copy(plain,b)}};
+$('#bFinDoc').onclick=async()=>{if(!dls)return;const doc2='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>'+esc(S.fin.tit||'Documento')+'</title><style>@page{size:8.5in 11in;margin:1in}body{font-family:Arial;font-size:11pt}</style></head><body>'+finalHTML()+'</body></html>';
+ try{await dls.save({filename:fname('doc'),data:new Blob(['﻿'+doc2],{type:'application/msword'})});log('Producto final','Descargado para Word');$('#mFin').textContent='Listo. Si Word avisa sobre el formato del archivo, ábralo igual y guárdelo como .docx.'}catch(x){$('#mFin').textContent='No se completó la descarga. Use «Copiar con formato» y pegue en Word.'}};
+$('#bFinTxt').onclick=async()=>{if(!dls)return;try{await dls.save({filename:fname('txt'),data:new Blob([finalPlain()],{type:'text/plain'})});log('Producto final','Descargado en .txt')}catch(x){}};
+renderLog();route();
+}
+</script>
+</body>
+</html>
