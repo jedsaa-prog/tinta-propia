@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tinta propia</title>
-<meta name="claude:search" content="Taller de escritura asistida que extrae el ADN de escritura en cinco dimensiones lingüísticas, hace un triage del encargo (propósito, tono, extensión, profundidad) y traza un rumbo con pregunta problematizadora y enfoques. Mientras se escribe, una brújula ubica el texto en una escalera de complejidad, lo problematiza y un interlocutor pregunta y sugiere en la voz del autor; corrige con criterios anti-IA, verifica citas APA 7 y arma el producto final. Interfaz con franja granate, hoja de escritura y panel de tutor.">
+<meta name="claude:search" content="Taller de escritura asistida del servicio RIAA (CRAI UAO), en español e inglés. Analiza el estilo propio en cinco dimensiones, arma un plan con fechas de entrega, hace preguntas que hacen avanzar el texto y lo complejizan, sugiere frases con la voz del autor y revisa sin rasgos de IA. Crea referencias APA 7 de cualquier fuente, las verifica y las cruza con Retraction Watch; muestra un mapa de autoría y la facilidad de lectura, arma el documento final y enlaza a la asesoría RIAA personalizada. Cabecera granate con transparencias y logos UAO · CRAI.">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,37 +37,76 @@ pre,.scroll{overflow-x:auto}
 <body>
 
 <style>
-header{color:#fff;background:#861327 url(img/cabecera.jpg) no-repeat right center/auto 100%}
-@media(max-width:900px){header{background:linear-gradient(90deg,#861327 35%,rgba(134,19,39,.55)),#861327 url(img/cabecera.jpg) no-repeat right center/auto 100%}}
-.logo{display:block;height:64px;width:auto;margin-bottom:18px}
+header{position:relative;color:#fff;overflow:hidden;background:radial-gradient(circle at 80% 38%,rgba(255,5,30,.42),transparent 40%),radial-gradient(circle at 0% 100%,rgba(255,255,255,.07),transparent 45%),linear-gradient(125deg,#3d0811 0%,#861327 50%,#a3142f 100%)}
+.hill{position:absolute;right:-1%;top:50%;transform:translateY(-50%);height:112%;max-height:600px;width:auto;opacity:.95;pointer-events:none;filter:drop-shadow(0 18px 36px rgba(0,0,0,.35))}
+@media(max-width:1000px){.hill{opacity:.25;right:-25%;height:100%}}
+header .wrap{position:relative}
+.hbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-top:18px}
+.logo{display:block;height:58px;width:auto}
 @media(max-width:600px){.logo{height:44px}}
-.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;padding:26px 0 22px;min-height:clamp(250px,24vw,320px)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:99px;overflow:hidden;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lang button{border:0;border-radius:0;background:transparent;color:#fff;min-height:42px;padding:0 14px;font-weight:700}
+.lang button[aria-pressed=true]{background:#fff;color:#861327}
+.riaa{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#861327;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.riaa:hover{background:#ffe9ec}
+.hero{padding:24px 0 20px;max-width:700px}
 .brand{font-size:14px;opacity:.9;margin-bottom:6px}
-.brand b{letter-spacing:.02em}
-header h1{font-size:clamp(34px,5vw,50px);font-weight:700}
-.lema{font-family:Literata,serif;font-style:italic;opacity:.92;margin-top:6px;max-width:60ch}
-.status{display:flex;gap:8px;flex-wrap:wrap}
-.status .chip{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(94,14,28,.55)}
-.status{align-self:flex-start}
+header h1{font-size:clamp(38px,5.4vw,58px);font-weight:700;letter-spacing:-.01em}
+.lema{font-family:Literata,serif;font-style:italic;opacity:.95;margin:8px 0 0;font-size:18px;max-width:50ch}
+.journey{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.journey a{display:grid;gap:4px;align-content:start;height:100%;padding:12px;border-radius:14px;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .2s,transform .2s}
+.journey a:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.journey b{font-size:15px;line-height:1.25}
+.journey small{font-size:13px;opacity:.88;line-height:1.35}
+.journey i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#FF051E;display:grid;place-items:center;font-size:13px;font-weight:700}
+.status{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.status .chip{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(0,0,0,.2);backdrop-filter:blur(6px)}
 .dot{width:8px;height:8px;border-radius:50%;background:#ffffff88}
 .dot.on{background:#7dffb4}.dot.off{background:#ff9aa6}
 nav{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory}
-nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;min-height:44px;display:flex;gap:8px;align-items:center;scroll-snap-align:start}
-nav a span{font-size:12px;background:rgba(255,255,255,.18);border-radius:99px;width:22px;height:22px;display:inline-grid;place-items:center}
-nav a:not([aria-current=page]){background:rgba(94,14,28,.85);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-nav a:not([aria-current=page]):hover{background:#5e0e1c}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:500;min-height:44px;display:flex;gap:8px;align-items:center;scroll-snap-align:start}
+nav a span{font-size:12px;background:rgba(255,255,255,.2);border-radius:99px;width:22px;height:22px;display:inline-grid;place-items:center}
+nav a:not([aria-current=page]){background:rgba(40,4,10,.55);border:1px solid rgba(255,255,255,.2);border-bottom:0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav a:not([aria-current=page]):hover{background:rgba(40,4,10,.8)}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
 nav a[aria-current=page] span{background:var(--band);color:#fff}
+.riaabox{border:2px solid var(--band);border-radius:14px;padding:16px;display:grid;gap:10px;background:var(--soft)}
+.riaabox h3{color:var(--gr)}
+.riaabox p{margin:0;font-size:15px}
+.authbar{display:flex;height:18px;border-radius:99px;overflow:hidden;background:var(--soft);margin:10px 0}
+.authbar i{display:block;height:100%}
+.leg{display:grid;gap:6px;font-size:14px}
+.leg span{display:flex;gap:8px;align-items:center}
+.leg b{width:14px;height:14px;border-radius:4px;flex:none}
+.plan{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.plan li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:15px}
+.plan li.hoy{background:var(--band);color:#fff}
+.plan li.ya{opacity:.6}
+.plan small{display:block;font-size:13px;opacity:.85}
 </style>
+
 <header>
+ <img class="hill" src="img/ilustracion.webp" alt="" aria-hidden="true">
  <div class="wrap">
-  <div class="top">
-   <div>
-    <img class="logo" src="img/logo-uao-crai-blanco.png" alt="uao · CRAI, Centro de Recursos para el Aprendizaje y la Investigación" width="232" height="64">
-    <div class="brand">Ruta de Investigación Asistida por IA · RIAA</div>
-    <h1>Tinta propia</h1>
-    <p class="lema">Para que su trabajo quede serio, no para que se lo hagan. La herramienta pregunta, revisa y verifica; el texto es suyo.</p>
+  <div class="hbar">
+   <img class="logo" src="img/logo-uao-crai-blanco.png" alt="uao · CRAI, Centro de Recursos para el Aprendizaje y la Investigación" width="223" height="58">
+   <div class="acts">
+    <div class="lang" role="group" aria-label="Idioma"><button data-lang="es" aria-pressed="true">ES</button><button data-lang="en" aria-pressed="false">EN</button></div>
+    <a class="riaa" href="https://forms.office.com/r/9Ex4YP6EW9" target="_blank" rel="noopener">Pedir asesoría RIAA</a>
    </div>
+  </div>
+  <div class="hero">
+   <div class="brand">Ruta de Investigación Asistida por IA · RIAA</div>
+   <h1>Tinta propia</h1>
+   <p class="lema">Escriba mejor sin dejar de sonar a usted. La herramienta pregunta, revisa y verifica; el texto es suyo.</p>
+   <ol class="journey">
+    <li><a href="#adn"><i>1</i><b>Conozca su estilo</b><small>Suba textos suyos y vea qué lo hace único</small></a></li>
+    <li><a href="#escribir"><i>2</i><b>Escriba con guía</b><small>Responda preguntas y el texto avanza</small></a></li>
+    <li><a href="#corregir"><i>3</i><b>Revise sin perder su voz</b><small>Cambios pequeños y explicados</small></a></li>
+    <li><a href="#citas"><i>4</i><b>Cite y entregue</b><small>Referencias APA comprobadas</small></a></li>
+   </ol>
    <div class="status">
     <span class="chip"><i class="dot" id="stC"></i><span id="stCt">Claude: comprobando</span></span>
     <span class="chip"><i class="dot" id="stS"></i><span id="stSt">Scite: comprobando</span></span>
@@ -76,13 +115,14 @@ nav a[aria-current=page] span{background:var(--band);color:#fff}
   <nav aria-label="Pasos">
    <a href="#adn" data-v="adn"><span>1</span>Mi ADN</a>
    <a href="#escribir" data-v="escribir"><span>2</span>Escribir</a>
-   <a href="#corregir" data-v="corregir"><span>3</span>Corregir</a>
-   <a href="#citas" data-v="citas"><span>4</span>Citas APA 7</a>
-   <a href="#final" data-v="final"><span>5</span>Producto final</a>
-   <a href="#registro" data-v="registro"><span>6</span>Registro</a>
+   <a href="#corregir" data-v="corregir"><span>3</span>Revisar</a>
+   <a href="#citas" data-v="citas"><span>4</span>Citas APA</a>
+   <a href="#final" data-v="final"><span>5</span>Entregar</a>
+   <a href="#registro" data-v="registro"><span>6</span>Mi proceso</a>
   </nav>
  </div>
 </header>
+
 
 <style>
 main.wrap{padding-top:32px;padding-bottom:60px}
@@ -128,8 +168,8 @@ main.wrap{padding-top:32px;padding-bottom:60px}
 
 <section class="view" id="v-adn">
  <div class="head">
-  <div><h2>Primero, su ADN de escritura</h2>
-  <p>Traiga textos que haya escrito usted sin ayuda de IA, idealmente de dos o más tipos: un trabajo académico, un correo, un ensayo, una crónica. Así el ADN separa lo que es suyo de lo que pide cada género. Si solo tiene textos académicos, también sirve. Mínimo 300 palabras; lo ideal son 600 o más.</p></div>
+  <div><h2>Primero, conozca su forma de escribir</h2>
+  <p>Pegue o suba textos que usted haya escrito sin ayuda de IA. Mejor si son de dos o más tipos (un trabajo, un correo, un ensayo): así la herramienta separa lo que es suyo de lo que pide cada tipo de texto. Si solo tiene textos académicos, también sirve. Mínimo 300 palabras.</p></div>
  </div>
  <div class="cols">
   <div class="box">
@@ -146,12 +186,12 @@ main.wrap{padding-top:32px;padding-bottom:60px}
    <p class="note">De los PDF y Word se quitan los números de página y la lista de referencias, que no son su prosa. Un PDF escaneado como imagen no se puede leer.</p>
    <div class="consent"><input type="checkbox" id="cons"><label for="cons" style="margin:0;color:inherit;font-size:14px">Autorizo que mis textos se procesen con Claude para extraer mi perfil, conforme a la Ley 1581 de 2012 y la política de tratamiento de datos de la UAO. El perfil queda guardado solo en este navegador. Evito incluir números de documento, teléfonos o datos de terceros.</label></div>
    <div class="row">
-    <button class="pri" id="bAdn">Extraer mi ADN</button>
+    <button class="pri" id="bAdn">Analizar mi escritura</button>
     <button id="bDemo">Probar con un texto de ejemplo</button>
    </div>
    <div class="msg" id="mAdn" role="status"></div>
   </div>
-  <div id="prof"><div class="empty">Aquí aparecerá su ficha de genoma: cinco dimensiones, cada una con sus genes dominantes (rasgos que se conservan) y sus mutaciones (debilidades que se reparan).</div></div>
+  <div id="prof"><div class="empty">Aquí verá su ficha: cinco aspectos de su escritura, cada uno con lo que lo hace único (se conserva) y lo que conviene mejorar.</div></div>
  </div>
 </section>
 
@@ -223,25 +263,27 @@ main.wrap{padding-top:32px;padding-bottom:60px}
 </style>
 <section class="view" id="v-escribir">
  <div class="head">
-  <div><h2>La página no está en blanco: tiene preguntas</h2>
-  <p>Primero haga el triage y trace el rumbo. Luego escriba lo que salga: la Brújula lee su texto, lo problematiza y le muestra cómo subir de nivel. Cuando haga una pausa, el interlocutor le hace una pregunta y le sugiere arranques y reparaciones hechos con su propio ADN. Al llevar su respuesta a la hoja, la herramienta la integra como prosa con sus mismas palabras: completa la oración y la enlaza con lo anterior, sin agregar ideas. Usted revisa y decide.</p></div>
+  <div><h2>Escriba con guía: la hoja no se queda en blanco</h2>
+  <p>1. Cuente qué va a escribir y pulse «Armar mi plan». 2. Escriba lo que salga. 3. Cuando haga una pausa, la herramienta le hace una pregunta y le sugiere cómo seguir, con su propio estilo. Usted responde con sus palabras y decide qué usar.</p></div>
  </div>
  <div class="box tri">
-  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Triage: qué necesita escribir</h3><button id="bTriT" hidden>Editar triage</button></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>¿Qué va a escribir?</h3><button id="bTriT" hidden>Cambiar datos</button></div>
   <div class="setup" id="triF">
    <div><label for="gen">Tipo de texto</label><select id="gen"></select></div>
    <div><label for="pur">¿Sobre qué quiere escribir?</label><input id="pur" placeholder="Ej.: resultados de Tu Break Cultural en 2026"></div>
    <div><label for="rdr">¿Quién lo va a leer?</label><input id="rdr" placeholder="Ej.: la dirección del CRAI"></div>
    <div><label for="tProp">Propósito</label><select id="tProp"><option>Argumentar una postura</option><option>Informar o explicar</option><option>Reportar resultados o una gestión</option><option>Solicitar o reclamar</option><option>Narrar una experiencia</option><option>Reflexionar</option><option>Persuadir o convencer</option><option>Crear (literario)</option></select></div>
-   <div><label for="tEnc">Encargo y contexto</label><input id="tEnc" placeholder="Ej.: informe semestral; convocatoria de VOCES; tarea de un curso"></div>
+   <div><label for="tEnc">¿Para qué es? (curso, convocatoria, entidad)</label><input id="tEnc" placeholder="Ej.: informe semestral; convocatoria de VOCES; tarea de un curso"></div>
    <div><label for="tTono">Tono</label><select id="tTono"><option>Académico formal</option><option>Institucional</option><option>Crítico y reflexivo</option><option>Cercano y personal</option><option>Narrativo periodístico</option><option>Literario o lírico</option><option>Respetuoso y firme</option></select></div>
    <div><label for="tExt">Extensión</label><select id="tExt"><option value="150">150 palabras · media página</option><option value="300">300 palabras · 1 página</option><option value="600" selected>600 palabras · 2 páginas</option><option value="1000">1000 palabras · 3 a 4 páginas</option><option value="1500">1500 palabras · 5 páginas</option><option value="2500">2500 palabras · 8 a 9 páginas</option><option value="4000">4000 palabras · 13 a 14 páginas</option><option value="6000">6000 palabras · 20 páginas</option></select></div>
-   <div><label for="tPart">Punto de partida</label><select id="tPart"><option>Solo una idea vaga</option><option>Tengo una idea clara</option><option>Tengo datos, notas o lecturas</option><option>Tengo un borrador</option></select></div>
-   <div><label for="tProf">Profundidad que pide el encargo</label><select id="tProf"><option value="2">Descriptiva</option><option value="3">Analítica</option><option value="4" selected>Crítica</option><option value="5">Propositiva</option></select></div>
-   <div style="grid-column:1/-1"><label for="tReq">Requisitos: rúbrica, norma, fecha de entrega, autores obligatorios</label><textarea id="tReq" rows="2"></textarea></div>
+   <div><label for="tPart">¿Cómo empieza?</label><select id="tPart"><option>Solo una idea vaga</option><option>Tengo una idea clara</option><option>Tengo datos, notas o lecturas</option><option>Tengo un borrador</option></select></div>
+   <div><label for="tProf">¿Qué tan a fondo?</label><select id="tProf"><option value="2">Describir</option><option value="3">Analizar</option><option value="4" selected>Cuestionar</option><option value="5">Proponer</option></select></div>
+   <div><label for="tFecha">Fecha de entrega (opcional)</label><input type="date" id="tFecha"></div>
+   <div style="grid-column:2/-1"><label for="tReq">Requisitos: rúbrica, norma, autores obligatorios</label><textarea id="tReq" rows="2"></textarea></div>
   </div>
-  <div class="row" id="triB"><button class="pri" id="bRumbo">Trazar rumbo</button><span class="note" id="mRumbo">Páginas calculadas a doble espacio en Arial 11.</span></div>
+  <div class="row" id="triB"><button class="pri" id="bRumbo">Armar mi plan</button><span class="note" id="mRumbo">Páginas calculadas a doble espacio en Arial 11.</span></div>
   <div id="rumbo"></div>
+  <div id="plan"></div>
  </div>
  <div class="steps" id="steps"></div>
  <p class="note" id="gtip"></p>
@@ -249,40 +291,40 @@ main.wrap{padding-top:32px;padding-bottom:60px}
   <div class="paper">
    <textarea id="doc" aria-label="Su texto" placeholder="Empiece por cualquier parte. Una frase torpe vale más que una hoja vacía."></textarea>
    <div class="extb"><div class="bar"><i id="extI"></i></div><span id="extT"></span></div>
-   <div class="pbar"><span id="wc">0 palabras</span><span>Rasgos de IA: <button class="tic" id="ticN">0</button></span><span class="row"><button id="bCopyDoc">Copiar</button><a href="#final"><button class="pri" tabindex="-1">Producto final</button></a><button id="bDl" hidden>Descargar .txt</button></span></div>
+   <div class="pbar"><span id="wc">0 palabras</span><span>Frases de máquina: <button class="tic" id="ticN">0</button></span><span class="row"><button id="bCopyDoc">Copiar</button><a href="#final"><button class="pri" tabindex="-1">Entregar</button></a><button id="bDl" hidden>Descargar .txt</button></span></div>
   </div>
   <aside class="inter">
    <div class="qcard" aria-live="polite">
-    <small id="qstage">Interlocutor</small>
-    <p class="qtext" id="qtext">Haga el triage, trace el rumbo y pulse «Primera pregunta». También puede empezar a escribir: la Brújula lo leerá.</p>
+    <small id="qstage">Pregunta guía</small>
+    <p class="qtext" id="qtext">Cuente qué va a escribir, pulse «Armar mi plan» y luego «Primera pregunta». También puede empezar a escribir: la Brújula lo leerá.</p>
     <p class="qwhy" id="qwhy"></p>
     <textarea id="ans" rows="4" placeholder="Responda como se lo diría a un amigo. Sin pulir."></textarea>
     <div class="row" style="margin-top:10px">
-     <button class="pri" id="bIns">Llevar al texto</button>
+     <button class="pri" id="bIns">Pasar a mi texto</button>
      <button id="bAsk">Primera pregunta</button>
      <button id="bStuck">Estoy bloqueado</button>
     </div>
     <div id="integ" hidden>
-     <small style="display:block;margin-top:16px">Así quedaría en su texto. Puede editarlo antes de llevarlo.</small>
+     <small style="display:block;margin-top:16px">Así quedaría en su texto. Puede cambiarlo antes de pasarlo.</small>
      <textarea id="integT" rows="7"></textarea>
      <ul class="ichg" id="integC"></ul>
      <p class="iw" id="integW"></p>
-     <div class="row" style="margin-top:10px"><button class="pri" id="bIntOk">Llevar esta versión</button><button id="bIntRaw">Mi respuesta tal cual</button><button id="bIntNo">Volver</button></div>
+     <div class="row" style="margin-top:10px"><button class="pri" id="bIntOk">Pasar esta versión</button><button id="bIntRaw">Mi respuesta tal cual</button><button id="bIntNo">Volver</button></div>
     </div>
    </div>
    <div class="box brj">
-    <div class="row" style="justify-content:space-between"><h3>Brújula</h3><span class="note" id="brjL"></span></div>
+    <div class="row" style="justify-content:space-between"><h3>Brújula de su texto</h3><span class="note" id="brjL"></span></div>
     <ol class="ladder" id="ladder"></ol>
     <p id="brjR" style="margin:10px 0 0"></p>
     <p class="desv" id="brjD"></p>
     <div id="brjP"></div>
    </div>
    <div class="box live">
-    <h3 style="margin-bottom:10px">Sugerencias desde su ADN</h3>
+    <h3 style="margin-bottom:10px">Ideas para seguir, con su estilo</h3>
     <div id="live"></div>
    </div>
    <div class="box">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Preguntas</h3><span class="row"><label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="auto" checked> En tiempo real</label><label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="integOn" checked> Integrar con mi ADN</label></span></div>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Preguntas</h3><span class="row"><label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="auto" checked> En tiempo real</label><label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="integOn" checked> Ajustar a mi estilo</label></span></div>
     <div class="hist" id="hist"><span class="note">Aún no hay preguntas.</span></div>
    </div>
   </aside>
@@ -311,12 +353,12 @@ main.wrap{padding-top:32px;padding-bottom:60px}
 </style>
 <section class="view" id="v-corregir">
  <div class="head">
-  <div><h2>Corrección con su ADN, no con el de la máquina</h2>
-  <p>La herramienta revisa el texto de la hoja y propone cambios mínimos, uno por uno, explicados. Usted acepta o rechaza cada uno. Si una propuesta suena a IA, se lo advierte.</p></div>
+  <div><h2>Revise su texto sin perder su voz</h2>
+  <p>La herramienta lee su texto y propone cambios pequeños, uno por uno y con su razón. Usted acepta o rechaza cada uno. Si un cambio suena a máquina, se lo advierte.</p></div>
   <div class="row">
-   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fM" checked> Mutaciones de mi ADN</label>
-   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fN" checked> Norma y ortotipografía</label>
-   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fK" checked> Cohesión y fragmentos</label>
+   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fM" checked> Mis errores frecuentes</label>
+   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fN" checked> Ortografía y puntuación</label>
+   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fK" checked> Que las ideas se conecten</label>
    <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="fC"> Claridad</label>
    <button class="pri" id="bRev">Revisar mi texto</button>
   </div>
@@ -324,19 +366,19 @@ main.wrap{padding-top:32px;padding-bottom:60px}
  <div class="msg" id="mRev" role="status"></div>
  <div class="cols" style="margin-top:14px">
   <div class="stack3">
-   <div class="box"><h3 style="margin-bottom:12px">Termómetro de voz</h3><div class="meter" id="meter"><span class="note">Escriba al menos 120 palabras y extraiga su ADN para comparar.</span></div></div>
-   <div class="box"><h3 style="margin-bottom:12px">Uniones por revisar</h3><div class="ticl" id="frg"><span class="note">Ningún párrafo arranca como respuesta suelta.</span></div></div>
-   <div class="box ext"><h3 style="margin-bottom:8px">Verificación externa de IA</h3>
+   <div class="box"><h3 style="margin-bottom:12px">¿Sigue sonando a usted?</h3><div class="meter" id="meter"><span class="note">Escriba al menos 120 palabras y analice su escritura en la pestaña 1 para comparar.</span></div></div>
+   <div class="box"><h3 style="margin-bottom:12px">Párrafos sueltos</h3><div class="ticl" id="frg"><span class="note">Ningún párrafo arranca como respuesta suelta.</span></div></div>
+   <div class="box ext"><h3 style="margin-bottom:8px">Revisar en un detector de IA</h3>
     <p style="margin:0 0 10px;font-size:15px">Si su docente o una revista usa detectores, puede revisar el texto en el detector de SciSpace. Copie el texto y péguelo allá.</p>
     <div class="row"><button id="bCopySS">Copiar mi texto</button><a class="btnlink" href="https://scispace.com/ai-detector" target="_blank" rel="noopener">Abrir el detector de SciSpace</a></div>
     <p class="note" style="margin:10px 0 0">Ningún detector da certezas: entrega probabilidades, falla más en español y en textos cortos, y no distingue un texto propio corregido con IA de uno generado por IA. Úselo como una señal más, no como veredicto.</p>
    </div>
-   <div class="box"><h3 style="margin-bottom:12px">Rasgos de IA en su texto</h3><div class="ticl" id="ticl"><span class="note">Sin rasgos detectados.</span></div></div>
+   <div class="box"><h3 style="margin-bottom:12px">Frases que suenan a máquina</h3><div class="ticl" id="ticl"><span class="note">Sin rasgos detectados.</span></div></div>
   </div>
   <div class="stack3" id="sugs"><div class="empty">Las propuestas aparecerán aquí. Lo que está bien escrito se deja como está.</div></div>
  </div>
  <details class="box" style="margin-top:24px">
-  <summary style="cursor:pointer;font-weight:700;min-height:32px">Por qué esta corrección es anti-IA</summary>
+  <summary style="cursor:pointer;font-weight:700;min-height:32px">¿Por qué esta revisión no deja el texto con cara de IA?</summary>
   <div class="rules" style="margin-top:10px">
    <div><span>Lo que suele hacer la IA al corregir</span><span>Lo que hace Tinta propia</span></div>
    <div><span>Reescribe párrafos enteros y deja todos los textos parecidos entre sí.</span><span>Cambia solo el fragmento con problema y conserva su léxico, incluso el regional.</span></div>
@@ -349,6 +391,7 @@ main.wrap{padding-top:32px;padding-bottom:60px}
   </div>
   <p class="note">Base: Padmakumar y He (2024), <a href="https://arxiv.org/abs/2309.05196">reducción de diversidad al coescribir con IA</a>; Sourati et al. (2025), <a href="https://arxiv.org/abs/2502.11266">homogeneización del lenguaje tras los LLM</a>; <a href="https://arxiv.org/abs/2603.18161">estudio de 2026</a> sobre ensayos que se vuelven neutrales al revisarlos con IA; guía de Wikipedia <a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI writing</a>.</p>
  </details>
+ <div style="margin-top:20px"><div class="riaabox"><h3>¿Quiere que una persona revise su texto?</h3><p>El equipo RIAA del CRAI lo acompaña en una asesoría personalizada: revisa su texto con usted, sin escribirlo por usted.</p><div class="row"><a class="btnlink" href="https://forms.office.com/r/9Ex4YP6EW9" target="_blank" rel="noopener">Solicitar asesoría RIAA personalizada</a><button class="cpRiaa">Copiar mi texto para la asesoría</button></div><p class="note">En el formulario cuente qué necesita. Puede llevar su texto o compartirlo en la sesión.</p></div></div>
 </section>
 
 <style>
@@ -366,18 +409,25 @@ main.wrap{padding-top:32px;padding-bottom:60px}
 </style>
 <section class="view" id="v-citas">
  <div class="head">
-  <div><h2>Citas en APA 7, verificadas antes de citarlas</h2>
-  <p>Los artículos se comprueban con Scite: existencia, DOI correcto, retractaciones y revistas depredadoras. Los libros impresos se contrastan con la página legal del ejemplar y con catálogos bibliográficos.</p></div>
+  <div><h2>Citas en APA 7, comprobadas</h2>
+  <p>Pegue un enlace, DOI, ISBN o título y la herramienta arma la referencia en APA 7. Antes de que la use, comprueba que la fuente exista y que no haya sido retractada, es decir, retirada por errores graves o fraude.</p></div>
   <label class="sw" style="margin:0;color:var(--ink)"><input type="checkbox" id="useY" checked> «y» entre autores (APA en español)</label>
  </div>
  <div class="cols">
   <div class="box">
    <div class="ctabs" role="group" aria-label="Tipo de fuente">
-    <button data-c="art" aria-pressed="true">Artículo o DOI</button>
-    <button data-c="lib" aria-pressed="false">Libro impreso</button>
+    <button data-c="cual" aria-pressed="true">Cualquier fuente</button>
+    <button data-c="art" aria-pressed="false">Varios artículos</button>
+    <button data-c="lib" aria-pressed="false">Libro en mano</button>
    </div>
-   <div id="c-art">
-    <label for="artIn">Una referencia o DOI por línea (máximo 20)</label>
+   <div id="c-cual">
+    <label for="cualIn">Pegue un enlace, DOI, ISBN o el título de la fuente</label>
+    <input id="cualIn" placeholder="https://…  ·  10.1016/…  ·  978-…  ·  título">
+    <div class="row" style="margin-top:10px"><button class="pri" id="bCual">Crear referencia</button></div>
+    <p class="note">Sirve para artículos, libros, capítulos, páginas web, tesis, informes, noticias, videos y normas.</p>
+   </div>
+   <div id="c-art" hidden>
+    <label for="artIn">Una referencia o DOI por línea (máximo 20). Se comprueban con Scite si lo tiene conectado, o con la web.</label>
     <textarea id="artIn" rows="6" placeholder="10.1038/s41586-020-2649-2&#10;Padmakumar, V., & He, H. (2024). Does writing with language models reduce content diversity?"></textarea>
     <div class="row" style="margin-top:10px"><button class="pri" id="bArt">Verificar y formatear</button></div>
    </div>
@@ -399,7 +449,8 @@ main.wrap{padding-top:32px;padding-bottom:60px}
    <div id="cres"></div>
   </div>
   <div class="box">
-   <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Referencias</h3><span class="row"><button id="bCopyRef">Copiar lista</button><button id="bClrRef">Vaciar</button></span></div>
+   <div class="row" style="justify-content:space-between;margin-bottom:12px"><h3>Referencias</h3><span class="row"><button id="bRwAll">Revisar retractaciones</button><button id="bCopyRef">Copiar lista</button><button id="bClrRef">Vaciar</button></span></div>
+   <p class="note" style="margin-top:0">Las retractaciones se comprueban con la base de Retraction Watch (Crossref), actualizada al <span id="rwF">4 de diciembre de 2026</span>.</p>
    <div id="refs"><span class="note">La lista se ordena alfabéticamente con sangría francesa.</span></div>
   </div>
  </div>
@@ -448,20 +499,22 @@ main.wrap{padding-top:32px;padding-bottom:60px}
     <button id="bFinTxt" hidden>Descargar .txt</button>
    </div>
    <p class="note" id="mFin">Pegue en Word o Google Docs: se conservan cursivas, sangrías y el interlineado.</p>
+   <div style="margin-top:16px"><div class="riaabox"><h3>¿Quiere que una persona revise su texto?</h3><p>El equipo RIAA del CRAI lo acompaña en una asesoría personalizada: revisa su texto con usted, sin escribirlo por usted.</p><div class="row"><a class="btnlink" href="https://forms.office.com/r/9Ex4YP6EW9" target="_blank" rel="noopener">Solicitar asesoría RIAA personalizada</a><button class="cpRiaa">Copiar mi texto para la asesoría</button></div><p class="note">En el formulario cuente qué necesita. Puede llevar su texto o compartirlo en la sesión.</p></div></div>
   </div>
-  <div class="sheet" id="prev" aria-label="Vista previa del documento"></div>
+  <div class="sheet" id="prev" data-noi18n aria-label="Vista previa del documento"></div>
  </div>
 </section>
 
 <section class="view" id="v-registro">
  <div class="head">
-  <div><h2>Registro de autoría</h2>
-  <p>Todo lo que la IA preguntó, propuso y verificó, y lo que usted decidió. Sirve para declarar el uso de IA con honestidad ante un docente o una revista.</p></div>
+  <div><h2>Mi proceso de escritura</h2>
+  <p>Muestra cómo escribió su texto: qué escribió usted, qué pegó y en qué lo ayudó la IA. Sirve para declarar el uso de IA con honestidad ante un docente o una revista.</p></div>
   <button id="bReset">Borrar todo lo guardado</button>
  </div>
  <div class="cols">
+  <div class="box" style="grid-column:1/-1"><h3>Cómo llegó el texto a la hoja</h3><div id="aut"></div></div>
   <div class="box"><h3 style="margin-bottom:12px">Declaración de uso de IA</h3><p class="decl" id="decl"></p><button id="bCopyDecl">Copiar declaración</button></div>
-  <div class="box"><h3 style="margin-bottom:12px">Bitácora</h3><div class="log" id="log"><span class="note">Sin actividad todavía.</span></div></div>
+  <div class="box"><h3 style="margin-bottom:12px">Historial</h3><div class="log" id="log"><span class="note">Sin actividad todavía.</span></div></div>
  </div>
  <p class="note" style="margin-top:20px">Tinta propia es un desarrollo del servicio RIAA del CRAI de la Universidad Autónoma de Occidente. Sus textos, su perfil y su bitácora se guardan solo en este navegador.</p>
 </section>
@@ -476,6 +529,14 @@ const ital=s=>esc(s).replace(/\*([^*]+)\*/g,'<i>$1</i>');
 const KEY='tintaPropia.v1';
 let S={profile:null,samples:'',consent:false,doc:'',genre:'ensayo',purpose:'',reader:'',covered:[],qs:[],refs:[],log:[],sugs:[],live:[],tri:{},rumbo:null,enfoque:null,brj:null,fin:{tit:'',aut:'',cur:'',city:'',dest:'',asu:'',anx:'',ref:true,decl:false}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={...S,...o,fin:{...S.fin,...(o.fin||{})}}}catch(e){}
+/* ---------- idioma ---------- */
+if(!S.lang)S.lang='es';
+const EN={},ENRX=[];
+const tr=s=>(S.lang==='en'&&EN[s])||s;
+const LX=(es,en)=>S.lang==='en'?en:es;
+const LANGLINE=()=>S.lang==='en'?'IMPORTANT: write every text value of your JSON answer in clear, simple English. Keep the JSON keys and fixed values (ids, "tipo", "si", "no_confirmado") exactly as specified.':'Escriba todos los textos de su respuesta en español sencillo.';
+if(!S.aut)S.aut={tec:0,peg:0,res:0,int:0,cor:0,arr:0};
+
 let tSave;const save=()=>{clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},300)};
 const now=()=>{const d=new Date();return d.toLocaleDateString('es-CO',{day:'2-digit',month:'short'})+' '+d.toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'})};
 const log=(tipo,det)=>{S.log.push({t:now(),tipo,det:String(det).slice(0,220)});save();renderLog()};
@@ -547,6 +608,11 @@ function scan(t){
 }
 
 function frags(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).filter(x=>/^(?:Que|Porque|Poder|Haber|Para que|El hecho de que|Lo de que)(?![\p{L}])/u.test(x)).map(x=>x.split(/(?<=[.!?…])\s/)[0].slice(0,120).replace(/[.…]+$/,''))}
+/* ---------- legibilidad (Fernández Huerta) ---------- */
+function sil(w){w=w.toLowerCase().replace(/y$/,'i');const g=w.match(/[aeiouáéíóúü]+/g)||[];let n=0;for(const x of g){n++;for(let i=1;i<x.length;i++)if(/[aeoáéóíú]/.test(x[i-1])&&/[aeoáéóíú]/.test(x[i]))n++}return Math.max(1,n)}
+function legib(t){const w=W(t),N=w.length,F=SENT(t).length||1;if(N<50)return null;const sy=w.reduce((a,x)=>a+sil(x),0),v=Math.round(206.84-0.60*(sy*100/N)-1.02*(F*100/N));
+ const e=v>=90?LX('muy fácil','very easy'):v>=80?LX('fácil','easy'):v>=70?LX('algo fácil','fairly easy'):v>=60?LX('normal','standard'):v>=50?LX('algo difícil','fairly difficult'):v>=30?LX('difícil','difficult'):LX('muy difícil','very difficult');return {v,e}}
+
 /* ---------- Claude y conectores ---------- */
 let sample=null,mcp=null,dls=null,webOK=false,busy=false;
 const stat=(id,on,txt)=>{$('#st'+id).className='dot '+(on===null?'':on?'on':'off');$('#st'+id+'t').textContent=txt};
@@ -582,14 +648,14 @@ const profTxt=()=>{const p=S.profile;if(!p||!p.ai)return 'No hay perfil de ADN: 
 const VIEWS=['adn','escribir','corregir','citas','final','registro'];
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):(S.profile?'escribir':'adn');
  $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
- if(v==='corregir'){renderMeter();renderTics()}if(v==='registro')renderDecl();if(v==='final')syncFinal()}
+ if(v==='corregir'){renderMeter();renderTics()}if(v==='registro'){renderDecl();renderAut()}if(v==='final')syncFinal()}
 addEventListener('hashchange',route);
 
 /* ---------- 1. ADN ---------- */
-const DIMS=[['lexico','Léxico'],['sintaxis','Sintaxis'],['puntuacion','Puntuación y ortotipografía'],['discurso','Discurso y retórica'],['identidad','Marcadores de identidad']];
+const DIMS=[['lexico','Palabras (léxico)'],['sintaxis','Oraciones (sintaxis)'],['puntuacion','Puntuación y ortografía'],['discurso','Cómo argumenta (discurso)'],['identidad','Su sello personal']];
 const metOf=(id,m)=>({
- lexico:[['Variedad léxica (MATTR)',m.mattr+'%'],['Palabras de 7+ letras',m.longW+'%'],['Letras por palabra',m.wl]],
- sintaxis:[['Palabras por oración',m.mean],['Variación del ritmo',m.sd],['Oraciones de +35 palabras',m.longP+'%'],['Gerundios por 1000',m.ger]],
+ lexico:[['Variedad de palabras',m.mattr+'%'],['Palabras de 7+ letras',m.longW+'%'],['Letras por palabra',m.wl]],
+ sintaxis:[['Palabras por oración',m.mean],['Cambio de ritmo',m.sd],['Oraciones de +35 palabras',m.longP+'%'],['Gerundios cada 1000 palabras',m.ger]],
  puntuacion:[['Comas por 1000',m.comma],['Punto y coma',m.semi],['Dos puntos',m.colon],['Paréntesis',m.paren],['Rayas y guiones',m.dash],['Comillas',m.q],['¿? ¡! sin apertura',m.qOpen]],
  discurso:[['Conectores',m.conns.map(x=>x[0]).join(', ')||'pocos'],['Conectores por 1000',m.connR],['Primera persona por 1000',m.first],['Palabras por párrafo',m.parW]],
  identidad:[['Expresiones recurrentes',m.ng.map(x=>'«'+x[0]+'»').join(', ')||'ninguna repetida'],['Arranques frecuentes',m.starts.map(x=>'«'+x[0]+'…»').join(', ')||'variados']]
@@ -602,13 +668,13 @@ function renderProf(){
  `<div class="dims">${DIMS.map(([id,n],i)=>{const d=ad[id]||{};return `<article class="dim"><h3><i>${i+1}</i>${esc(n)}</h3>
   ${d.rasgo?`<p style="margin:8px 0 0">${esc(d.rasgo)}</p>`:''}
   <div class="met">${metOf(id,p.m).map(x=>`<div><b>${esc(x[1])}</b><small>${esc(x[0])}</small></div>`).join('')}</div>
-  ${p.ai?`<div class="gm"><div class="gene"><h4>Genes dominantes · se conservan</h4><ul>${(d.genes||[]).map(g=>`<li>${esc(g.rasgo)}${g.evidencia?` <q>${esc(g.evidencia)}</q>`:''}</li>`).join('')||'<li>—</li>'}</ul></div>
-  <div class="mut"><h4>Mutaciones · se reparan</h4><ul>${(d.mutaciones||[]).map(g=>`<li>${esc(g.rasgo)}${g.evidencia?` <q>${esc(g.evidencia)}</q>`:''}${g.reparacion?`<br><span class="note">${esc(g.reparacion)}</span>`:''}</li>`).join('')||'<li>—</li>'}</ul></div></div>`:''}
+  ${p.ai?`<div class="gm"><div class="gene"><h4>Lo que lo hace único · se conserva</h4><ul>${(d.genes||[]).map(g=>`<li>${esc(g.rasgo)}${g.evidencia?` <q>${esc(g.evidencia)}</q>`:''}</li>`).join('')||'<li>—</li>'}</ul></div>
+  <div class="mut"><h4>Lo que conviene mejorar</h4><ul>${(d.mutaciones||[]).map(g=>`<li>${esc(g.rasgo)}${g.evidencia?` <q>${esc(g.evidencia)}</q>`:''}${g.reparacion?`<br><span class="note">${esc(g.reparacion)}</span>`:''}</li>`).join('')||'<li>—</li>'}</ul></div></div>`:''}
  </article>`}).join('')}</div>
- ${p.ai&&((p.ai.estables||[]).length||(p.ai.por_tipo||[]).length||p.ai.nota_alcance)?`<div class="box" style="margin-top:14px"><h3>Lo estable y lo que cambia con el género</h3>${(p.ai.estables||[]).length?`<p style="margin:8px 0 4px"><b>Rasgos estables, su ADN más firme:</b></p><ul style="margin:0;padding-left:18px">${p.ai.estables.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(p.ai.por_tipo||[]).length?`<p style="margin:10px 0 4px"><b>Según el tipo de texto:</b></p><ul style="margin:0;padding-left:18px">${p.ai.por_tipo.map(x=>`<li><b>${esc(String(x.tipo||'').split(' (')[0])}:</b> ${esc(x.rasgo)}</li>`).join('')}</ul>`:''}${p.ai.nota_alcance?`<p class="note" style="margin:10px 0 0">${esc(p.ai.nota_alcance)}</p>`:''}</div>`:''}
+ ${p.ai&&((p.ai.estables||[]).length||(p.ai.por_tipo||[]).length||p.ai.nota_alcance)?`<div class="box" style="margin-top:14px"><h3>Lo que siempre es suyo y lo que cambia según el texto</h3>${(p.ai.estables||[]).length?`<p style="margin:8px 0 4px"><b>Aparece en todos sus textos:</b></p><ul style="margin:0;padding-left:18px">${p.ai.estables.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${(p.ai.por_tipo||[]).length?`<p style="margin:10px 0 4px"><b>Según el tipo de texto:</b></p><ul style="margin:0;padding-left:18px">${p.ai.por_tipo.map(x=>`<li><b>${esc(String(x.tipo||'').split(' (')[0])}:</b> ${esc(x.rasgo)}</li>`).join('')}</ul>`:''}${p.ai.nota_alcance?`<p class="note" style="margin:10px 0 0">${esc(p.ai.nota_alcance)}</p>`:''}</div>`:''}
  ${(p.porTipo||[]).length>1?`<div class="box scroll" style="margin-top:14px"><h3>Sus métricas por tipo de texto</h3><table class="ptab"><thead><tr><th>Tipo</th><th>Palabras</th><th>Palabras por oración</th><th>Variedad léxica</th><th>Comas /1000</th><th>1.ª persona /1000</th></tr></thead><tbody>${p.porTipo.map(t=>`<tr><td>${esc(t.tipo.split(' (')[0])}</td><td>${t.N}</td><td>${t.mean}</td><td>${t.mattr}%</td><td>${t.comma}</td><td>${t.first}</td></tr>`).join('')}</tbody></table></div>`:''}
- ${p.ai&&p.ai.formulas&&p.ai.formulas.length?`<div class="box" style="margin-top:14px"><h3>Su huella</h3><p style="margin:8px 0 0">${p.ai.formulas.map(f=>'«'+esc(f)+'»').join(' · ')}</p></div>`:''}
- <div class="row" style="margin-top:14px"><a href="#escribir"><button class="pri">Empezar a escribir con este ADN</button></a><button id="bCopyProf">Copiar ficha</button></div>`;
+ ${p.ai&&p.ai.formulas&&p.ai.formulas.length?`<div class="box" style="margin-top:14px"><h3>Frases que lo identifican</h3><p style="margin:8px 0 0">${p.ai.formulas.map(f=>'«'+esc(f)+'»').join(' · ')}</p></div>`:''}
+ <div class="row" style="margin-top:14px"><a href="#escribir"><button class="pri">Empezar a escribir</button></a><button id="bCopyProf">Copiar ficha</button></div>`;
  $('#bCopyProf').onclick=()=>copy(profTxt(),$('#bCopyProf'));
 }
 const DEMO='Siempre he creído que uno no elige los libros, que los libros lo eligen a uno, y que esa elección ocurre en los lugares menos pensados: en la fila del banco, en un bus que se demora más de la cuenta, en la sala de espera de un médico que nunca llega a tiempo. A mí me pasó en el MIO, entre Chiminangos y la Universidad, con un libro de crónicas que alguien había dejado olvidado en la silla.\n\nLo abrí por aburrimiento. Lo seguí por terquedad. Y lo terminé porque, de alguna manera que todavía no sé explicar bien, las historias de ese señor se parecían a las de mi barrio, a las de mi abuela, a las que uno oye en la tienda de la esquina cuando nadie cree que está escuchando.\n\nDesde entonces leo en los buses. No porque sea más productivo, que no lo es, sino porque el ruido de la ciudad me obliga a meterme más adentro del libro, como quien se tapa con la cobija cuando afuera llueve. Lo anterior no significa que todo el mundo deba leer así; significa que cada quien tiene su lugar, y que encontrarlo es la mitad del trabajo.\n\nHay gente que me pregunta cómo hago para concentrarme. La verdad es que no me concentro: me distraigo hacia adentro.';
@@ -652,26 +718,26 @@ $('#file').onchange=async e=>{const msgs=[];
   if(empty>=0)S.sams[empty]=s;else S.sams.push(s);msgs.push(f.name+': '+W(t).length+' palabras'+(S.modo==='varios'?'. Indique de qué tipo es.':'.'))}
  renderSams();save();$('#mAdn').textContent=msgs.join(' ');e.target.value=''};
 const DEMO2='La lectura en voz alta, en el contexto de los clubes universitarios, ha sido abordada como una práctica de mediación que excede la transmisión de contenidos. En este trabajo se analizan las sesiones del primer semestre de 2026, en las que participaron estudiantes de distintos programas, con el fin de identificar qué condiciones favorecen la permanencia de los asistentes. Lo anterior supone una pregunta metodológica: ¿cómo medir la permanencia sin reducirla al número de asistentes por sesión? Para responderla se tomó como unidad de análisis la recurrencia, es decir, la asistencia de una misma persona a tres o más sesiones consecutivas. Los resultados muestran que la recurrencia aumenta cuando la sesión combina un texto breve, una pregunta abierta y un producto colectivo, y que disminuye cuando la lectura previa es extensa. Esto va más allá de una preferencia de formato: indica que la permanencia depende de que el asistente perciba que su lectura, por mínima que sea, tiene un lugar en la conversación.';
-$('#bDemo').onclick=()=>{S.modo='varios';$$('input[name=modo]').forEach(r=>r.checked=r.value==='varios');S.sams=[{tipo:'Reflexivo o personal (diario, crónica, blog)',texto:DEMO,src:'ejemplo'},{tipo:ACAD,texto:DEMO2,src:'ejemplo'}];renderSams();save();$('#mAdn').textContent='Dos textos de ejemplo cargados, escritos para esta demostración: uno reflexivo y uno académico. Marque la autorización y pulse «Extraer mi ADN».'};
+$('#bDemo').onclick=()=>{S.modo='varios';$$('input[name=modo]').forEach(r=>r.checked=r.value==='varios');S.sams=[{tipo:'Reflexivo o personal (diario, crónica, blog)',texto:DEMO,src:'ejemplo'},{tipo:ACAD,texto:DEMO2,src:'ejemplo'}];renderSams();save();$('#mAdn').textContent='Dos textos de ejemplo cargados, escritos para esta demostración: uno reflexivo y uno académico. Marque la autorización y pulse «Analizar mi escritura».'};
 let soloOk=false;
 $('#bAdn').onclick=async()=>{const b=$('#bAdn');
  const ok=S.sams.filter(s=>W(s.texto).length>=80),n=ok.reduce((a,s)=>a+W(s.texto).length,0),tipos=[...new Set(ok.map(samTipo).filter(Boolean))];
  if(ok.some(s=>!samTipo(s))){$('#mAdn').textContent='Indique el tipo de texto de cada muestra.';return}
  if(n<300){$('#mAdn').textContent='Necesito al menos 300 palabras útiles (cada muestra cuenta desde 80 palabras). Lo ideal son 600 o más.';return}
- if(S.modo==='varios'&&tipos.length<2&&!soloOk){soloOk=true;$('#mAdn').textContent='Solo hay textos de un tipo ('+tipos[0].split(' (')[0]+'). Con varios tipos el ADN separa lo que es suyo de lo que pide cada género. Agregue otro tipo de texto o pulse otra vez «Extraer mi ADN» para seguir con este perfil.';return}
+ if(S.modo==='varios'&&tipos.length<2&&!soloOk){soloOk=true;$('#mAdn').textContent='Solo hay textos de un tipo ('+tipos[0].split(' (')[0]+'). Con varios tipos el ADN separa lo que es suyo de lo que pide cada género. Agregue otro tipo de texto o pulse otra vez «Analizar mi escritura» para seguir con este perfil.';return}
  if(!S.consent){$('#mAdn').textContent='Marque la autorización de tratamiento de datos para continuar.';return}
  soloOk=false;
  const all=ok.map(s=>s.texto).join('\n\n'),m=stats(all),porTipo=tipos.map(t=>{const tx=ok.filter(s=>samTipo(s)===t).map(s=>s.texto).join('\n\n'),st=stats(tx);return {tipo:t,N:st.N,mean:st.mean,sd:st.sd,mattr:st.mattr,comma:st.comma,first:st.first,connR:st.connR}});
  const alcance=tipos.length>=2?'varios':tipos[0]===ACAD?'academico':'un_tipo';
  S.profile={m,ai:null,at:now(),tipos,porTipo,alcance};renderProf();save();
  if(!sample){$('#mAdn').textContent=aiMsg({code:'no_sample'});return}
- hold(b,true,'Leyendo su escritura…');$('#mAdn').textContent='';
+ hold(b,true,LX('Leyendo su escritura…','Reading your writing…'));$('#mAdn').textContent='';
  const per=Math.floor(16000/ok.length);
  const prompt=['Usted es lingüista y editor del servicio RIAA del CRAI UAO. Extraiga el ADN de escritura del autor de estas muestras en español, en cinco dimensiones: lexico, sintaxis, puntuacion (puntuación y ortotipografía), discurso (discurso y retórica) e identidad (marcadores de identidad: giros, muletillas, fórmulas propias).',
  alcance==='varios'?'Las muestras son de tipos distintos ('+tipos.join('; ')+'). Compárelas: el ADN verdadero son los rasgos que se mantienen en todos los tipos ("estables"); lo que cambia según el género va en "por_tipo". Base los genes sobre todo en los rasgos estables.':'Todas las muestras son de un solo tipo ('+tipos[0]+'). Advierta en "nota_alcance" qué rasgos podrían deberse al género y no al autor; deje "por_tipo" con ese único tipo.',
  'Reglas: describa rasgos observables con evidencia literal de menos de 15 palabras copiada de las muestras, sin tomarla de citas de otros autores. No juzgue si el texto fue generado o corregido con IA. "genes" = rasgos valiosos que una corrección debe conservar. "mutaciones" = debilidades recurrentes (errores normativos, vicios, ambigüedades, repeticiones) con una reparación concreta en una línea. Máximo 3 genes y 3 mutaciones por dimensión. Si una dimensión no tiene mutaciones claras, deje la lista vacía. Escriba en español, trato de usted, sin adornos.',
  'Métricas de todas las muestras: '+JSON.stringify(m),'Métricas por tipo: '+JSON.stringify(porTipo),
- 'Devuelva solo JSON con esta forma: {"resumen":"dos oraciones que describan la voz del autor","estables":["rasgos que aparecen en todos los tipos"],"por_tipo":[{"tipo":"","rasgo":"cómo cambia su escritura en ese tipo, una oración"}],"nota_alcance":"","dimensiones":[{"id":"lexico","nombre":"Léxico","rasgo":"una oración","genes":[{"rasgo":"","evidencia":""}],"mutaciones":[{"rasgo":"","evidencia":"","reparacion":""}]}],"formulas":["fórmulas o giros propios, literales"]} con las cinco dimensiones en el orden indicado.',
+ LANGLINE(),'Devuelva solo JSON con esta forma: {"resumen":"dos oraciones que describan la voz del autor","estables":["rasgos que aparecen en todos los tipos"],"por_tipo":[{"tipo":"","rasgo":"cómo cambia su escritura en ese tipo, una oración"}],"nota_alcance":"","dimensiones":[{"id":"lexico","nombre":"Léxico","rasgo":"una oración","genes":[{"rasgo":"","evidencia":""}],"mutaciones":[{"rasgo":"","evidencia":"","reparacion":""}]}],"formulas":["fórmulas o giros propios, literales"]} con las cinco dimensiones en el orden indicado.',
  ok.map((s,i)=>'MUESTRA '+(i+1)+' — tipo: '+samTipo(s)+'\n"""\n'+s.texto.slice(0,per)+'\n"""').join('\n\n')].join('\n\n');
  try{const r=await ai(prompt,{tier:'complex'});if(!r||!Array.isArray(r.dimensiones))throw{message:'formato'};S.profile.ai=r;save();renderProf();log('ADN','Perfil extraído de '+n+' palabras en '+tipos.length+(tipos.length===1?' tipo':' tipos')+' de texto');$('#mAdn').textContent='Listo. Revise su ficha: si algo no le suena a usted, agregue otra muestra y vuelva a extraer.'}
  catch(e){$('#mAdn').textContent=aiMsg(e)}
@@ -687,7 +753,7 @@ function renderSteps(){const g=G[S.genre],q=S.qs[S.qs.length-1];
  $('#steps').innerHTML=parts().map(([id,n,w,f])=>`<span class="chip ${S.covered.includes(id)?'done':''} ${q&&!q.ans&&q.etapa===id?'now':''}" title="${esc(f||'')}">${esc(n)}${w?` <small>· ${w}</small>`:''}</span>`).join('');
  $('#gtip').textContent=g.tip||''}
 function renderQ(){const q=S.qs[S.qs.length-1];
- if(q&&!q.done){$('#qtext').textContent=q.q;$('#qwhy').textContent=q.why||'';$('#qstage').textContent='Pregunta '+S.qs.length+' · '+((parts().find(x=>x[0]===q.etapa)||[])[1]||'Interlocutor')}
+ if(q&&!q.done){$('#qtext').textContent=q.q;$('#qwhy').textContent=q.why||'';$('#qstage').textContent='Pregunta '+S.qs.length+' · '+((parts().find(x=>x[0]===q.etapa)||[])[1]||'Pregunta guía')}
  $('#bAsk').textContent=S.qs.length?'Otra pregunta':'Primera pregunta';
  const h=S.qs.slice(-10).reverse();
  $('#hist').innerHTML=h.length?h.map(x=>`<div class="${x.ans?'a':''}"><b>${esc(x.q)}</b>${x.ans?`<br><span class="note">Respondida y llevada al texto</span>`:x.done?`<br><span class="note">Saltada</span>`:''}</div>`).join(''):'<span class="note">Aún no hay preguntas.</span>';
@@ -698,15 +764,36 @@ doc.addEventListener('keyup',keepCur);doc.addEventListener('click',keepCur);
 doc.oninput=()=>{S.doc=doc.value;keepCur();counts();save();
  clearTimeout(tIdle);if($('#auto').checked)tIdle=setTimeout(()=>{const q=S.qs[S.qs.length-1],grow=doc.value.length-lastAsk.length;
   if(Math.abs(grow)>=60&&(!q||q.done||q.ans||grow>=200))ask('pausa')},7000)};
-['gen','pur','rdr'].forEach(id=>$('#'+id).onchange=()=>{S.genre=$('#gen').value;S.purpose=$('#pur').value;S.reader=$('#rdr').value;if(id==='gen'){S.covered=[];if(S.rumbo){S.rumbo=null;S.enfoque=null;S.brj=null;renderRumbo();renderBrj();$('#mRumbo').textContent='Cambió el tipo de texto: vuelva a trazar el rumbo.'}}save();renderSteps()});
+['gen','pur','rdr'].forEach(id=>$('#'+id).onchange=()=>{S.genre=$('#gen').value;S.purpose=$('#pur').value;S.reader=$('#rdr').value;if(id==='gen'){S.covered=[];if(S.rumbo){S.rumbo=null;S.enfoque=null;S.brj=null;renderRumbo();renderBrj();$('#mRumbo').textContent='Cambió el tipo de texto: vuelva a armar el plan.'}}save();renderSteps()});
+/* ---------- calendario (como el Assignment Calculator) ---------- */
+function planStages(){const g=S.genre,lit=['cuento','poema'].includes(g),doc2=['carta','formal','peticion'].includes(g);
+ return [[.07,LX('Entender el encargo y armar el plan','Understand the task and make a plan'),LX('Pestaña Escribir: «¿Qué va a escribir?» y «Armar mi plan»','Write tab: "What are you writing?" and "Make my plan"')],
+  [.25,lit?LX('Explorar ideas y leer textos modelo','Explore ideas and read model texts'):doc2?LX('Reunir datos y documentos','Gather facts and documents'):LX('Buscar y leer fuentes','Find and read sources'),LX('Guarde sus fuentes en Citas APA a medida que lee','Save your sources in APA citations as you read')],
+  [.35,LX('Escribir el borrador por partes','Write the draft part by part'),parts().map(p=>p[1]).join(' · ')],
+  [.2,LX('Dejar reposar y revisar','Let it rest and revise'),LX('Pestaña Revisar: cambios pequeños con su estilo','Revise tab: small changes in your own style')],
+  [.13,LX('Citas, formato y entrega','Citations, format and submission'),LX('Pestañas Citas APA y Entregar','APA citations and Submit tabs')]]}
+function renderPlan(){const el=$('#plan'),f=S.tri.fecha;if(!el)return;if(!f){el.innerHTML='';return}
+ const hoy=new Date();hoy.setHours(0,0,0,0);const fin=new Date(f+'T00:00:00'),dias=Math.round((fin-hoy)/864e5);
+ if(dias<1){el.innerHTML='<p class="desv">'+LX('La fecha de entrega ya pasó o es hoy: concéntrese en revisar y entregar.','The due date has passed or is today: focus on revising and submitting.')+'</p>';return}
+ let acc=0;const fm=d=>d.toLocaleDateString(S.lang==='en'?'en-US':'es-CO',{weekday:'short',day:'numeric',month:'short'});
+ el.innerHTML='<h3 style="margin:16px 0 0">'+LX('Su calendario: ','Your schedule: ')+dias+LX(dias===1?' día hasta la entrega':' días hasta la entrega',dias===1?' day until it is due':' days until it is due')+'</h3><ol class="plan">'+planStages().map(([p,n,h])=>{const ini=new Date(hoy.getTime()+Math.round(acc*dias)*864e5);acc+=p;const fi=new Date(hoy.getTime()+Math.max(0,Math.round(acc*dias)-1)*864e5);const cls=hoy>=ini&&hoy<=fi?'hoy':hoy>fi?'ya':'';return `<li class="${cls}"><span>${esc(fm(fi))}</span><span><b>${esc(n)}</b><small>${esc(h)}</small></span></li>`}).join('')+'</ol><p class="note">'+LX('Fecha límite sugerida para terminar cada etapa. Si su docente fijó fechas intermedias, mandan esas.','Suggested date to finish each stage. If your teacher set interim dates, those come first.')+'</p>'}
+/* ---------- mapa de autoría (como los informes de autoría) ---------- */
+doc.addEventListener('beforeinput',e=>{const t=e.inputType||'';if(t==='insertText')S.aut.tec+=(e.data||'').length;else if(t==='insertLineBreak'||t==='insertParagraph')S.aut.tec+=1});
+doc.addEventListener('paste',e=>{const x=(e.clipboardData&&e.clipboardData.getData('text'))||'';S.aut.peg+=x.length;save()});
+function autPct(){const a=S.aut,us=a.tec+a.res,tot=us+a.peg+a.int+a.cor+a.arr;if(!tot)return null;const p=x=>Math.round(x*100/tot);return {tot,us:p(us),peg:p(a.peg),int:p(a.int),ia:p(a.cor+a.arr)}}
+function renderAut(){const P=autPct(),el=$('#aut');if(!el)return;
+ if(!P){el.innerHTML='<span class="note">'+LX('Cuando escriba en la hoja, aquí verá de dónde salió cada parte del texto.','When you write on the page, you will see here where each part of the text came from.')+'</span>';return}
+ const C=[['us','#8a1428',LX('Escrito por usted','Written by you')],['int','#e2728a',LX('Sus respuestas, ajustadas por la IA a su estilo','Your answers, adjusted by AI to your style')],['ia','#6b5d61',LX('Sugerencias de la IA que usted aceptó','AI suggestions you accepted')],['peg','#c77d00',LX('Pegado de otra fuente','Pasted from another source')]];
+ el.innerHTML='<div class="authbar">'+C.map(([k,c])=>P[k]?`<i style="width:${P[k]}%;background:${c}"></i>`:'').join('')+'</div><div class="leg">'+C.map(([k,c,n])=>`<span><b style="background:${c}"></b>${esc(n)}: ${P[k]} %</span>`).join('')+'</div><p class="note" style="margin:10px 0 0">'+LX('Cuenta los caracteres que entraron a la hoja; no mide lo que borró. En lugar de adivinar con un detector, muestra cómo se escribió el texto.','Counts the characters that went onto the page; it does not measure what you deleted. Instead of guessing with a detector, it shows how the text was written.')+'</p>'}
+
 /* ---------- Triage, rumbo y brújula ---------- */
 const LIT=()=>['cuento','poema'].includes(S.genre);
-const LV=()=>LIT()?['Contar','Mostrar','Tensionar','Sugerir','Resignificar']:['Enunciar','Explicar','Relacionar','Problematizar','Proponer'];
+const LV=()=>LIT()?['Contar','Mostrar','Tensionar','Sugerir','Resignificar']:['Decir','Explicar','Relacionar','Cuestionar','Proponer'];
 const LVD=()=>LIT()?'1 Contar: dice lo que pasa; 2 Mostrar: escenas, imágenes y sentidos en lugar de explicaciones; 3 Tensionar: deseo, obstáculo o conflicto; 4 Sugerir: subtexto, ambigüedad, lo no dicho; 5 Resignificar: el final o la imagen cambian el sentido de todo':'1 Enunciar: afirma o describe; 2 Explicar: da causas y razones; 3 Relacionar: conecta con datos, autores u otros casos; 4 Problematizar: examina supuestos, tensiones y contraejemplos; 5 Proponer: toma posición, responde objeciones y abre consecuencias';
 function parts(){return S.rumbo&&Array.isArray(S.rumbo.estructura)&&S.rumbo.estructura.length?S.rumbo.estructura.map(e=>[e.id,e.nombre,e.palabras,e.funcion]):G[S.genre].p}
-const TRI={tProp:'prop',tEnc:'enc',tTono:'tono',tExt:'ext',tPart:'part',tProf:'prof',tReq:'req'};
-Object.entries(TRI).forEach(([id,k])=>{$('#'+id).value=S.tri[k]||$('#'+id).value;S.tri[k]=$('#'+id).value;$('#'+id).onchange=$('#'+id).oninput=()=>{S.tri[k]=$('#'+id).value;save();if(k==='ext'||k==='prof'){counts();renderBrj()}}});
-function triTxt(){const t=S.tri;return 'ENCARGO: tipo de texto '+G[S.genre].n+'; tema: '+(S.purpose||'sin definir')+'; lector: '+(S.reader||'sin definir')+'; propósito: '+t.prop+'; contexto: '+(t.enc||'sin definir')+'; tono: '+t.tono+'; extensión meta: '+t.ext+' palabras; punto de partida: '+t.part+'; profundidad meta: nivel '+t.prof+' de 5'+(t.req?'; requisitos: '+t.req:'')+'.'}
+const TRI={tProp:'prop',tEnc:'enc',tTono:'tono',tExt:'ext',tPart:'part',tProf:'prof',tReq:'req',tFecha:'fecha'};
+Object.entries(TRI).forEach(([id,k])=>{$('#'+id).value=S.tri[k]||$('#'+id).value;S.tri[k]=$('#'+id).value;$('#'+id).onchange=$('#'+id).oninput=()=>{S.tri[k]=$('#'+id).value;save();if(k==='fecha')renderPlan();if(k==='ext'||k==='prof'){counts();renderBrj()}}});
+function triTxt(){const t=S.tri;return 'ENCARGO: tipo de texto '+G[S.genre].n+'; tema: '+(S.purpose||'sin definir')+'; lector: '+(S.reader||'sin definir')+'; propósito: '+t.prop+'; contexto: '+(t.enc||'sin definir')+'; tono: '+t.tono+'; extensión meta: '+t.ext+' palabras; punto de partida: '+t.part+'; profundidad meta: nivel '+t.prof+' de 5'+(t.fecha?'; fecha de entrega: '+t.fecha:'')+(t.req?'; requisitos: '+t.req:'')+'.'}
 function rumboTxt(){const r=S.rumbo;if(!r)return 'Aún no hay rumbo trazado.';const e=r.enfoques&&S.enfoque!=null?r.enfoques[S.enfoque]:null;
  return 'RUMBO: pregunta problematizadora: '+r.problema+'\nSupuestos por examinar: '+(r.supuestos||[]).join('; ')+'\nEnfoque elegido: '+(e?e.nombre+' — '+e.pregunta:'ninguno todavía')+'\nPautas de tono: '+(r.tono||[]).join('; ')}
 function triOpen(on){$('#triF').hidden=!on;$('#triB').hidden=!on;$('#bTriT').hidden=on||!S.rumbo}
@@ -716,28 +803,28 @@ function renderRumbo(){const r=S.rumbo,el=$('#rumbo');
  triOpen(false);
  el.innerHTML=`<div class="rumbo">
   <div class="rg">
-   <div><small>Diagnóstico</small><p>${esc(r.diagnostico)}</p>
-    <small>Pregunta problematizadora</small><p class="rq">${esc(r.problema)}</p>
-    ${(r.supuestos||[]).length?`<small>Supuestos que su texto debe examinar</small><ul>${r.supuestos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   <div><small>Lo que pide su texto</small><p>${esc(r.diagnostico)}</p>
+    <small>La pregunta de fondo</small><p class="rq">${esc(r.problema)}</p>
+    ${(r.supuestos||[]).length?`<small>Ideas que conviene revisar antes de darlas por ciertas</small><ul>${r.supuestos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    </div>
-   <div><small>Elija un enfoque</small><div class="enf">${(r.enfoques||[]).map((e,i)=>`<button data-enf="${i}" aria-pressed="${S.enfoque===i}"><b>${esc(e.nombre)}</b><span>${esc(e.pregunta)}</span><em>${esc(e.por_que||'')}</em></button>`).join('')}</div></div>
+   <div><small>Elija un camino</small><div class="enf">${(r.enfoques||[]).map((e,i)=>`<button data-enf="${i}" aria-pressed="${S.enfoque===i}"><b>${esc(e.nombre)}</b><span>${esc(e.pregunta)}</span><em>${esc(e.por_que||'')}</em></button>`).join('')}</div></div>
   </div>
   <div class="rg">
-   <div><small>Tono</small><ul>${(r.tono||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-   ${(r.alertas||[]).filter(Boolean).length?`<div><small>Alertas del encargo</small><ul class="alr">${r.alertas.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+   <div><small>Cómo debe sonar</small><ul>${(r.tono||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   ${(r.alertas||[]).filter(Boolean).length?`<div><small>Atención</small><ul class="alr">${r.alertas.filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
   </div></div>`}
 $('#rumbo').onclick=e=>{const b=e.target.closest('[data-enf]');if(!b)return;S.enfoque=+b.dataset.enf;save();renderRumbo();log('Enfoque elegido',S.rumbo.enfoques[S.enfoque].nombre);if($('#auto').checked)ask('enfoque')};
 $('#bRumbo').onclick=async()=>{const b=$('#bRumbo');
  if(!S.purpose&&!doc.value.trim()){$('#mRumbo').textContent='Escriba primero sobre qué quiere escribir.';$('#pur').focus();return}
  if(!sample){$('#mRumbo').textContent=aiMsg({code:'no_sample'});return}
- hold(b,true,'Trazando rumbo…');$('#mRumbo').textContent='';
+ hold(b,true,LX('Armando su plan…','Making your plan…'));$('#mRumbo').textContent='';
  const prompt=['Usted es la Brújula de escritura del CRAI UAO (servicio RIAA). Haga un triage exhaustivo de lo que esta persona necesita escribir y trace el rumbo. No escriba el texto ni frases para él.',
  triTxt(),
  'Problematice el tema como lo haría un buen asesor: encuentre la tensión central, los lugares comunes y los supuestos que el texto debería examinar, y proponga 3 enfoques distintos que conserven las palabras clave del tema. En textos literarios, problematizar es encontrar el conflicto, la tensión o la imagen que inquieta, y los enfoques son puntos de vista, narradores o tonos posibles. En un derecho de petición la estructura sigue el artículo 16 de la Ley 1755 de 2015 y el problema es qué se pide exactamente y con qué fundamento.',
  'La estructura reparte la extensión meta entre partes adecuadas al género (la suma debe dar la meta; ids en minúsculas sin espacios). Las pautas de tono son concretas (persona gramatical, registro, longitud de oraciones, qué evitar) y se ajustan al ADN del autor cuando lo hay. En "alertas" señale riesgos reales del encargo: extensión poco realista para la profundidad, plazos legales, norma APA, datos personales, requisitos sin cumplir. Trato de usted.',
  profTxt(),
  doc.value.trim()?'Texto ya escrito:\n"""\n'+doc.value.slice(0,4000)+'\n"""':'Aún no hay texto escrito.',
- 'Devuelva solo JSON: {"diagnostico":"2 o 3 oraciones","problema":"una pregunta","supuestos":[""],"enfoques":[{"nombre":"","pregunta":"","por_que":""}],"estructura":[{"id":"","nombre":"","palabras":0,"funcion":""}],"tono":[""],"nivel_meta":'+S.tri.prof+',"alertas":[""]}'].join('\n\n');
+ LANGLINE(),'Devuelva solo JSON: {"diagnostico":"2 o 3 oraciones","problema":"una pregunta","supuestos":[""],"enfoques":[{"nombre":"","pregunta":"","por_que":""}],"estructura":[{"id":"","nombre":"","palabras":0,"funcion":""}],"tono":[""],"nivel_meta":'+S.tri.prof+',"alertas":[""]}'].join('\n\n');
  try{const r=await ai(prompt,{tier:'complex'});if(!r||!r.problema||!Array.isArray(r.estructura))throw{message:'formato'};
   r.estructura=r.estructura.filter(x=>x&&x.id&&x.nombre).map(x=>({...x,id:String(x.id),palabras:Math.max(0,+x.palabras||0)}));
   S.rumbo=r;S.enfoque=null;S.covered=[];save();renderRumbo();renderSteps();renderBrj();log('Rumbo trazado',r.problema)}
@@ -749,7 +836,7 @@ function renderExt(){const n=W(doc.value).length,m=+S.tri.ext||0;if(!m){$('#extT
 function renderBrj(){const B=S.brj,L=LV(),meta=(S.rumbo&&+S.rumbo.nivel_meta)||+S.tri.prof||0,cur2=B?+B.nivel||0:0;
  $('#ladder').innerHTML=L.map((l,i)=>`<li class="${i+1<=cur2?'on':''} ${i+1===meta?'meta':''}" title="${i+1===meta?'Nivel que pide el encargo':''}">${i+1}. ${esc(l)}</li>`).join('');
  $('#brjL').textContent=B?'Nivel '+cur2+' de 5'+(meta?' · meta '+meta:''):(meta?'Meta: nivel '+meta:'');
- $('#brjR').innerHTML=B&&B.rumbo?'<b>Rumbo:</b> '+esc(B.rumbo):'<span class="note">Cuando escriba, la Brújula leerá su texto, lo ubicará en esta escalera y le dirá hacia dónde seguir.</span>';
+ $('#brjR').innerHTML=B&&B.rumbo?'<b>'+tr('Siga por aquí:')+'</b> '+esc(B.rumbo):'<span class="note">'+tr('Cuando escriba, la Brújula le dirá en qué nivel va su texto y qué hacer después.')+'</span>';
  $('#brjD').textContent=B&&B.desvio?B.desvio:'';
  $('#brjP').innerHTML=B&&(B.problemas||[]).length?B.problemas.map((p,i)=>`<div class="pb"><span class="tag">${esc(p.tipo||'Problema')}</span>${p.fragmento?`<q>${esc(p.fragmento)}</q>`:''}<p>${esc(p.pregunta)}</p><button data-pq="${i}">Responder esta</button></div>`).join(''):''}
 $('#brjP').onclick=e=>{const i=e.target.dataset.pq;if(i==null)return;const p=S.brj.problemas[+i],q=S.qs[S.qs.length-1];if(q&&!q.ans)q.done=true;
@@ -769,7 +856,7 @@ async function ask(why){
  ANTI,
  'Preguntas anteriores:\n'+prev,
  'Texto hasta ahora ('+W(t).length+' palabras), parte final:\n"""\n'+(t.slice(-2500)||'(página en blanco)')+'\n"""',
- 'Devuelva solo JSON: {"pregunta":"","porque":"una línea: qué parte del texto ayuda a construir","etapa":"id de la parte","cubiertas":["ids de las partes que el texto ya desarrolla"],"nivel":1,"problemas":[{"tipo":"","fragmento":"","pregunta":""}],"rumbo":"","desvio":"","sugerencias":[{"tipo":"arranque|gen|reparacion","texto":"","original":"","propuesta":""}]}'].join('\n\n');
+ LANGLINE(),'Devuelva solo JSON: {"pregunta":"","porque":"una línea: qué parte del texto ayuda a construir","etapa":"id de la parte","cubiertas":["ids de las partes que el texto ya desarrolla"],"nivel":1,"problemas":[{"tipo":"","fragmento":"","pregunta":""}],"rumbo":"","desvio":"","sugerencias":[{"tipo":"arranque|gen|reparacion","texto":"","original":"","propuesta":""}]}'].join('\n\n');
  try{const r=await ai(prompt);if(!r||!r.pregunta)throw{message:'formato'};
   S.live=(Array.isArray(r.sugerencias)?r.sugerencias:[]).filter(s=>s&&s.texto&&(s.tipo==='gen'||(s.tipo==='arranque'&&W(s.texto).length<=14&&!scan(s.texto).count)||(s.tipo==='reparacion'&&s.original&&s.propuesta&&s.original!==s.propuesta&&t.includes(s.original)&&scan(s.propuesta).count<=scan(s.original).count))).slice(0,3);renderLive();
   const q=S.qs[S.qs.length-1];if(q&&!q.ans)q.done=true;
@@ -781,6 +868,7 @@ async function ask(why){
  busy=false;hold(b,false);renderQ()}
 $('#bAsk').onclick=()=>ask('boton');$('#bStuck').onclick=()=>ask('bloqueo');
 function putText(txt,ans,how){
+ if(how==='Respuesta integrada con su ADN')S.aut.int+=txt.length;else S.aut.res+=txt.length;
  const v=doc.value,p=cur==null?v.length:cur,before=v.slice(0,p).replace(/\s+$/,''),after=v.slice(p).replace(/^\s+/,'');
  const ins=(before?'\n\n':'')+txt+(after?'\n\n':'');doc.value=before+ins+after;cur=(before+ins).length;S.doc=doc.value;
  const q=S.qs[S.qs.length-1];if(q&&!q.ans){q.ans=ans;q.done=true}
@@ -803,7 +891,7 @@ $('#bIns').onclick=async()=>{const a=$('#ans').value.trim(),b=$('#bIns');if(!a){
  'Respuesta del autor:\n"""\n'+a+'\n"""',
  'Texto anterior al punto de inserción:\n"""\n'+(prevT||'(inicio del texto)')+'\n"""',
  nextT?'Texto que sigue:\n"""\n'+nextT+'\n"""':'',
- 'Devuelva solo JSON: {"texto":"la respuesta integrada, lista para pegar","cambios":["una línea por cada cambio que hizo y por qué, en trato de usted"]}'].join('\n\n');
+ LANGLINE(),'Devuelva solo JSON: {"texto":"la respuesta integrada, lista para pegar","cambios":["una línea por cada cambio que hizo y por qué, en trato de usted"]}'].join('\n\n');
  try{const r=await ai(prompt);if(!r||!r.texto)throw{message:'formato'};pendAns=a;
   $('#integT').value=r.texto.trim();$('#integC').innerHTML=(r.cambios||[]).slice(0,6).map(c=>`<li>${esc(c)}</li>`).join('');
   $('#integW').textContent=guard(a,r.texto,prevT+' '+(q?q.q:''));$('#integ').hidden=false;$('#integT').focus()}
@@ -815,28 +903,30 @@ $('#bIntNo').onclick=()=>{$('#integ').hidden=true};
 $('#ticN').onclick=()=>{location.hash='corregir'};
 async function copy(txt,b){try{await navigator.clipboard.writeText(txt);if(b){const o=b.textContent;b.textContent='Copiado';setTimeout(()=>b.textContent=o,1400)}}catch(e){if(b)b.textContent='Seleccione y copie a mano'}}
 $('#bCopyDoc').onclick=e=>copy(doc.value,e.currentTarget);
+$$('.cpRiaa').forEach(b=>b.onclick=e=>{copy(doc.value,e.currentTarget);log('Asesoría RIAA','Texto copiado para la asesoría')});
 $('#bCopySS').onclick=e=>{copy(doc.value,e.currentTarget);log('Verificación externa','Texto copiado para el detector de SciSpace')};
 $('#bDl').onclick=async()=>{if(!dls)return;try{await dls.save({filename:'mi-texto-tinta-propia.txt',data:new Blob([doc.value],{type:'text/plain'})});log('Descarga','Texto descargado')}catch(e){}};
 function renderLive(){const L=S.live||[];
- $('#live').innerHTML=L.length?L.map((s,i)=>s.tipo==='arranque'?`<div class="lv"><span class="tag">Arranque en su voz</span><p class="frag">«${esc(s.texto)}…»</p>${s.st?'<span class="note">Usado en su respuesta</span>':`<div class="row"><button data-lu="${i}">Usar en mi respuesta</button></div>`}</div>`
- :s.tipo==='reparacion'?`<div class="lv"><span class="tag">Reparación de una mutación</span><p class="frag"><span class="del">${esc(s.original)}</span> → <span class="ins">${esc(s.propuesta)}</span></p><span class="note">${esc(s.texto)}</span>${s.st?`<span class="note">${s.st==='ok'?'Aplicada en la hoja':s.st==='gone'?'El fragmento ya cambió':'Descartada'}</span>`:`<div class="row"><button class="pri" data-la="${i}">Aplicar</button><button data-ld="${i}">Descartar</button></div>`}</div>`
- :`<div class="lv"><span class="tag">Gen dominante para lo que sigue</span><p style="margin:0">${esc(s.texto)}</p></div>`).join('')
- :'<span class="note">'+(S.profile&&S.profile.ai?'Llegan con cada pregunta: arranques de oración con sus giros, consejos para usar sus genes y reparaciones de sus mutaciones.':'Extraiga su ADN en la pestaña 1 para recibir sugerencias en su propia voz. Mientras tanto se basan en el tipo de texto.')+'</span>'}
+ $('#live').innerHTML=L.length?L.map((s,i)=>s.tipo==='arranque'?`<div class="lv"><span class="tag">Empiece así, con su estilo</span><p class="frag">«${esc(s.texto)}…»</p>${s.st?'<span class="note">Usado en su respuesta</span>':`<div class="row"><button data-lu="${i}">Usar en mi respuesta</button></div>`}</div>`
+ :s.tipo==='reparacion'?`<div class="lv"><span class="tag">Arregle un error frecuente</span><p class="frag"><span class="del">${esc(s.original)}</span> → <span class="ins">${esc(s.propuesta)}</span></p><span class="note">${esc(s.texto)}</span>${s.st?`<span class="note">${s.st==='ok'?'Aplicada en la hoja':s.st==='gone'?'El fragmento ya cambió':'Descartada'}</span>`:`<div class="row"><button class="pri" data-la="${i}">Aplicar</button><button data-ld="${i}">Descartar</button></div>`}</div>`
+ :`<div class="lv"><span class="tag">Use su fortaleza</span><p style="margin:0">${esc(s.texto)}</p></div>`).join('')
+ :'<span class="note">'+(S.profile&&S.profile.ai?'Llegan con cada pregunta: inicios de oración con sus giros, consejos para usar sus fortalezas y arreglos de sus errores frecuentes.':'Analice su escritura en la pestaña 1 para recibir ideas con su propio estilo. Mientras tanto se basan en el tipo de texto.')+'</span>'}
 $('#live').onclick=e=>{const d=e.target.dataset;let s;
- if(d.lu!=null){s=S.live[+d.lu];const a=$('#ans');a.value=(a.value.trim()?a.value.trim()+' ':'')+s.texto+' ';s.st='ok';a.focus();a.setSelectionRange(a.value.length,a.value.length);log('Arranque usado',s.texto)}
- if(d.la!=null){s=S.live[+d.la];const ix=doc.value.indexOf(s.original);if(ix<0)s.st='gone';else{doc.value=doc.value.slice(0,ix)+s.propuesta+doc.value.slice(ix+s.original.length);S.doc=doc.value;s.st='ok';counts();log('Reparación aplicada',s.original+' → '+s.propuesta)}}
+ if(d.lu!=null){s=S.live[+d.lu];const a=$('#ans');a.value=(a.value.trim()?a.value.trim()+' ':'')+s.texto+' ';s.st='ok';S.aut.arr+=s.texto.length;a.focus();a.setSelectionRange(a.value.length,a.value.length);log('Arranque usado',s.texto)}
+ if(d.la!=null){s=S.live[+d.la];const ix=doc.value.indexOf(s.original);if(ix<0)s.st='gone';else{doc.value=doc.value.slice(0,ix)+s.propuesta+doc.value.slice(ix+s.original.length);S.doc=doc.value;s.st='ok';S.aut.cor+=s.propuesta.length;counts();log('Reparación aplicada',s.original+' → '+s.propuesta)}}
  if(d.ld!=null){s=S.live[+d.ld];s.st='no';log('Reparación descartada',s.original)}
  if(s){save();renderLive()}};
-renderRumbo();renderBrj();counts();renderQ();renderLive();
+renderRumbo();renderBrj();renderPlan();counts();renderQ();renderLive();
 
 /* ---------- 3. Corregir ---------- */
-function renderTics(){const fr=frags(doc.value);$('#frg').innerHTML=fr.length?fr.map(x=>`<div><b>Arranca como respuesta suelta</b><br><span class="note">«${esc(x)}…»</span><br>Recupere el sujeto o el verbo principal para que la oración se sostenga sola. «Revisar mi texto» con «Cohesión y fragmentos» le propone cómo.</div>`).join(''):'<span class="note">Ningún párrafo arranca como respuesta suelta.</span>';const r=scan(doc.value);
+function renderTics(){const fr=frags(doc.value);$('#frg').innerHTML=fr.length?fr.map(x=>`<div><b>Arranca como respuesta suelta</b><br><span class="note">«${esc(x)}…»</span><br>Recupere el sujeto o el verbo principal para que la oración se sostenga sola. «Revisar mi texto» con «Que las ideas se conecten» le propone cómo.</div>`).join(''):'<span class="note">Ningún párrafo arranca como respuesta suelta.</span>';const r=scan(doc.value);
  $('#ticl').innerHTML=r.list.length?r.list.map(x=>`<div><b>${esc(x.n)}</b> · ${x.hits.length}${x.flag?'':' <span class="note">(aislado: puede ser suyo)</span>'}<br><span class="note">«${esc(x.hits.slice(0,2).join('» · «').slice(0,140))}»</span><br>${esc(x.fix)}</div>`).join(''):'<span class="note">Sin rasgos detectados.</span>'}
 function voice(){const a=stats(doc.value),b=S.profile.m,rows=[['Largo de oración','mean'],['Ritmo (variación)','sd'],['Variedad léxica','mattr'],['Comas','comma'],['Conectores','connR']].map(([l,k])=>[l,Math.max(0,Math.round(100-Math.min(100,Math.abs(a[k]-b[k])*100/Math.max(b[k],1))))]);return {rows,avg:Math.round(rows.reduce((x,r)=>x+r[1],0)/rows.length)}}
-function renderMeter(){const p=S.profile,n=W(doc.value).length;
- if(!p||n<120){$('#meter').innerHTML='<span class="note">Escriba al menos 120 palabras y extraiga su ADN para comparar.</span>';return}
- const a=stats(doc.value),b=p.m,rows=[['Largo de oración','mean'],['Ritmo (variación)','sd'],['Variedad léxica','mattr'],['Comas','comma'],['Conectores','connR']];
- $('#meter').innerHTML=rows.map(([l,k])=>{const s=Math.max(0,Math.round(100-Math.min(100,Math.abs(a[k]-b[k])*100/Math.max(b[k],1))));return `<div class="mrow"><span>${l}</span><div class="bar"><i style="width:${s}%"></i></div><b>${s}%</b></div>`}).join('')+'<p class="note">Parecido de este texto con su ADN. Por debajo de 60 % la voz se está alejando de la suya.</p>'}
+function renderMeter(){const p=S.profile,n=W(doc.value).length,lg=legib(doc.value);
+ const lh=lg?`<div class="mrow"><span>${tr('Facilidad de lectura')}</span><div class="bar"><i style="width:${Math.max(0,Math.min(100,lg.v))}%"></i></div><b>${lg.v}</b></div><p class="note" style="margin:0">${esc(lg.e)} · ${tr('Índice Fernández Huerta. En textos académicos es normal entre 30 y 60; para un público amplio, apunte a 60 o más.')}</p>`:'';
+ if(!p||n<120){$('#meter').innerHTML=lh+'<span class="note">'+tr('Escriba al menos 120 palabras y analice su escritura en la pestaña 1 para comparar.')+'</span>';return}
+ const V=voice();
+ $('#meter').innerHTML=lh+V.rows.map(([l,s])=>`<div class="mrow"><span>${tr(l)}</span><div class="bar"><i style="width:${s}%"></i></div><b>${s}%</b></div>`).join('')+'<p class="note">'+tr('Parecido de este texto con su estilo. Por debajo de 60 % se está alejando de su voz.')+'</p>'}
 function renderSugs(){
  if(!S.sugs.length){$('#sugs').innerHTML='<div class="empty">Las propuestas aparecerán aquí. Lo que está bien escrito se deja como está.</div>';return}
  $('#sugs').innerHTML=S.sugs.map((s,i)=>{const ai2=scan(s.propuesta).count>scan(s.original).count;
@@ -845,7 +935,7 @@ function renderSugs(){
   <p style="margin:0;font-size:15px">${esc(s.porque)}</p>${ai2?'<span class="warnb">Esta propuesta introduce un rasgo de IA: le sugiero rechazarla.</span>':''}
   ${s.st?`<span class="note">${s.st==='ok'?'Aceptada':s.st==='no'?'Rechazada':'El fragmento ya no está en el texto'}</span>`:`<div class="row"><button class="pri" data-a="${i}">Aceptar</button><button data-r="${i}">Rechazar</button></div>`}</article>`}).join('')}
 $('#sugs').onclick=e=>{const a=e.target.dataset.a,r=e.target.dataset.r;
- if(a!=null){const s=S.sugs[+a],ix=doc.value.indexOf(s.original);if(ix<0)s.st='gone';else{doc.value=doc.value.slice(0,ix)+s.propuesta+doc.value.slice(ix+s.original.length);S.doc=doc.value;s.st='ok';log('Corrección aceptada',s.original+' → '+s.propuesta)}}
+ if(a!=null){const s=S.sugs[+a],ix=doc.value.indexOf(s.original);if(ix<0)s.st='gone';else{doc.value=doc.value.slice(0,ix)+s.propuesta+doc.value.slice(ix+s.original.length);S.doc=doc.value;s.st='ok';S.aut.cor+=s.propuesta.length;log('Corrección aceptada',s.original+' → '+s.propuesta)}}
  if(r!=null){const s=S.sugs[+r];s.st='no';log('Corrección rechazada',s.original)}
  if(a!=null||r!=null){save();renderSugs();counts();renderMeter();renderTics()}};
 $('#bRev').onclick=async()=>{
@@ -858,18 +948,18 @@ $('#bRev').onclick=async()=>{
  const prompt=['Usted es corrector del servicio RIAA del CRAI UAO. Revise el texto según: '+f.join('; ')+'.',ANTI,profTxt(),
  'Tipo de texto: '+G[S.genre].n+'.',
  'Entregue como máximo 15 propuestas, ordenadas por importancia. "original" debe ser un fragmento copiado LITERALMENTE del texto (entre 2 y 25 palabras, con su puntuación exacta; en problemas de cohesión puede ser la oración completa, hasta 70 palabras) y "propuesta" el mismo fragmento corregido con el mínimo cambio. "porque" explica en una línea, en trato de usted, qué falla y por qué. Si el texto no necesita cambios, devuelva la lista vacía.',
- 'Devuelva solo JSON: {"sugerencias":[{"original":"","propuesta":"","dimension":"lexico|sintaxis|puntuacion|discurso|identidad","tipo":"mutación|norma|cohesión|claridad","porque":""}],"fortalezas":["máximo 2 rasgos logrados del texto, concretos"]}',
+ LANGLINE(),'Devuelva solo JSON: {"sugerencias":[{"original":"","propuesta":"","dimension":"lexico|sintaxis|puntuacion|discurso|identidad","tipo":"mutación|norma|cohesión|claridad","porque":""}],"fortalezas":["máximo 2 rasgos logrados del texto, concretos"]}',
  'TEXTO:\n"""\n'+t.slice(0,15000)+'\n"""'].join('\n\n');
  try{const r=await ai(prompt);const L=(r&&r.sugerencias)||[];
   S.sugs=L.filter(s=>s.original&&s.propuesta&&s.original!==s.propuesta&&t.includes(s.original));save();renderSugs();
-  $('#mRev').textContent=(r.fortalezas&&r.fortalezas.length?'Lo logrado: '+r.fortalezas.join(' · ')+'. ':'')+(S.sugs.length?S.sugs.length+' propuestas para revisar.':'No hay cambios que proponer: el texto se queda como está.');
+  $('#mRev').textContent=(r.fortalezas&&r.fortalezas.length?LX('Lo logrado: ','What works: ')+r.fortalezas.join(' · ')+'. ':'')+(S.sugs.length?LX(S.sugs.length+' propuestas para revisar.',S.sugs.length+' suggestions to review.'):LX('No hay cambios que proponer: el texto se queda como está.','No changes to suggest: the text stays as it is.'));
   log('Revisión',S.sugs.length+' propuestas')}
  catch(e){$('#mRev').textContent=aiMsg(e)}
  hold(b,false)};
 renderSugs();
 
 /* ---------- 4. Citas ---------- */
-$$('.ctabs button').forEach(b=>b.onclick=()=>{$$('.ctabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#c-art').hidden=b.dataset.c!=='art';$('#c-lib').hidden=b.dataset.c!=='lib'});
+$$('.ctabs button').forEach(b=>b.onclick=()=>{$$('.ctabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));['cual','art','lib'].forEach(c=>$('#c-'+c).hidden=b.dataset.c!==c)});
 const useY=()=>$('#useY').checked;
 const fixAmp=s=>useY()?s.replace(/,? & /g,(m)=>m.startsWith(',')?', y ':' y '):s;
 const surn=a=>a.split(',')[0].trim();
@@ -889,10 +979,10 @@ function isbnOk(s){const x=String(s).replace(/[^0-9Xx]/g,'').toUpperCase();
  if(x.length===10){let t=0;for(let i=0;i<10;i++){if(x[i]==='X'&&i!==9)return false;t+=(x[i]==='X'?10:+x[i])*(10-i)}return t%11===0}
  if(x.length===13&&/^\d+$/.test(x)){let t=0;for(let i=0;i<13;i++)t+=(+x[i])*(i%2?3:1);return t%10===0}return false}
 $('#lIs').oninput=()=>{const v=$('#lIs').value.trim();$('#isbnM').textContent=!v?'':isbnOk(v)?'ISBN válido (dígito de control correcto).':'El ISBN no cuadra: revise cada dígito en la página legal.'};
-function addRef(r){if(S.refs.some(x=>x.text===r.text))return;S.refs.push(r);save();renderRefs();log('Referencia',r.text.replace(/\*/g,''))}
+function addRef(r){if(S.refs.some(x=>x.text===r.text))return;S.refs.push(r);save();renderRefs();log('Referencia',r.text.replace(/\*/g,''));rwLoad().then(()=>{const s=rwSync(r.doi||r.text,r.tit);if(s==='retractado'){r.bad=rwLabel(s);save();renderRefs()}else if(s==='preocupacion'){r.warn=rwLabel(s);save();renderRefs()}})}
 function renderRefs(){
  const L=[...S.refs].sort((a,b)=>a.text.replace(/\*/g,'').localeCompare(b.text.replace(/\*/g,''),'es'));
- $('#refs').innerHTML=L.length?L.map(r=>`<div><p class="ref">${ital(r.text)}</p><div class="row" style="margin:-4px 0 14px 2em"><span class="badge ${r.bad?'b-bad':r.v?'b-ok':'b-no'}">${esc(r.bad||r.v||'Sin verificar')}</span>${r.cita?`<button data-ins="${esc(r.cita)}">Insertar ${esc(r.cita)}</button>`:''}<button data-del="${esc(r.text)}">Quitar</button></div></div>`).join(''):'<span class="note">La lista se ordena alfabéticamente con sangría francesa.</span>'}
+ $('#refs').innerHTML=L.length?L.map(r=>`<div><p class="ref">${ital(r.text)}</p><div class="row" style="margin:-4px 0 14px 2em"><span class="badge ${r.bad?'b-bad':r.v?'b-ok':'b-no'}">${esc(r.bad||r.v||tr('Sin verificar'))}</span>${r.warn?`<span class="badge b-no">${esc(r.warn)}</span>`:''}${r.cita?`<button data-ins="${esc(r.cita)}">Insertar ${esc(r.cita)}</button>`:''}<button data-del="${esc(r.text)}">Quitar</button></div></div>`).join(''):'<span class="note">La lista se ordena alfabéticamente con sangría francesa.</span>'}
 $('#refs').onclick=e=>{const i=e.target.dataset.ins,d=e.target.dataset.del;
  if(i){const p=cur==null?doc.value.length:cur;doc.value=doc.value.slice(0,p).replace(/\s*$/,' ')+i+doc.value.slice(p);S.doc=doc.value;cur=p+i.length+1;save();counts();e.target.textContent='Insertada en la hoja'}
  if(d){S.refs=S.refs.filter(x=>x.text!==d);save();renderRefs()}};
@@ -900,15 +990,15 @@ $('#bClrRef').onclick=()=>{S.refs=[];save();renderRefs()};
 $('#bCopyRef').onclick=async e=>{const L=[...S.refs].sort((a,b)=>a.text.replace(/\*/g,'').localeCompare(b.text.replace(/\*/g,''),'es'));if(!L.length)return;
  const plain=L.map(r=>r.text.replace(/\*/g,'')).join('\n'),html=L.map(r=>`<p style="margin-left:.5in;text-indent:-.5in;font-family:Arial;font-size:11pt">${ital(r.text)}</p>`).join('');
  try{if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);e.target.textContent='Copiada con cursivas';setTimeout(()=>e.target.textContent='Copiar lista',1400)}else copy(plain,e.target)}catch(x){copy(plain,e.target)}};
-function resCard(o){return `<div class="res"><div class="row"><span class="badge ${o.cls}">${esc(o.badge)}</span>${o.extra||''}</div>${o.text?`<p class="ref" style="margin:0">${ital(o.text)}</p>`:''}${o.note?`<span class="note">${esc(o.note)}</span>`:''}${o.src||''}${o.add?`<div class="row"><button class="pri" data-add="${o.add}">Añadir a referencias</button></div>`:''}</div>`}
+function resCard(o){return `<div class="res"><div class="row"><span class="badge ${o.cls}">${esc(o.badge)}</span>${o.extra||''}</div>${o.text?`<p class="ref" style="margin:0">${ital(o.text)}</p>`:''}${o.note?`<span class="note">${esc(o.note)}</span>`:''}${o.src||''}${o.add!=null?`<label for="ed${o.add}" style="margin-top:4px">${tr('Puede corregir la referencia antes de añadirla. Las cursivas van entre asteriscos.')}</label><textarea id="ed${o.add}" rows="3">${esc(o.text)}</textarea><div class="row"><button class="pri" data-add="${o.add}">${tr('Añadir a referencias')}</button></div>`:''}</div>`}
 let pend=[];
-$('#cres').onclick=e=>{const k=e.target.dataset.add;if(k!=null&&pend[+k]){addRef(pend[+k]);e.target.textContent='Añadida';e.target.disabled=true}};
+$('#cres').onclick=e=>{const k=e.target.dataset.add;if(k!=null&&pend[+k]){const ta=$('#ed'+k);if(ta&&ta.value.trim())pend[+k].text=ta.value.trim();addRef(pend[+k]);e.target.textContent='Añadida';e.target.disabled=true}};
 const mcpMsg=e=>({server_not_connected:'Scite no está conectado en su cuenta. Agréguelo en claude.ai → Configuración → Conectores.',needs_reauth:'Su conexión con Scite venció. Reconéctela en claude.ai → Configuración → Conectores.',not_in_manifest:'Usted no autorizó a esta página a usar Scite.',approval_required:'La consulta a Scite necesita su aprobación; vuelva a pulsar el botón.',blocked_by_policy:'Scite no está disponible para esta página.',held_export:(e&&e.message)||'Los conectores no están disponibles en esta vista.'}[e&&e.code]||'Scite no respondió ('+((e&&e.code)||'error')+').');
 async function webVerify(kind,data){
  const prompt=['Verifique en fuentes bibliográficas reales si existe esta '+(kind==='libro'?'obra impresa (libro)':'publicación académica')+'. Busque en catálogos y bases confiables (WorldCat, Open Library, Google Books, Biblioteca Nacional de Colombia, Dialnet, Crossref, el sitio de la editorial o de la revista).',
  'Datos dados por el usuario: '+JSON.stringify(data),
  'Si los datos no coinciden con los registros, explíquelo en "discrepancias". No invente: si no encuentra un registro, responda existe "no_confirmado". Los autores van como "Apellido, Nombre".',
- 'Devuelva solo JSON: {"existe":"si|no_confirmado","datos":{"autores":[""],"anio":"","titulo":"","edicion":"","editorial":"","isbn":"","doi":"","revista":"","volumen":"","numero":"","paginas":""},"discrepancias":[""],"fuentes":[{"titulo":"","url":"https://..."}],"nota":""}'].join('\n\n');
+ LANGLINE(),'Devuelva solo JSON: {"existe":"si|no_confirmado","datos":{"autores":[""],"anio":"","titulo":"","edicion":"","editorial":"","isbn":"","doi":"","revista":"","volumen":"","numero":"","paginas":""},"discrepancias":[""],"fuentes":[{"titulo":"","url":"https://..."}],"nota":""}'].join('\n\n');
  return ai(prompt,{web:true})}
 const srcHtml=f=>(f||[]).filter(x=>/^https:\/\//.test(x.url||'')).slice(0,4).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.titulo||x.url)}</a>`).join('');
 $('#bArt').onclick=async()=>{
@@ -917,16 +1007,16 @@ $('#bArt').onclick=async()=>{
  const dois=lines.filter(x=>/^(https?:\/\/(dx\.)?doi\.org\/)?10\.\d{4,}\//i.test(x)).map(x=>x.replace(/^https?:\/\/(dx\.)?doi\.org\//i,''));
  const refs=lines.filter(x=>!dois.includes(x.replace(/^https?:\/\/(dx\.)?doi\.org\//i,'')));
  try{
-  if(!mcp)throw{code:'capability_disabled'};
-  const v=(await mcp.callTool('Scite','verify_papers',{dois,references:refs,user_intent:'reference_check'})).payload||{};
+  rwLoad();if(!mcp)throw{code:'capability_disabled'};
+  await rwLoad();const v=(await mcp.callTool('Scite','verify_papers',{dois,references:refs,user_intent:'reference_check'})).payload||{};
   const P=v.papers||[],ok=P.filter(p=>p.status==='verified'),okD=ok.map(p=>p.doi||p.matchedDoi).filter(Boolean);
   let apa={};if(okD.length){const bib=(await mcp.callTool('Scite','bibliography',{dois:okD,format:'apa',user_intent:'reference_check'})).payload||{};
    const nf=new Set((bib.notFound||[]).map(x=>String(x).toLowerCase()));const lines2=String(bib.content||'').split('\n').map(x=>x.trim()).filter(Boolean);let j=0;
    okD.forEach(d=>{if(!nf.has(d.toLowerCase())&&lines2[j])apa[d.toLowerCase()]=lines2[j++]})}
   $('#cres').innerHTML=P.map(p=>{const d=p.doi||p.matchedDoi,label=p.reference||d||'';
    if(p.status!=='verified')return resCard({cls:'b-no',badge:'No se pudo verificar',note:label+(p.reason?' — '+p.reason:'')+'. Esto no significa que sea falsa: revísela antes de citarla o use la verificación en catálogos.'});
-   const t=fixAmp(apa[(d||'').toLowerCase()]||''),notices=(p.editorialNotices||[]).map(n=>n.status).filter(Boolean),bad=notices.length?'Aviso editorial: '+notices.join(', '):p.predatoryJournal?'Revista en lista de depredadoras':'';
-   const r={text:t||(p.title+' ('+(p.year||'s. f.')+'). https://doi.org/'+d),v:'Verificado con Scite',bad,cita:inText(authFromApa(t),p.year)};
+   const t=fixAmp(apa[(d||'').toLowerCase()]||''),notices=(p.editorialNotices||[]).map(n=>n.status).filter(Boolean),rwS=rwSync(d,p.title),bad=rwS==='retractado'?rwLabel(rwS):notices.length?'Aviso editorial: '+notices.join(', '):p.predatoryJournal?'Revista en lista de depredadoras':'';
+   const r={text:t||(p.title+' ('+(p.year||'s. f.')+'). https://doi.org/'+d),v:'Verificado con Scite',bad,cita:inText(authFromApa(t),p.year),doi:d,tit:p.title||''};
    const k=pend.push(r)-1;
    return resCard({cls:bad?'b-bad':'b-ok',badge:bad||'Verificado con Scite',text:r.text,extra:p.printedDoi?`<span class="note">El DOI impreso (${esc(p.printedDoi)}) no corresponde; se usó ${esc(d)}.</span>`:'',note:(p.contrastingEvidence?'Hay trabajos posteriores con evidencia en contra; léalos antes de apoyarse en este. ':'')+(r.cita?'Cita en el texto: '+r.cita:''),add:k})}).join('')||'<p class="note">Scite no devolvió resultados.</p>';
   log('Verificación Scite',ok.length+' de '+P.length+' verificadas')
@@ -935,7 +1025,7 @@ $('#bArt').onclick=async()=>{
   $('#mCit').textContent=(mcp?mcpMsg(e)+' ':'')+'Verificando con Claude y búsqueda web en catálogos y bases académicas.';
   const L2=lines.slice(0,10);$('#cres').innerHTML=L2.map((l,i)=>`<div class="res" id="wv${i}"><span>${esc(l)}</span><span class="note">En cola…</span></div>`).join('')+(lines.length>10?'<p class="note">Se verifican las primeras 10; envíe el resto después.</p>':'');
   for(let i=0;i<L2.length;i++){b.textContent='Verificando '+(i+1)+' de '+L2.length+'…';const el=$('#wv'+i);el.querySelector('.note').textContent='Buscando…';
-   try{const r=await webVerify('articulo',{referencia:L2[i]});el.outerHTML=webCard(r,'articulo')}catch(x){el.querySelector('.note').textContent=aiMsg(x);if(x&&x.code==='rate_limited')break}}
+   try{const r=await webVerify('articulo',{referencia:L2[i]});await rwLoad();el.outerHTML=webCard(r,'articulo')}catch(x){el.querySelector('.note').textContent=aiMsg(x);if(x&&x.code==='rate_limited')break}}
   log('Verificación web',L2.length+' referencias')
  }
  hold(b,false)};
@@ -943,23 +1033,73 @@ function webCard(r,kind){
  const d=(r&&r.datos)||{},ok=r&&r.existe==='si';
  let text='';if(ok){if(kind==='libro')text=apaBook(d);else{const A=(d.autores||[]).map(initials);const au=A.length<=1?(A[0]||''):A.slice(0,-1).join(', ')+(useY()?', y ':', & ')+A[A.length-1];
   text=(au?au.replace(/\.?$/,'.')+' ':'')+'('+(d.anio||'s. f.')+'). '+(d.titulo||'').replace(/\.$/,'')+'. '+(d.revista?'*'+d.revista+(d.volumen?', '+d.volumen:'')+'*'+(d.numero?'('+d.numero+')':'')+(d.paginas?', '+d.paginas:'')+'.':'')+(d.doi?' https://doi.org/'+d.doi.replace(/^https?:\/\/(dx\.)?doi\.org\//,''):'')}}
- const rr={text,v:'Verificado en catálogos (web)',cita:inText(d.autores||[],d.anio)};const k=ok?pend.push(rr)-1:null;
- return resCard({cls:ok?'b-ok':'b-no',badge:ok?'Registro encontrado':'No confirmado',text,note:[(r.discrepancias||[]).filter(Boolean).join(' · '),r.nota,!webOK?'Búsqueda web no disponible: resultado sin confirmar en línea.':''].filter(Boolean).join(' '),src:`<div class="src">${srcHtml(r.fuentes)}</div>`,add:k})}
+ const rwS=ok?rwSync(d.doi,d.titulo):'',rr={text,v:'Verificado en catálogos (web)',bad:rwS==='retractado'?rwLabel(rwS):'',cita:inText(d.autores||[],d.anio),doi:d.doi||'',tit:d.titulo||''};const k=ok?pend.push(rr)-1:null;
+ return resCard({cls:rwS==='retractado'?'b-bad':ok?'b-ok':'b-no',badge:rwS==='retractado'?rwLabel(rwS):ok?'Registro encontrado':'No confirmado',text,note:[(r.discrepancias||[]).filter(Boolean).join(' · '),r.nota,!webOK?'Búsqueda web no disponible: resultado sin confirmar en línea.':''].filter(Boolean).join(' '),src:`<div class="src">${srcHtml(r.fuentes)}</div>`,add:k})}
 const libData=()=>({autores:$('#lAu').value.split('\n').map(x=>x.trim()).filter(Boolean),titulo:$('#lTi').value.trim(),anio:$('#lYr').value.trim(),edicion:$('#lEd').value.trim(),editorial:$('#lPu').value.trim(),isbn:$('#lIs').value.trim(),doi:$('#lDo').value.trim()});
 $('#bLibAdd').onclick=()=>{const d=libData();if(!d.titulo){$('#mCit').textContent='Escriba al menos el título.';return}
  pend=[{text:apaBook(d),v:'',cita:inText(d.autores,d.anio)}];$('#cres').innerHTML=resCard({cls:'b-no',badge:'Datos del ejemplar, sin verificar',text:pend[0].text,note:'Cita en el texto: '+pend[0].cita,add:0})};
 $('#bLib').onclick=async()=>{const d=libData(),b=$('#bLib');if(!d.titulo&&!d.isbn){$('#mCit').textContent='Escriba el título o el ISBN.';return}
  if(!sample){$('#mCit').textContent=aiMsg({code:'no_sample'});return}
  hold(b,true,'Buscando en catálogos…');$('#mCit').textContent='';pend=[];
- try{const r=await webVerify('libro',d);$('#cres').innerHTML=webCard(r,'libro');log('Verificación de libro',(d.titulo||d.isbn)+': '+(r&&r.existe))}catch(e){$('#mCit').textContent=aiMsg(e)}
+ try{const r=await webVerify('libro',d);await rwLoad();$('#cres').innerHTML=webCard(r,'libro');log('Verificación de libro',(d.titulo||d.isbn)+': '+(r&&r.existe))}catch(e){$('#mCit').textContent=aiMsg(e)}
  hold(b,false)};
 $('#useY').onchange=()=>{S.refs.forEach(r=>{r.text=useY()?r.text.replace(/, & /g,', y '):r.text.replace(/, y (?=[A-ZÁÉÍÓÚÑ][^,]*, [A-ZÁÉÍÓÚÑ]\.)/g,', & ')});save();renderRefs()};
 renderRefs();
+/* ---------- Retraction Watch ---------- */
+let RW=null,rwP=null;
+function rwLoad(){if(RW)return Promise.resolve(RW);if(!rwP)rwP=loadJS('vendor/retractados.js').then(()=>{const r=window.__RW||{},set=s=>new Set(String(s||'').split('\n').filter(Boolean));RW={fecha:r.fecha||'',dois:set(String(r.dois||'').toLowerCase()),preoc:set(String(r.preocupacion||'').toLowerCase()),tit:set(r.titulos)};$('#rwF').textContent=RW.fecha;return RW}).catch(()=>null);return rwP}
+const rwNorm=e=>String(e??'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/<[^>]+>/g,' ').replace(/^\s*(retracted|retraction|withdrawn|expression of concern)(\s+(article|notice))?\s*[:.\-–—]\s*/,'').replace(/[^a-z0-9]/g,'');
+const fnv=(e,a)=>{for(let o=0;o<e.length;o++){a^=e.charCodeAt(o);a=Math.imul(a,16777619)>>>0}return a>>>0};
+function rwKey(t){const a=rwNorm(t);return a.length<30?'':fnv(a,2166136261).toString(36).padStart(7,'0')+fnv(a,3735928559).toString(36).padStart(7,'0')}
+const cleanDoi=d=>(String(d||'').match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)\]]+$/,'').toLowerCase();
+function rwSync(doi,tit){if(!RW)return '';const d=cleanDoi(doi);if(d&&RW.dois.has(d))return 'retractado';const k=rwKey(tit||'');if(k&&RW.tit.has(k))return 'retractado';if(d&&RW.preoc.has(d))return 'preocupacion';return ''}
+const rwLabel=s=>s==='retractado'?LX('Retractado según Retraction Watch','Retracted according to Retraction Watch'):s==='preocupacion'?LX('Con expresión de preocupación (Retraction Watch)','Expression of concern (Retraction Watch)'):'';
+/* ---------- cualquier fuente (como ZoteroBib) ---------- */
+const TIPON={articulo:['artículo','article'],libro:['libro','book'],capitulo:['capítulo de libro','book chapter'],web:['página web','web page'],tesis:['tesis','thesis'],informe:['informe','report'],prensa:['noticia','news article'],video:['video','video'],norma:['norma o ley','law or regulation']};
+const tipoN=t=>(TIPON[t]||TIPON.web)[S.lang==='en'?1:0];
+function edName(a){const [s,g]=String(a).split(',').map(x=>(x||'').trim());if(!g)return s;return g.split(/\s+/).filter(Boolean).map(n=>n[0].toUpperCase()+'.').join(' ')+' '+s}
+function auList(A){A=(A||[]).map(initials).filter(Boolean);if(!A.length)return '';if(A.length===1)return A[0];if(A.length<=20)return A.slice(0,-1).join(', ')+(useY()?', y ':', & ')+A[A.length-1];return A.slice(0,19).join(', ')+', . . . '+A[A.length-1]}
+const fin_=s=>String(s||'').trim().replace(/\.$/,'');
+function apaAny(d){
+ const t=d.tipo||'web';
+ if(t==='libro')return apaBook({autores:d.autores,anio:d.anio,titulo:d.titulo,edicion:d.edicion,editorial:d.editorial,doi:d.doi||d.url});
+ const au=auList(d.autores)||fin_(d.organizacion),yr=d.anio||tr('s. f.'),fe=d.fecha||yr,url=d.doi?'https://doi.org/'+cleanDoi(d.doi):(d.url||''),A=au?au.replace(/\.?$/,'.')+' ':'',tit=fin_(d.titulo);let s;
+ if(t==='articulo')s=`${A}(${yr}). ${tit}. *${fin_(d.revista)}${d.volumen?', '+d.volumen:''}*${d.numero?'('+d.numero+')':''}${d.paginas?', '+d.paginas:''}. ${url}`;
+ else if(t==='capitulo'){const E=(d.editores||[]).filter(Boolean).map(edName);s=`${A}(${yr}). ${tit}. ${tr('En')} ${E.length?E.join(', ')+' ('+(E.length>1?'Eds.':'Ed.')+'), ':''}*${fin_(d.libro)}*${d.paginas?' (pp. '+d.paginas+')':''}. ${fin_(d.editorial)}. ${url}`}
+ else if(t==='tesis')s=`${A}(${yr}). *${tit}* [${d.grado||tr('Tesis')}, ${fin_(d.institucion)}]. ${d.sitio?fin_(d.sitio)+'. ':''}${url}`;
+ else if(t==='informe')s=`${A}(${yr}). *${tit}*${d.numero?' ('+d.numero+')':''}. ${d.editorial&&fin_(d.editorial)!==fin_(au)?fin_(d.editorial)+'. ':''}${url}`;
+ else if(t==='prensa')s=`${A}(${fe}). ${tit}. *${fin_(d.sitio||d.revista)}*. ${url}`;
+ else if(t==='video')s=`${A}(${fe}). *${tit}* [Video]. ${fin_(d.sitio)||'YouTube'}. ${url}`;
+ else s=`${A}(${fe}). *${tit}*. ${d.sitio&&fin_(d.sitio)!==fin_(au)?fin_(d.sitio)+'. ':''}${url}`;
+ if(!au)s=s.replace(/^\((.*?)\)\. (.+?)\. /,(m,y,ti)=>`${ti}. (${y}). `);
+ return s.replace(/\s+/g,' ').replace(/\.\s*\./g,'.').replace(/\s+\./g,'.').trim()}
+$('#bCual').onclick=async()=>{const q=$('#cualIn').value.trim(),b=$('#bCual');if(!q){$('#cualIn').focus();return}
+ if(!sample){$('#mCit').textContent=aiMsg({code:'no_sample'});return}
+ hold(b,true,LX('Buscando la fuente…','Looking up the source…'));$('#mCit').textContent='';$('#cres').innerHTML='';pend=[];rwLoad();
+ const prompt=['Identifique esta fuente bibliográfica y devuelva sus datos para citarla en APA 7. Entrada del usuario (puede ser un enlace, DOI, ISBN o título): "'+q.slice(0,400)+'"',
+ 'Busque en fuentes confiables: la propia página, Crossref, catálogos de bibliotecas, la editorial o la revista. No invente datos: deje vacío lo que no encuentre. Los autores van como "Apellido, Nombre"; si el autor es una institución, va en "organizacion". "tipo" es uno de: articulo, libro, capitulo, web, tesis, informe, prensa, video, norma. "fecha" solo para web, prensa, video o norma, con el formato "2024, 3 de marzo". "sitio" es el nombre del sitio web, periódico, plataforma o repositorio. "grado" solo para tesis (por ejemplo "Tesis de maestría").',
+ LANGLINE(),
+ 'Devuelva solo JSON: {"existe":"si|no_confirmado","tipo":"","autores":[""],"organizacion":"","anio":"","fecha":"","titulo":"","revista":"","volumen":"","numero":"","paginas":"","libro":"","editores":[""],"editorial":"","edicion":"","institucion":"","grado":"","sitio":"","url":"","doi":"","isbn":"","fuentes":[{"titulo":"","url":"https://..."}],"nota":""}'].join('\n\n');
+ try{const r=await ai(prompt,{web:true});await rwLoad();const ok=!!(r&&r.existe==='si'&&r.titulo);const text=ok?apaAny(r):'';const rw=ok?rwSync(r.doi,r.titulo):'';
+  const who=(r.autores||[]).filter(Boolean).length?r.autores:[r.organizacion||''];
+  const rr={text,v:ok?LX('Verificado en la web','Checked on the web'):'',bad:rw==='retractado'?rwLabel(rw):'',cita:inText(who.filter(Boolean),r.anio),doi:r.doi||'',tit:r.titulo||''};
+  const k=ok?pend.push(rr)-1:null;
+  $('#cres').innerHTML=resCard({cls:rw==='retractado'?'b-bad':ok?'b-ok':'b-no',badge:rw==='retractado'?rwLabel(rw):ok?LX('Fuente encontrada · ','Source found · ')+tipoN(r.tipo):LX('No se pudo confirmar','Could not be confirmed'),text,note:[rw==='preocupacion'?rwLabel(rw)+'.':'',r.nota,ok&&rr.cita?LX('Cita en el texto: ','In-text citation: ')+rr.cita:'',!webOK?LX('Búsqueda web no disponible: datos sin confirmar en línea.','Web search unavailable: details not confirmed online.'):''].filter(Boolean).join(' '),src:`<div class="src">${srcHtml(r.fuentes)}</div>`,add:k});
+  log('Referencia creada',q)}
+ catch(e){$('#mCit').textContent=aiMsg(e)}
+ hold(b,false)};
+$('#cualIn').onkeydown=e=>{if(e.key==='Enter')$('#bCual').click()};
+$('#bRwAll').onclick=async e=>{const b=e.currentTarget;hold(b,true,LX('Revisando…','Checking…'));const R=await rwLoad();hold(b,false);
+ if(!R){$('#mCit').textContent=LX('No se pudo cargar la lista de Retraction Watch.','The Retraction Watch list could not be loaded.');return}
+ let n=0,m=0;S.refs.forEach(r=>{const s=rwSync(r.doi||r.text,r.tit);if(s==='retractado'){r.bad=rwLabel(s);n++}else if(s==='preocupacion'){r.warn=rwLabel(s);m++}});save();renderRefs();
+ $('#mCit').textContent=LX(`Revisé ${S.refs.length} referencias contra Retraction Watch (${R.fecha}): ${n} retractadas, ${m} con expresión de preocupación.`,`Checked ${S.refs.length} references against Retraction Watch (${R.fecha}): ${n} retracted, ${m} with an expression of concern.`)};
 
 /* ---------- 5. Registro ---------- */
 function renderLog(){$('#log').innerHTML=S.log.length?S.log.slice(-80).reverse().map(x=>`<div><span class="note">${esc(x.t)}</span><span><b>${esc(x.tipo)}</b> · ${esc(x.det)}</span></div>`).join(''):'<span class="note">Sin actividad todavía.</span>'}
-function declText(){const c=k=>S.log.filter(x=>x.tipo===k).length,ok=c('Corrección aceptada')+c('Reparación aplicada'),no=c('Corrección rechazada')+c('Reparación descartada');
- return 'En la elaboración de este texto usé Tinta propia (servicio RIAA, CRAI UAO) como interlocutor y revisor. La herramienta '+(S.profile&&S.profile.ai?'extrajo mi perfil de escritura a partir de textos míos, ':'')+'formuló '+(n=>n===1?'1 pregunta':n+' preguntas')(c('Pregunta'))+' que respondí con mis palabras, integró '+c('Respuesta integrada con su ADN')+' de mis respuestas como prosa con mi propio léxico y sin añadir ideas, me ofreció arranques de oración basados en mi propio estilo (usé '+c('Arranque usado')+'), propuso correcciones de las que acepté '+ok+' y rechacé '+no+', y verificó '+(n=>n===1?'1 referencia':n+' referencias')(S.refs.filter(r=>r.v).length)+' con Scite y catálogos bibliográficos. Las ideas, la redacción y las decisiones finales son mías.'}
+function declText(){const c=k=>S.log.filter(x=>x.tipo===k).length,ok=c('Corrección aceptada')+c('Reparación aplicada'),no=c('Corrección rechazada')+c('Reparación descartada'),P=autPct(),nv=S.refs.filter(r=>r.v).length;
+ if(S.lang==='en')return 'I used Tinta propia (RIAA service, CRAI UAO) as a guide and reviewer while writing this text. '+(S.profile&&S.profile.ai?'It analysed my writing style from texts of mine. ':'')+'It asked me '+c('Pregunta')+' questions that I answered in my own words, adjusted '+c('Respuesta integrada con su ADN')+' of my answers to my style without adding ideas, offered sentence starters based on my style (I used '+c('Arranque usado')+'), and suggested corrections: I accepted '+ok+' and rejected '+no+'. It checked '+nv+' references with Scite, the web and Retraction Watch.'+(P?' Of the text that went onto the page, '+P.us+'% was written by me, '+P.int+'% are my answers adjusted by AI, '+P.ia+'% are AI suggestions I accepted and '+P.peg+'% was pasted from other sources.':'')+' The ideas, the writing and the final decisions are mine.';
+ return 'En la elaboración de este texto usé Tinta propia (servicio RIAA, CRAI UAO) como guía y revisor. '+(S.profile&&S.profile.ai?'La herramienta analizó mi estilo a partir de textos míos. ':'')+'Me hizo '+(n=>n===1?'1 pregunta':n+' preguntas')(c('Pregunta'))+' que respondí con mis palabras, ajustó a mi estilo '+c('Respuesta integrada con su ADN')+' de mis respuestas sin añadir ideas, me ofreció inicios de oración basados en mi estilo (usé '+c('Arranque usado')+') y me propuso correcciones: acepté '+ok+' y rechacé '+no+'. Comprobó '+nv+' referencias con Scite, la web y Retraction Watch.'+(P?' Del texto que entró a la hoja, el '+P.us+' % lo escribí yo, el '+P.int+' % son respuestas mías ajustadas por la IA, el '+P.ia+' % son sugerencias de la IA que acepté y el '+P.peg+' % lo pegué de otras fuentes.':'')+' Las ideas, la redacción y las decisiones finales son mías.'}
+
 function renderDecl(){$('#decl').textContent=declText()}
 $('#bCopyDecl').onclick=e=>{renderDecl();copy($('#decl').textContent,e.currentTarget)};
 let armed=false;$('#bReset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Pulse otra vez para borrar';setTimeout(()=>{armed=false;e.target.textContent='Borrar todo lo guardado'},4000);return}
@@ -967,7 +1107,7 @@ let armed=false;$('#bReset').onclick=e=>{if(!armed){armed=true;e.target.textCont
 
 /* ---------- 5. Producto final ---------- */
 const sortedRefs=()=>[...S.refs].sort((a,b)=>a.text.replace(/\*/g,'').localeCompare(b.text.replace(/\*/g,''),'es'));
-const today=()=>new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+const today=()=>new Date().toLocaleDateString(S.lang==='en'?'en-US':'es-CO',{day:'numeric',month:'long',year:'numeric'});
 const FF={fTit:'tit',fAut:'aut',fCur:'cur',fCity:'city',fDest:'dest',fAsu:'asu',fAnx:'anx'};
 function syncFinal(){const f=S.fin,g=S.genre;
  if(!f.city)f.city='Santiago de Cali, '+today();
@@ -984,32 +1124,32 @@ function finalHTML(){const f=S.fin,g=S.genre,ps=S.doc.split(/\n\s*\n/).map(x=>x.
  const P=(t,st)=>`<p style="${st}">${esc(t).replace(/\n/g,'<br>')}</p>`,C='text-align:center;margin:0;line-height:2';
  let h='';
  if(g==='academico'||g==='ensayo'){
-  h=`<p style="${C};font-weight:bold">${esc(f.tit||'Título del texto')}</p>`+[f.aut,f.cur,today()].filter(Boolean).map(x=>`<p style="${C}">${esc(x)}</p>`).join('')+`<p style="margin:0;line-height:2">&nbsp;</p>`+ps.map(p=>P(p,'margin:0;text-indent:.5in;line-height:2')).join('')}
+  h=`<p style="${C};font-weight:bold">${esc(f.tit||tr('Título del texto'))}</p>`+[f.aut,f.cur,today()].filter(Boolean).map(x=>`<p style="${C}">${esc(x)}</p>`).join('')+`<p style="margin:0;line-height:2">&nbsp;</p>`+ps.map(p=>P(p,'margin:0;text-indent:.5in;line-height:2')).join('')}
  else if(g==='formal'||g==='peticion'){
   const ax=(f.anx||'').split('\n').map(x=>x.trim()).filter(Boolean);
-  h=P(f.city,'margin:0 0 24pt')+(f.dest?P(f.dest,'margin:0 0 18pt;line-height:1.35'):'')+(f.asu?`<p style="margin:0 0 18pt"><b>Asunto:</b> ${esc(f.asu)}</p>`:'')+ps.map(p=>P(p,'margin:0 0 12pt;line-height:1.5;text-align:justify')).join('')+`<p style="margin:24pt 0 0">Atentamente,</p><p style="margin:40pt 0 0">${esc(f.aut||'')}</p>`+(ax.length?`<p style="margin:18pt 0 4pt"><b>Anexos:</b></p>`+ax.map((a,i)=>`<p style="margin:0">${i+1}. ${esc(a)}</p>`).join(''):'')}
+  h=P(f.city,'margin:0 0 24pt')+(f.dest?P(f.dest,'margin:0 0 18pt;line-height:1.35'):'')+(f.asu?`<p style="margin:0 0 18pt"><b>${tr('Asunto:')}</b> ${esc(f.asu)}</p>`:'')+ps.map(p=>P(p,'margin:0 0 12pt;line-height:1.5;text-align:justify')).join('')+`<p style="margin:24pt 0 0">${tr('Atentamente,')}</p><p style="margin:40pt 0 0">${esc(f.aut||'')}</p>`+(ax.length?`<p style="margin:18pt 0 4pt"><b>${tr('Anexos:')}</b></p>`+ax.map((a,i)=>`<p style="margin:0">${i+1}. ${esc(a)}</p>`).join(''):'')}
  else if(g==='carta'){h=P(f.city,'margin:0 0 24pt')+ps.map(p=>P(p,'margin:0 0 12pt;line-height:1.5')).join('')+P(f.aut||'','margin:28pt 0 0')}
- else{h=`<p style="text-align:center;font-weight:bold;margin:0 0 6pt;font-size:13pt">${esc(f.tit||'Título')}</p>`+(f.aut?`<p style="text-align:center;margin:0 0 24pt">${esc(f.aut)}</p>`:'')+ps.map(p=>g==='poema'?P(p,'margin:0 0 14pt;line-height:1.5'):P(p,'margin:0;text-indent:.5in;line-height:1.7')).join('')}
- if(f.ref&&['academico','ensayo','cronica'].includes(g)&&S.refs.length)h+=`<p style="text-align:center;font-weight:bold;margin:24pt 0 0;line-height:2;page-break-before:always">Referencias</p>`+sortedRefs().map(r=>`<p style="margin:0;padding-left:.5in;text-indent:-.5in;line-height:2">${ital(r.text)}</p>`).join('');
- if(f.decl)h+=`<p style="margin:24pt 0 0;font-size:9pt;font-style:italic;line-height:1.3">Declaración de uso de IA. ${esc(declText())}</p>`;
+ else{h=`<p style="text-align:center;font-weight:bold;margin:0 0 6pt;font-size:13pt">${esc(f.tit||tr('Título'))}</p>`+(f.aut?`<p style="text-align:center;margin:0 0 24pt">${esc(f.aut)}</p>`:'')+ps.map(p=>g==='poema'?P(p,'margin:0 0 14pt;line-height:1.5'):P(p,'margin:0;text-indent:.5in;line-height:1.7')).join('')}
+ if(f.ref&&['academico','ensayo','cronica'].includes(g)&&S.refs.length)h+=`<p style="text-align:center;font-weight:bold;margin:24pt 0 0;line-height:2;page-break-before:always">${tr('Referencias')}</p>`+sortedRefs().map(r=>`<p style="margin:0;padding-left:.5in;text-indent:-.5in;line-height:2">${ital(r.text)}</p>`).join('');
+ if(f.decl)h+=`<p style="margin:24pt 0 0;font-size:9pt;font-style:italic;line-height:1.3">${tr('Declaración de uso de IA.')} ${esc(declText())}</p>`;
  return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000">${h}</div>`}
 function finalPlain(){const d=document.createElement('div');d.innerHTML=finalHTML();return [...d.querySelectorAll('p')].map(p=>{p.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return p.textContent.trim()}).join('\n\n')}
 function renderChk(){const it=[],n=W(S.doc).length,g={n:G[S.genre].n,p:parts()};
  const m=+S.tri.ext||0;it.push([m?n>=m*.9&&n<=m*1.1:n>0,m?n+' de '+m+' palabras'+(n<m*.9?' · falta extensión':n>m*1.1?' · se pasa de la extensión':' · en rango'):n+' palabras en el texto','escribir']);
- if(!S.rumbo)it.push([false,'No se ha trazado el rumbo del texto','escribir']);
+ if(!S.rumbo)it.push([false,'Aún no ha armado el plan del texto','escribir']);
  const meta=(S.rumbo&&+S.rumbo.nivel_meta)||+S.tri.prof||0;if(S.brj&&meta)it.push([S.brj.nivel>=meta,'Complejidad: nivel '+S.brj.nivel+' ('+LV()[S.brj.nivel-1]+') de una meta de '+meta+' ('+LV()[meta-1]+')','escribir']);
  const miss=g.p.filter(p=>!S.covered.includes(p[0])).map(p=>p[1]);
  it.push([!miss.length,miss.length?'Partes por desarrollar: '+miss.join(', '):'Todas las partes del texto están desarrolladas','escribir']);
  const fr=frags(S.doc).length;if(fr)it.push([false,fr+(fr===1?' párrafo arranca':' párrafos arrancan')+' como respuesta suelta («Que…»)','corregir']);
  const tc=scan(S.doc).count;it.push([!tc,tc?tc+' rasgos de IA por revisar':'Sin rasgos de IA','corregir']);
  const pd=S.sugs.filter(s=>!s.st).length;if(S.sugs.length)it.push([!pd,pd?pd+' correcciones sin decidir':'Todas las correcciones decididas','corregir']);
- if(!S.profile)it.push([false,'Sin ADN: la corrección no pudo cuidar su voz','adn']);
- else if(n>=120){const v=voice().avg;it.push([v>=60,'Parecido con su ADN: '+v+' %'+(v<60?'; la voz se está alejando de la suya':''),'corregir'])}
+ if(!S.profile)it.push([false,'Sin analizar su escritura, la revisión no puede cuidar su voz','adn']);
+ else if(n>=120){const v=voice().avg;it.push([v>=60,'Parecido con su estilo: '+v+' %'+(v<60?'; la voz se está alejando de la suya':''),'corregir'])}
  const cites=[...S.doc.matchAll(/\(([A-ZÁÉÍÓÚÑ][\p{L}'’-]+)[^()]{0,60}?,\s?(?:\d{4}|s\. f\.)/gu)].map(m=>m[1]),rt=S.refs.map(r=>r.text).join(' '),orph=[...new Set(cites.filter(c=>!rt.includes(c)))];
  if(cites.length)it.push([!orph.length,orph.length?'Citas sin referencia en la lista: '+orph.join(', '):(cites.length===1?'La cita del texto tiene':'Las '+cites.length+' citas del texto tienen')+' su referencia','citas']);
  else if(S.genre==='academico')it.push([false,'El texto académico aún no tiene citas','citas']);
  const unv=S.refs.filter(r=>!r.v).length;if(S.refs.length)it.push([!unv,unv?unv+' referencias sin verificar':'Todas las referencias verificadas','citas']);
- const bad=S.refs.filter(r=>r.bad).length;if(bad)it.push([false,bad+' referencias con aviso editorial o revista depredadora','citas']);
+ const bad=S.refs.filter(r=>r.bad).length;if(bad)it.push([false,LX(bad+' referencias retractadas, con aviso editorial o de revista depredadora',bad+' references retracted, with an editorial notice or from a predatory journal'),'citas']);
  const ph=S.doc.match(/\[[A-ZÁÉÍÓÚÑ ]{3,}\]/g);if(ph)it.push([false,'Reemplace '+[...new Set(ph)].join(', ')+' con sus datos reales en Word, ya fuera de la herramienta','final']);
  if(['academico','ensayo','cuento','poema','cronica'].includes(S.genre)&&!S.fin.tit)it.push([false,'Falta el título','final']);
  if(['formal','peticion'].includes(S.genre)&&!S.fin.dest)it.push([false,'Falta el destinatario','final']);
@@ -1023,6 +1163,67 @@ $('#bFinDoc').onclick=async()=>{if(!dls)return;const doc2='<html xmlns:o="urn:sc
  try{await dls.save({filename:fname('doc'),data:new Blob(['﻿'+doc2],{type:'application/msword'})});log('Producto final','Descargado para Word');$('#mFin').textContent='Listo. Si Word avisa sobre el formato del archivo, ábralo igual y guárdelo como .docx.'}catch(x){$('#mFin').textContent='No se completó la descarga. Use «Copiar con formato» y pegue en Word.'}};
 $('#bFinTxt').onclick=async()=>{if(!dls)return;try{await dls.save({filename:fname('txt'),data:new Blob([finalPlain()],{type:'text/plain'})});log('Producto final','Descargado en .txt')}catch(x){}};
 renderLog();route();
+/* ---------- traducción de la interfaz (ES/EN) ---------- */
+Object.assign(EN,{"Idioma": "Language", "Pedir asesoría RIAA": "Book a RIAA session", "Ruta de Investigación Asistida por IA · RIAA": "AI-Assisted Research Route · RIAA", "Escriba mejor sin dejar de sonar a usted. La herramienta pregunta, revisa y verifica; el texto es suyo.": "Write better and still sound like you. The tool asks, reviews and checks; the text is yours.", "Conozca su estilo": "Know your style", "Suba textos suyos y vea qué lo hace único": "Upload your own texts and see what makes you unique", "Escriba con guía": "Write with guidance", "Responda preguntas y el texto avanza": "Answer questions and the text moves forward", "Revise sin perder su voz": "Revise without losing your voice", "Cambios pequeños y explicados": "Small, explained changes", "Cite y entregue": "Cite and submit", "Referencias APA comprobadas": "Checked APA references", "Pasos": "Steps", "Mi ADN": "My DNA", "Escribir": "Write", "Revisar": "Revise", "Citas APA": "APA citations", "Entregar": "Submit", "Mi proceso": "My process", "uao · CRAI, Centro de Recursos para el Aprendizaje y la Investigación": "uao · CRAI, Learning and Research Resource Centre", "Claude: comprobando": "Claude: checking", "Scite: comprobando": "Scite: checking", "Claude: listo": "Claude: ready", "Claude: inicie sesión en claude.ai": "Claude: sign in at claude.ai", "Scite: no disponible": "Scite: not available", "Scite: no disponible aquí": "Scite: not available here", "Scite: no conectado": "Scite: not connected", "Scite: reconectar": "Scite: reconnect", "Scite: disponible": "Scite: available", "Scite: se confirma al usarlo": "Scite: confirmed when used", "Primero, conozca su forma de escribir": "First, get to know how you write", "Pegue o suba textos que usted haya escrito sin ayuda de IA. Mejor si son de dos o más tipos (un trabajo, un correo, un ensayo): así la herramienta separa lo que es suyo de lo que pide cada tipo de texto. Si solo tiene textos académicos, también sirve. Mínimo 300 palabras.": "Paste or upload texts you wrote without AI help. Two or more kinds are best (a paper, an email, an essay): that way the tool separates what is yours from what each kind of text asks for. If you only have academic texts, that works too. At least 300 words.", "¿Qué textos tiene?": "What texts do you have?", "Varios tipos de texto": "Several kinds of text", "Solo textos académicos": "Academic texts only", "Agregar muestra": "Add sample", "Importar .pdf, .docx o .txt": "Import .pdf, .docx or .txt", "De los PDF y Word se quitan los números de página y la lista de referencias, que no son su prosa. Un PDF escaneado como imagen no se puede leer.": "Page numbers and reference lists are removed from PDF and Word files, since they are not your prose. A PDF scanned as an image cannot be read.", "Autorizo que mis textos se procesen con Claude para extraer mi perfil, conforme a la Ley 1581 de 2012 y la política de tratamiento de datos de la UAO. El perfil queda guardado solo en este navegador. Evito incluir números de documento, teléfonos o datos de terceros.": "I authorise my texts to be processed with Claude to build my profile, under Colombian Law 1581 of 2012 and UAO's data policy. The profile is saved only in this browser. I will not include ID numbers, phone numbers or other people's data.", "Analizar mi escritura": "Analyse my writing", "Probar con un texto de ejemplo": "Try with a sample text", "Aquí verá su ficha: cinco aspectos de su escritura, cada uno con lo que lo hace único (se conserva) y lo que conviene mejorar.": "Here you will see your profile: five aspects of your writing, each with what makes you unique (kept) and what is worth improving.", "Pegue aquí un texto suyo completo, escrito sin ayuda de IA.": "Paste a complete text of yours here, written without AI help.", "Elija el tipo de texto": "Choose the kind of text", "Académico (artículo, tesis, ponencia)": "Academic (article, thesis, conference paper)", "Ensayo u opinión": "Essay or opinion", "Informe o documento institucional": "Report or institutional document", "Correo o carta": "Email or letter", "Narrativo o literario": "Narrative or literary", "Reflexivo o personal (diario, crónica, blog)": "Reflective or personal (journal, chronicle, blog)", "Otro": "Other", "Académico": "Academic", "Reflexivo o personal": "Reflective or personal", "ADN académico · solo textos académicos": "Academic DNA · academic texts only", "ADN de un solo tipo de texto": "DNA from one kind of text", "Palabras (léxico)": "Words (vocabulary)", "Oraciones (sintaxis)": "Sentences (syntax)", "Puntuación y ortografía": "Punctuation and spelling", "Cómo argumenta (discurso)": "How you argue (discourse)", "Su sello personal": "Your personal stamp", "Lo que lo hace único · se conserva": "What makes you unique · kept", "Lo que conviene mejorar": "What is worth improving", "Lo que siempre es suyo y lo que cambia según el texto": "What is always yours and what changes with the text", "Aparece en todos sus textos:": "Appears in all your texts:", "Según el tipo de texto:": "Depending on the kind of text:", "Sus métricas por tipo de texto": "Your measures by kind of text", "Tipo": "Type", "Palabras": "Words", "Palabras por oración": "Words per sentence", "Variedad léxica": "Word variety", "Comas /1000": "Commas /1000", "1.ª persona /1000": "1st person /1000", "Frases que lo identifican": "Phrases that identify you", "Empezar a escribir": "Start writing", "Copiar ficha": "Copy profile", "Variedad de palabras": "Word variety", "Palabras de 7+ letras": "Words of 7+ letters", "Letras por palabra": "Letters per word", "Cambio de ritmo": "Change of rhythm", "Oraciones de +35 palabras": "Sentences of 35+ words", "Gerundios cada 1000 palabras": "Gerunds per 1000 words", "Comas por 1000": "Commas per 1000", "Punto y coma": "Semicolons", "Dos puntos": "Colons", "Paréntesis": "Brackets", "Rayas y guiones": "Dashes", "Comillas": "Quotation marks", "¿? ¡! sin apertura": "Missing opening ¿ ¡", "Conectores": "Connectors", "Conectores por 1000": "Connectors per 1000", "Primera persona por 1000": "First person per 1000", "Palabras por párrafo": "Words per paragraph", "Expresiones recurrentes": "Recurring expressions", "Arranques frecuentes": "Frequent openings", "no usa": "none", "angulares « »": "angled « »", "inglesas “ ”": "curly “ ”", "rectas \" \"": "straight \" \"", "ninguna repetida": "none repeated", "variados": "varied", "pocos": "few", "Necesito al menos 300 palabras útiles (cada muestra cuenta desde 80 palabras). Lo ideal son 600 o más.": "I need at least 300 usable words (each sample counts from 80 words). 600 or more is ideal.", "Indique el tipo de texto de cada muestra.": "Choose the kind of text for each sample.", "Marque la autorización de tratamiento de datos para continuar.": "Tick the data authorisation to continue.", "Listo. Revise su ficha: si algo no le suena a usted, agregue otra muestra y vuelva a extraer.": "Done. Review your profile: if something does not sound like you, add another sample and analyse again.", "Dos textos de ejemplo cargados, escritos para esta demostración: uno reflexivo y uno académico. Marque la autorización y pulse «Analizar mi escritura».": "Two sample texts loaded, written for this demo: one reflective and one academic. Tick the authorisation and press \"Analyse my writing\".", "Escriba con guía: la hoja no se queda en blanco": "Write with guidance: the page never stays blank", "1. Cuente qué va a escribir y pulse «Armar mi plan». 2. Escriba lo que salga. 3. Cuando haga una pausa, la herramienta le hace una pregunta y le sugiere cómo seguir, con su propio estilo. Usted responde con sus palabras y decide qué usar.": "1. Say what you are going to write and press \"Make my plan\". 2. Write whatever comes. 3. When you pause, the tool asks you a question and suggests how to continue, in your own style. You answer in your own words and decide what to use.", "¿Qué va a escribir?": "What are you going to write?", "Cambiar datos": "Change details", "Tipo de texto": "Kind of text", "¿Sobre qué quiere escribir?": "What do you want to write about?", "¿Quién lo va a leer?": "Who will read it?", "Ej.: resultados de Tu Break Cultural en 2026": "E.g.: results of Tu Break Cultural in 2026", "Ej.: la dirección del CRAI": "E.g.: the CRAI management", "Propósito": "Purpose", "Argumentar una postura": "Argue a position", "Informar o explicar": "Inform or explain", "Reportar resultados o una gestión": "Report results or work done", "Solicitar o reclamar": "Request or claim", "Narrar una experiencia": "Tell an experience", "Reflexionar": "Reflect", "Persuadir o convencer": "Persuade", "Crear (literario)": "Create (literary)", "¿Para qué es? (curso, convocatoria, entidad)": "What is it for? (course, call, institution)", "Ej.: informe semestral; convocatoria de VOCES; tarea de un curso": "E.g.: term report; VOCES call; course assignment", "Tono": "Tone", "Académico formal": "Formal academic", "Institucional": "Institutional", "Crítico y reflexivo": "Critical and reflective", "Cercano y personal": "Warm and personal", "Narrativo periodístico": "Narrative journalism", "Literario o lírico": "Literary or lyrical", "Respetuoso y firme": "Respectful and firm", "Extensión": "Length", "150 palabras · media página": "150 words · half a page", "300 palabras · 1 página": "300 words · 1 page", "600 palabras · 2 páginas": "600 words · 2 pages", "1000 palabras · 3 a 4 páginas": "1000 words · 3 to 4 pages", "1500 palabras · 5 páginas": "1500 words · 5 pages", "2500 palabras · 8 a 9 páginas": "2500 words · 8 to 9 pages", "4000 palabras · 13 a 14 páginas": "4000 words · 13 to 14 pages", "6000 palabras · 20 páginas": "6000 words · 20 pages", "¿Cómo empieza?": "Where are you starting?", "Solo una idea vaga": "Just a vague idea", "Tengo una idea clara": "I have a clear idea", "Tengo datos, notas o lecturas": "I have data, notes or readings", "Tengo un borrador": "I have a draft", "¿Qué tan a fondo?": "How deep?", "Describir": "Describe", "Analizar": "Analyse", "Cuestionar": "Question", "Proponer": "Propose", "Fecha de entrega (opcional)": "Due date (optional)", "Requisitos: rúbrica, norma, autores obligatorios": "Requirements: rubric, style guide, required authors", "Armar mi plan": "Make my plan", "Páginas calculadas a doble espacio en Arial 11.": "Pages counted double-spaced in Arial 11.", "Escriba primero sobre qué quiere escribir.": "First write what you want to write about.", "Cambió el tipo de texto: vuelva a armar el plan.": "You changed the kind of text: make the plan again.", "Lo que pide su texto": "What your text needs", "La pregunta de fondo": "The underlying question", "Ideas que conviene revisar antes de darlas por ciertas": "Ideas worth checking before taking them for granted", "Elija un camino": "Choose a path", "Cómo debe sonar": "How it should sound", "Atención": "Watch out", "Su texto": "Your text", "Empiece por cualquier parte. Una frase torpe vale más que una hoja vacía.": "Start anywhere. A clumsy sentence is worth more than a blank page.", "Frases de máquina:": "Machine phrases:", "Copiar": "Copy", "Descargar .txt": "Download .txt", "Pregunta guía": "Guiding question", "Cuente qué va a escribir, pulse «Armar mi plan» y luego «Primera pregunta». También puede empezar a escribir: la Brújula lo leerá.": "Say what you are going to write, press \"Make my plan\" and then \"First question\". You can also just start writing: the Compass will read it.", "Responda como se lo diría a un amigo. Sin pulir.": "Answer as you would tell a friend. No polishing.", "Pasar a mi texto": "Add to my text", "Primera pregunta": "First question", "Otra pregunta": "Another question", "Estoy bloqueado": "I'm stuck", "Pensando…": "Thinking…", "Integrando…": "Adjusting…", "Así quedaría en su texto. Puede cambiarlo antes de pasarlo.": "This is how it would look in your text. You can change it before adding it.", "Pasar esta versión": "Add this version", "Mi respuesta tal cual": "My answer as is", "Volver": "Back", "Cambió muchas de sus palabras: compárela con su respuesta.": "It changed many of your words: compare it with your answer.", "Introduce un rasgo de IA.": "It adds a machine-sounding phrase.", "Brújula de su texto": "Your text's compass", "Siga por aquí:": "Next step:", "Cuando escriba, la Brújula le dirá en qué nivel va su texto y qué hacer después.": "As you write, the Compass will tell you what level your text is at and what to do next.", "Nivel que pide el encargo": "Level the task asks for", "Responder esta": "Answer this one", "Decir": "Say", "Explicar": "Explain", "Relacionar": "Connect", "Contar": "Tell", "Mostrar": "Show", "Tensionar": "Build tension", "Sugerir": "Suggest", "Resignificar": "Reframe", "Afirmación sin evidencia": "Claim without evidence", "Supuesto no examinado": "Unexamined assumption", "Generalización": "Generalisation", "Problema": "Problem", "Ideas para seguir, con su estilo": "Ideas to keep going, in your style", "Empiece así, con su estilo": "Start like this, in your style", "Usar en mi respuesta": "Use in my answer", "Usado en su respuesta": "Used in your answer", "Arregle un error frecuente": "Fix a frequent mistake", "Use su fortaleza": "Use your strength", "Aplicar": "Apply", "Descartar": "Discard", "Aplicada en la hoja": "Applied to the page", "El fragmento ya cambió": "The fragment has already changed", "Descartada": "Discarded", "Llegan con cada pregunta: inicios de oración con sus giros, consejos para usar sus fortalezas y arreglos de sus errores frecuentes.": "They come with each question: sentence starters with your own turns of phrase, tips to use your strengths and fixes for your frequent mistakes.", "Analice su escritura en la pestaña 1 para recibir ideas con su propio estilo. Mientras tanto se basan en el tipo de texto.": "Analyse your writing in tab 1 to get ideas in your own style. Until then they are based on the kind of text.", "Preguntas": "Questions", "En tiempo real": "Live", "Ajustar a mi estilo": "Adjust to my style", "Aún no hay preguntas.": "No questions yet.", "Respondida y llevada al texto": "Answered and added to the text", "Saltada": "Skipped", "Texto académico (artículo, informe, ponencia)": "Academic text (article, report, paper)", "Ensayo": "Essay", "Carta personal": "Personal letter", "Carta formal": "Formal letter", "Derecho de petición": "Right of petition (Colombia)", "Cuento o microrrelato": "Short story or flash fiction", "Poema": "Poem", "Crónica": "Chronicle", "Problema y pregunta": "Problem and question", "Contexto y antecedentes": "Context and background", "Objetivo o tesis": "Aim or thesis", "Método o enfoque": "Method or approach", "Hallazgos o argumentos": "Findings or arguments", "Diálogo con autores": "Dialogue with authors", "Conclusión y alcance": "Conclusion and scope", "Inquietud de partida": "Starting concern", "Tesis": "Thesis", "Argumentos": "Arguments", "Evidencia o ejemplo": "Evidence or example", "Contraargumento": "Counter-argument", "Respuesta": "Response", "Cierre abierto": "Open ending", "A quién y por qué ahora": "To whom and why now", "Lo que quiere decir": "What you want to say", "Un hecho o recuerdo concreto": "A specific fact or memory", "Lo que espera o propone": "What you hope for or propose", "Despedida": "Sign-off", "Destinatario y cargo": "Recipient and position", "Asunto en una línea": "Subject in one line", "Antecedentes": "Background", "Solicitud o información central": "Main request or information", "Soportes o anexos": "Supporting documents", "Cierre y datos de contacto": "Closing and contact details", "Autoridad o entidad destinataria": "Authority or institution addressed", "Datos del peticionario": "Petitioner's details", "Objeto de la petición": "What is being requested", "Hechos": "Facts", "Razones y fundamento": "Reasons and legal basis", "Relación de documentos": "List of documents", "Notificación y firma": "Address for notice and signature", "Personaje y deseo": "Character and desire", "Lugar y atmósfera": "Place and atmosphere", "Conflicto": "Conflict", "Giro o tensión": "Twist or tension", "Final": "Ending", "Imagen inicial": "Opening image", "Emoción sin nombrarla": "Emotion without naming it", "Ritmo y sonido": "Rhythm and sound", "Quiebre o vuelta": "Turn", "Último verso": "Last line", "Escena de apertura": "Opening scene", "Personajes y voces": "Characters and voices", "Datos verificados": "Checked facts", "Contexto": "Context", "Mirada del cronista": "The writer's eye", "Cierre": "Closing", "Cada idea ajena necesita su cita en APA 7: búsquela en la pestaña 4.": "Every idea taken from someone else needs an APA 7 citation: find it in tab 4.", "Un ensayo es una opinión defendida: la herramienta le preguntará qué piensa, no qué dicen todos.": "An essay is an opinion you defend: the tool will ask what you think, not what everyone says.", "Vaya al punto en el primer párrafo.": "Get to the point in the first paragraph.", "Artículo 23 de la Constitución y Ley 1755 de 2015 (art. 16). Plazo general de respuesta: 15 días hábiles; 10 para documentos e información; 30 para consultas. Mientras trabaja con la IA escriba [CÉDULA] y [DIRECCIÓN] en lugar de sus datos reales.": "Colombian Constitution art. 23 and Law 1755 of 2015 (art. 16). General reply deadline: 15 working days; 10 for documents and information; 30 for consultations. While working with AI, write [ID] and [ADDRESS] instead of your real details.", "La herramienta no le sugerirá versos: le preguntará por lo que vio, oyó y sintió.": "The tool will not suggest lines: it will ask what you saw, heard and felt.", "Revise su texto sin perder su voz": "Revise your text without losing your voice", "La herramienta lee su texto y propone cambios pequeños, uno por uno y con su razón. Usted acepta o rechaza cada uno. Si un cambio suena a máquina, se lo advierte.": "The tool reads your text and suggests small changes, one by one, each with its reason. You accept or reject each one. If a change sounds machine-made, it warns you.", "Mis errores frecuentes": "My frequent mistakes", "Ortografía y puntuación": "Spelling and punctuation", "Que las ideas se conecten": "Ideas that connect", "Claridad": "Clarity", "Revisar mi texto": "Revise my text", "Revisando…": "Revising…", "Primero escriba su texto en la pestaña «Escribir».": "First write your text in the Write tab.", "Elija al menos un foco de revisión.": "Choose at least one thing to check.", "¿Sigue sonando a usted?": "Does it still sound like you?", "Facilidad de lectura": "Reading ease", "Largo de oración": "Sentence length", "Ritmo (variación)": "Rhythm (variation)", "Comas": "Commas", "Índice Fernández Huerta. En textos académicos es normal entre 30 y 60; para un público amplio, apunte a 60 o más.": "Fernández Huerta index (Spanish readability). Academic texts usually score 30 to 60; for a wide audience, aim for 60 or more.", "Escriba al menos 120 palabras y analice su escritura en la pestaña 1 para comparar.": "Write at least 120 words and analyse your writing in tab 1 to compare.", "Parecido de este texto con su estilo. Por debajo de 60 % se está alejando de su voz.": "How close this text is to your style. Below 60% it is drifting away from your voice.", "Párrafos sueltos": "Loose paragraphs", "Ningún párrafo arranca como respuesta suelta.": "No paragraph starts as a loose answer.", "Arranca como respuesta suelta": "Starts as a loose answer", "Recupere el sujeto o el verbo principal para que la oración se sostenga sola. «Revisar mi texto» con «Que las ideas se conecten» le propone cómo.": "Bring back the subject or main verb so the sentence stands on its own. \"Revise my text\" with \"Ideas that connect\" will suggest how.", "Revisar en un detector de IA": "Check in an AI detector", "Si su docente o una revista usa detectores, puede revisar el texto en el detector de SciSpace. Copie el texto y péguelo allá.": "If your teacher or a journal uses detectors, you can check your text in the SciSpace detector. Copy the text and paste it there.", "Copiar mi texto": "Copy my text", "Abrir el detector de SciSpace": "Open the SciSpace detector", "Ningún detector da certezas: entrega probabilidades, falla más en español y en textos cortos, y no distingue un texto propio corregido con IA de uno generado por IA. Úselo como una señal más, no como veredicto.": "No detector gives certainty: it gives probabilities, fails more often in Spanish and on short texts, and cannot tell your own text edited with AI from AI-generated text. Use it as one more signal, not as a verdict.", "Frases que suenan a máquina": "Phrases that sound machine-made", "Sin rasgos detectados.": "No machine phrases found.", "(aislado: puede ser suyo)": "(isolated: may be yours)", "Las propuestas aparecerán aquí. Lo que está bien escrito se deja como está.": "Suggestions will appear here. What is well written stays as it is.", "Aceptar": "Accept", "Rechazar": "Reject", "Aceptada": "Accepted", "Rechazada": "Rejected", "El fragmento ya no está en el texto": "The fragment is no longer in the text", "Esta propuesta introduce un rasgo de IA: le sugiero rechazarla.": "This suggestion adds a machine-sounding phrase: I suggest rejecting it.", "mutación": "frequent mistake", "norma": "rule", "cohesión": "connection", "claridad": "clarity", "¿Por qué esta revisión no deja el texto con cara de IA?": "Why doesn't this revision make your text look AI-made?", "Lo que suele hacer la IA al corregir": "What AI usually does when it edits", "Lo que hace Tinta propia": "What Tinta propia does", "Reescribe párrafos enteros y deja todos los textos parecidos entre sí.": "It rewrites whole paragraphs and makes every text sound alike.", "Cambia solo el fragmento con problema y conserva su léxico, incluso el regional.": "It changes only the fragment with a problem and keeps your vocabulary, including regional words.", "Empuja la postura hacia la neutralidad y suaviza las afirmaciones.": "It pushes your stance towards neutrality and softens claims.", "Mantiene la fuerza de cada afirmación: un «es» no se vuelve «podría ser».": "It keeps the strength of each claim: an \"is\" does not become a \"might be\".", "Iguala la longitud de las oraciones.": "It makes all sentences the same length.", "Respeta su ritmo: si usted alterna largas y cortas, se queda así.": "It respects your rhythm: if you mix long and short sentences, they stay that way.", "Agrega conectores de manual: «asimismo», «cabe destacar», «en definitiva».": "It adds textbook connectors such as \"furthermore\", \"it is worth noting\", \"ultimately\".", "No añade conectores que usted no usa ni datos, ejemplos u opiniones.": "It adds no connectors you don't use, and no facts, examples or opinions.", "Infla la importancia: «juega un papel fundamental», «marca un hito».": "It inflates importance: \"plays a key role\", \"marks a milestone\".", "Pide el hecho concreto en lugar del adjetivo.": "It asks for the concrete fact instead of the adjective.", "Cierra con moraleja, tríadas y contrastes del tipo «no se trata de X, sino de Y».": "It closes with morals, lists of three and \"it's not X, it's Y\" contrasts.", "Termina en su último punto real.": "It ends on your last real point.", "Pasa a voz pasiva o impersonal lo que usted dice en activa.": "It turns what you say in the active voice into passive or impersonal forms.", "Deja visible quién hace qué.": "It keeps visible who does what.", "Base: Padmakumar y He (2024),": "Sources: Padmakumar and He (2024),", "reducción de diversidad al coescribir con IA": "reduced diversity when co-writing with AI", "; Sourati et al. (2025),": "; Sourati et al. (2025),", "homogeneización del lenguaje tras los LLM": "language homogenisation after LLMs", "estudio de 2026": "2026 study", "sobre ensayos que se vuelven neutrales al revisarlos con IA; guía de Wikipedia": "on essays that become neutral when revised with AI; Wikipedia guide", "¿Quiere que una persona revise su texto?": "Would you like a person to review your text?", "El equipo RIAA del CRAI lo acompaña en una asesoría personalizada: revisa su texto con usted, sin escribirlo por usted.": "The CRAI's RIAA team supports you in a one-to-one session: they review your text with you, without writing it for you.", "Solicitar asesoría RIAA personalizada": "Request a one-to-one RIAA session", "Copiar mi texto para la asesoría": "Copy my text for the session", "En el formulario cuente qué necesita. Puede llevar su texto o compartirlo en la sesión.": "In the form, say what you need. You can bring your text or share it in the session.", "Apertura de manual": "Textbook opening", "Anuncio del texto": "Announcing the text", "Relleno de énfasis": "Filler emphasis", "Importancia inflada": "Inflated importance", "Marco de contraste": "Contrast frame", "Pregunta que se responde sola": "Self-answered question", "Matizadores apilados": "Stacked hedges", "Marcas de Markdown": "Markdown marks", "«No solo… sino también»": "\"Not only… but also\"", "Cierre recapitulador": "Recap ending", "Certeza de relleno": "Filler certainty", "Abanico genérico": "Generic range", "Conector en cabeza": "Leading connector", "Léxico comodín": "Buzzwords", "Fórmula de correo": "Email formula", "Exceso de rayas": "Too many dashes", "Empiece por su primera idea concreta.": "Start with your first concrete idea.", "Diga la tesis en lugar de anunciarla.": "State the thesis instead of announcing it.", "Borre la fórmula y deje la idea.": "Delete the formula and keep the idea.", "Diga qué hace exactamente, con un hecho.": "Say exactly what it does, with a fact.", "Afirme directamente la segunda parte.": "State the second part directly.", "Afirme la respuesta como oración.": "State the answer as a sentence.", "Deje un solo matiz.": "Keep a single hedge.", "Quite negritas y almohadillas: el texto va en prosa.": "Remove bold and hash marks: the text is prose.", "Úsela solo si corrige una expectativa real.": "Use it only if it corrects a real expectation.", "Termine en su último punto, sin moraleja.": "End on your last point, without a moral.", "Si es cierto, el dato lo demuestra.": "If it is true, the fact will show it.", "Nombre los elementos concretos.": "Name the specific items.", "Si la relación ya es clara, quite el conector.": "If the link is already clear, remove the connector.", "Cambie por la palabra exacta que usted usaría.": "Replace it with the exact word you would use.", "Abra con el asunto y cierre con lo que necesita.": "Open with the subject and close with what you need.", "Use coma, dos puntos o paréntesis según el caso.": "Use a comma, colon or brackets as needed.", "Citas en APA 7, comprobadas": "APA 7 citations, checked", "Pegue un enlace, DOI, ISBN o título y la herramienta arma la referencia en APA 7. Antes de que la use, comprueba que la fuente exista y que no haya sido retractada, es decir, retirada por errores graves o fraude.": "Paste a link, DOI, ISBN or title and the tool builds the APA 7 reference. Before you use it, it checks that the source exists and has not been retracted, that is, withdrawn for serious errors or fraud.", "«y» entre autores (APA en español)": "\"y\" between authors (APA in Spanish)", "Tipo de fuente": "Source type", "Cualquier fuente": "Any source", "Varios artículos": "Several articles", "Libro en mano": "Book in hand", "Pegue un enlace, DOI, ISBN o el título de la fuente": "Paste a link, DOI, ISBN or the title of the source", "https://…  ·  10.1016/…  ·  978-…  ·  título": "https://…  ·  10.1016/…  ·  978-…  ·  title", "Crear referencia": "Create reference", "Sirve para artículos, libros, capítulos, páginas web, tesis, informes, noticias, videos y normas.": "Works for articles, books, chapters, web pages, theses, reports, news, videos and laws.", "Una referencia o DOI por línea (máximo 20). Se comprueban con Scite si lo tiene conectado, o con la web.": "One reference or DOI per line (up to 20). Checked with Scite if you have it connected, or on the web.", "Verificar y formatear": "Check and format", "Verificando con Scite…": "Checking with Scite…", "Tome los datos de la página legal del libro (reverso de la portada), no de la cubierta.": "Take the details from the book's copyright page (back of the title page), not from the cover.", "Autores: «Apellido, Nombre», uno por línea": "Authors: \"Surname, Name\", one per line", "Título y subtítulo": "Title and subtitle", "Año de esta edición": "Year of this edition", "Edición (si no es la 1.ª)": "Edition (if not the 1st)", "Editorial": "Publisher", "DOI o URL (solo si existe)": "DOI or URL (only if there is one)", "Verificar en catálogos": "Check in catalogues", "Formatear sin verificar": "Format without checking", "Buscando en catálogos…": "Searching catalogues…", "ISBN válido (dígito de control correcto).": "Valid ISBN (check digit is correct).", "El ISBN no cuadra: revise cada dígito en la página legal.": "The ISBN does not add up: check each digit on the copyright page.", "Escriba al menos el título.": "Write at least the title.", "Escriba el título o el ISBN.": "Write the title or the ISBN.", "Referencias": "References", "Revisar retractaciones": "Check retractions", "Copiar lista": "Copy list", "Vaciar": "Clear", "Copiada con cursivas": "Copied with italics", "Las retractaciones se comprueban con la base de Retraction Watch (Crossref), actualizada al": "Retractions are checked against the Retraction Watch database (Crossref), updated on", "La lista se ordena alfabéticamente con sangría francesa.": "The list is sorted alphabetically with a hanging indent.", "Sin verificar": "Not checked", "Verificado en la web": "Checked on the web", "Verificado con Scite": "Checked with Scite", "Verificado en catálogos (web)": "Checked in catalogues (web)", "Quitar": "Remove", "Insertada en la hoja": "Inserted on the page", "Puede corregir la referencia antes de añadirla. Las cursivas van entre asteriscos.": "You can correct the reference before adding it. Italics go between asterisks.", "Añadir a referencias": "Add to references", "Añadida": "Added", "Registro encontrado": "Record found", "No confirmado": "Not confirmed", "No se pudo verificar": "Could not be checked", "Datos del ejemplar, sin verificar": "Details from the copy, not checked", "Revista en lista de depredadoras": "Journal on a predatory list", "Búsqueda web no disponible: resultado sin confirmar en línea.": "Web search unavailable: result not confirmed online.", "Hay trabajos posteriores con evidencia en contra; léalos antes de apoyarse en este.": "Later studies show contrary evidence; read them before relying on this one.", "En cola…": "Queued…", "Buscando…": "Searching…", "Se verifican las primeras 10; envíe el resto después.": "The first 10 are checked; send the rest afterwards.", "Verificar con búsqueda web": "Check with web search", "Scite no está conectado en su cuenta. Agréguelo en claude.ai → Configuración → Conectores.": "Scite is not connected to your account. Add it in claude.ai → Settings → Connectors.", "Su conexión con Scite venció. Reconéctela en claude.ai → Configuración → Conectores.": "Your Scite connection expired. Reconnect it in claude.ai → Settings → Connectors.", "Usted no autorizó a esta página a usar Scite.": "You did not allow this page to use Scite.", "La consulta a Scite necesita su aprobación; vuelva a pulsar el botón.": "Scite needs your approval; press the button again.", "Scite no está disponible para esta página.": "Scite is not available for this page.", "Los conectores no están disponibles en esta vista.": "Connectors are not available in this view.", "Verificando con Claude y búsqueda web en catálogos y bases académicas.": "Checking with Claude and web search in catalogues and academic databases.", "Scite no está disponible en esta vista. Para verificar con búsqueda web, abra la página con su sesión de claude.ai.": "Scite is not available in this view. To check with web search, open the page while signed in to claude.ai.", "Su texto, listo para entregar": "Your text, ready to submit", "La herramienta arma el documento según el tipo de texto: portada y referencias en APA 7 para lo académico, encabezado y firma para cartas y derechos de petición. Revise la lista, complete los datos y descárguelo.": "The tool lays out the document for the kind of text: title page and APA 7 references for academic work, heading and signature for letters and petitions. Check the list, fill in the details and download it.", "Título": "Title", "Nombre de quien escribe y firma": "Name of the writer and signatory", "Curso, docente o institución": "Course, teacher or institution", "Comunicación Social · Universidad Autónoma de Occidente": "Social Communication · Universidad Autónoma de Occidente", "Ciudad y fecha": "City and date", "Destinatario: nombre, cargo y entidad (una línea cada uno)": "Recipient: name, position and institution (one line each)", "Asunto": "Subject", "Anexos, uno por línea": "Attachments, one per line", "Incluir la lista de referencias": "Include the reference list", "Incluir la declaración de uso de IA al final": "Include the AI-use statement at the end", "Antes de entregar": "Before you submit", "Copiar con formato": "Copy with formatting", "Copiado con formato": "Copied with formatting", "Descargar para Word (.doc)": "Download for Word (.doc)", "Pegue en Word o Google Docs: se conservan cursivas, sangrías y el interlineado.": "Paste into Word or Google Docs: italics, indents and line spacing are kept.", "Listo. Si Word avisa sobre el formato del archivo, ábralo igual y guárdelo como .docx.": "Done. If Word warns about the file format, open it anyway and save it as .docx.", "No se completó la descarga. Use «Copiar con formato» y pegue en Word.": "The download did not finish. Use \"Copy with formatting\" and paste into Word.", "Vista previa del documento": "Document preview", "Ir": "Go", "Aún no ha armado el plan del texto": "You have not made the text plan yet", "Sin analizar su escritura, la revisión no puede cuidar su voz": "Without analysing your writing, the revision cannot protect your voice", "Todas las partes del texto están desarrolladas": "All parts of the text are written", "Sin rasgos de IA": "No machine phrases", "Todas las correcciones decididas": "All corrections decided", "El texto académico aún no tiene citas": "The academic text has no citations yet", "Todas las referencias verificadas": "All references checked", "Falta el título": "Title missing", "Falta el destinatario": "Recipient missing", "Falta el nombre de quien escribe": "Writer's name missing", "Asunto:": "Subject:", "Atentamente,": "Sincerely,", "Anexos:": "Attachments:", "Declaración de uso de IA.": "AI-use statement.", "Título del texto": "Title of the text", "Derecho de petición (artículo 23 de la Constitución Política y Ley 1755 de 2015)": "Right of petition (article 23 of the Colombian Constitution and Law 1755 of 2015)", "Mi proceso de escritura": "My writing process", "Muestra cómo escribió su texto: qué escribió usted, qué pegó y en qué lo ayudó la IA. Sirve para declarar el uso de IA con honestidad ante un docente o una revista.": "Shows how you wrote your text: what you wrote, what you pasted and where AI helped. Use it to declare AI use honestly to a teacher or a journal.", "Borrar todo lo guardado": "Delete everything saved", "Pulse otra vez para borrar": "Press again to delete", "Cómo llegó el texto a la hoja": "How the text got onto the page", "Declaración de uso de IA": "AI-use statement", "Copiar declaración": "Copy statement", "Historial": "History", "Sin actividad todavía.": "No activity yet.", "Tinta propia es un desarrollo del servicio RIAA del CRAI de la Universidad Autónoma de Occidente. Sus textos, su perfil y su bitácora se guardan solo en este navegador.": "Tinta propia is developed by the RIAA service of the CRAI at Universidad Autónoma de Occidente. Your texts, profile and history are saved only in this browser.", "Pregunta": "Question", "Respuesta integrada con su ADN": "Answer adjusted to your style", "Respuesta llevada al texto": "Answer added to the text", "Corrección aceptada": "Correction accepted", "Corrección rechazada": "Correction rejected", "Reparación aplicada": "Fix applied", "Reparación descartada": "Fix discarded", "Arranque usado": "Starter used", "Referencia": "Reference", "Referencia creada": "Reference created", "Revisión": "Revision", "Rumbo trazado": "Plan made", "Enfoque elegido": "Path chosen", "Pregunta de la Brújula": "Compass question", "Verificación Scite": "Scite check", "Verificación web": "Web check", "Verificación de libro": "Book check", "Verificación externa": "External check", "Asesoría RIAA": "RIAA session", "Producto final": "Final document", "Descarga": "Download", "ADN": "DNA", "Copiado": "Copied", "Seleccione y copie a mano": "Select and copy by hand", "Claude no está disponible en esta vista. Abra la página dentro de claude.ai.": "Claude is not available in this view. Open the page inside claude.ai.", "Esta vista no tiene permiso para usar Claude. Ábrala en claude.ai.": "This view is not allowed to use Claude. Open it in claude.ai.", "Se alcanzó el límite de uso; espere un momento y vuelva a intentarlo.": "Usage limit reached; wait a moment and try again.", "Leyendo su escritura…": "Reading your writing…", "No se pudo cargar la lista de Retraction Watch.": "The Retraction Watch list could not be loaded.", "Aún no hay texto. Escríbalo en la pestaña «Escribir».": "No text yet. Write it in the Write tab.", "Santiago de Cali,": "Santiago de Cali,"});
+
+ENRX.push(
+[/^(\d+) palabras$/,'$1 words'],
+[/^(\d+) palabras · (.+)$/,'$1 words · $2'],
+[/^(\d+) de (\d+) palabras(.*)$/,(m,a,b,c)=>a+' of '+b+' words'+({' · falta extensión':' · too short',' · se está pasando':' · too long',' · en rango':' · on target',' · se pasa de la extensión':' · too long'}[c]||'')],
+[/^(\d+) palabras útiles en (\d+) muestras? · (\d+) tipos? de texto( · faltan tipos distintos)?$/,(m,a,b,c,d)=>a+' usable words in '+b+(b==='1'?' sample':' samples')+' · '+c+(c==='1'?' kind':' kinds')+' of text'+(d?' · add a different kind':'')],
+[/^Pregunta (\d+) · (.+)$/,(m,a,b)=>'Question '+a+' · '+trText(b)],
+[/^Nivel (\d) de 5(?: · meta (\d))?$/,(m,a,b)=>'Level '+a+' of 5'+(b?' · goal '+b:'')],
+[/^Meta: nivel (\d)$/,'Goal: level $1'],
+[/^(\d)\. (.+)$/,(m,a,b)=>a+'. '+trText(b)],
+[/^Insertar (.+)$/,'Insert $1'],
+[/^Cita en el texto: (.+)$/,'In-text citation: $1'],
+[/^(\d+) correcciones sin decidir$/,'$1 corrections still to decide'],
+[/^(\d+) referencias sin verificar$/,'$1 references not checked'],
+[/^(\d+) rasgos de IA por revisar$/,'$1 machine-sounding phrases to review'],
+[/^(\d+) párrafos? arrancan? como respuesta suelta \(«Que…»\)$/,(m,a)=>a+(a==='1'?' paragraph starts':' paragraphs start')+' as a loose answer ("Que…")'],
+[/^Partes por desarrollar: (.+)$/,(m,a)=>'Parts still to write: '+a.split(', ').map(trText).join(', ')],
+[/^Complejidad: nivel (\d) \((.+?)\) de una meta de (\d) \((.+?)\)$/,(m,a,b,c,d)=>'Depth: level '+a+' ('+trText(b)+') of a goal of '+c+' ('+trText(d)+')'],
+[/^Parecido con su estilo: (\d+) %(.*)$/,(m,a,b)=>'Closeness to your style: '+a+'%'+(b?'; it is drifting away from your voice':'')],
+[/^Citas sin referencia en la lista: (.+)$/,'Citations missing from the reference list: $1'],
+[/^(?:La cita del texto tiene|Las (\d+) citas del texto tienen) su referencia$/,(m,a)=>a?'All '+a+' in-text citations have a reference':'The in-text citation has a reference'],
+[/^Reemplace (.+) con sus datos reales en Word, ya fuera de la herramienta$/,'Replace $1 with your real details in Word, outside this tool'],
+[/^(.+?) · (mutación|norma|cohesión|claridad)$/,(m,a,b)=>trText(a)+' · '+trText(b)],
+[/^Problematiza: (.+)$/,'Digs deeper: $1'],
+[/^Tipo de texto de la muestra (\d+)$/,'Kind of text for sample $1'],
+[/^Quitar muestra (\d+)$/,'Remove sample $1'],
+[/^Leyendo (.+)…$/,'Reading $1…'],
+[/^(.+): (\d+) palabras\. Indique de qué tipo es\.$/,'$1: $2 words. Choose what kind it is.'],
+[/^(.+): (\d+) palabras\.$/,'$1: $2 words.'],
+[/^(.+) no tiene texto seleccionable \(parece escaneado\)\. Copie el texto o use otra versión\.$/,'$1 has no selectable text (it looks scanned). Copy the text or use another version.'],
+[/^No se pudo leer (.+)\. Copie y pegue el texto\.$/,'Could not read $1. Copy and paste the text.'],
+[/^Solo hay textos de un tipo \((.+?)\)\..*$/,(m,a)=>'You only have texts of one kind ('+trText(a)+'). With several kinds, the DNA separates what is yours from what each genre asks for. Add another kind of text, or press "Analyse my writing" again to continue with this profile.'],
+[/^No se obtuvo respuesta \((.+)\)\. Intente de nuevo\.$/,'No answer received ($1). Please try again.'],
+[/^Scite no respondió \((.+)\)\.(.*)$/,(m,a,b)=>'Scite did not respond ('+a+').'+(b?' '+trText(b.trim()):'')],
+[/^Verificando (\d+) de (\d+)…$/,'Checking $1 of $2…'],
+[/^El DOI impreso \((.+)\) no corresponde; se usó (.+)\.$/,'The printed DOI ($1) does not match; $2 was used.'],
+[/^Aviso editorial: (.+)$/,'Editorial notice: $1'],
+[/^(.+) — (.+)\. Esto no significa que sea falsa: revísela antes de citarla o use la verificación en catálogos\.$/,'$1 — $2. This does not mean it is fake: check it before citing it, or use the catalogue check.'],
+[/^(.+)\. Esto no significa que sea falsa: revísela antes de citarla o use la verificación en catálogos\.$/,'$1. This does not mean it is fake: check it before citing it, or use the catalogue check.'],
+[/^Trae palabras que usted no usó: (.+)\. Revise que no agregue ideas\.$/,'It brings in words you did not use: $1. Check that it adds no ideas.'],
+[/^Santiago de Cali, (.+)$/,'Santiago de Cali, $1'],
+[/^(\d+) propuestas para revisar\.$/,'$1 suggestions to review.'],
+[/^(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})$/,(m,d,mo,y)=>['January','February','March','April','May','June','July','August','September','October','November','December'][['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'].indexOf(mo)]+' '+d+', '+y]
+);
+
+const ATTR=['placeholder','aria-label','title','alt'];
+function trText(s){if(S.lang!=='en'||!s)return s;const k=s.trim();if(!k)return s;let v=EN[k];if(!v)for(const [re,f] of ENRX){if(re.test(k)){v=k.replace(re,f);break}}return v?s.replace(k,v):s}
+function trNode(root){if(!root)return;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return !p||p.closest('script,style,textarea,[data-noi18n]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+ let n;while(n=w.nextNode()){if(n.__es===undefined||n.nodeValue!==n.__tr)n.__es=n.nodeValue;const out=S.lang==='en'?trText(n.__es):n.__es;if(n.nodeValue!==out)n.nodeValue=out;n.__tr=out}
+ const list=root.nodeType===1?[root,...root.querySelectorAll('['+ATTR.join('],[')+']')]:[];
+ for(const el of list)for(const a of ATTR){if(!el.hasAttribute(a))continue;const cur=el.getAttribute(a);if(el['__es_'+a]===undefined||cur!==el['__tr_'+a])el['__es_'+a]=cur;const out=S.lang==='en'?trText(el['__es_'+a]):el['__es_'+a];if(cur!==out)el.setAttribute(a,out);el['__tr_'+a]=out}}
+const i18nMO=new MutationObserver(ms=>{if(S.lang!=='en')return;for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(x=>trNode(x.nodeType===3?x.parentNode:x));else if(m.type==='characterData')trNode(m.target.parentNode);else trNode(m.target)}i18nMO.takeRecords()});
+i18nMO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
+function setLang(l){S.lang=l==='en'?'en':'es';save();document.documentElement.lang=S.lang;$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===S.lang));
+ renderProf();renderSteps();renderQ();renderLive();renderBrj();renderRumbo();renderPlan();renderRefs();renderSugs();counts();renderAut();renderDecl();renderMeter();renderTics();if(location.hash==='#final')syncFinal();
+ trNode(document.body);i18nMO.takeRecords()}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+if(S.lang==='en')setLang('en');
 }
 </script>
 </body>

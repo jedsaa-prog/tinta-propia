@@ -15,10 +15,22 @@ Acompaña a estudiantes, docentes e investigadores mientras escriben textos acad
 |---|---|
 | 1. Mi ADN | Recibe muestras de escritura propias, pegadas o importadas desde PDF, Word o TXT, y las clasifica por tipo de texto. Calcula métricas estilométricas en el navegador y construye con IA una ficha de cinco dimensiones: léxico, sintaxis, puntuación y ortotipografía, discurso y retórica, y marcadores de identidad. Cada dimensión lleva *genes* (rasgos que se conservan) y *mutaciones* (debilidades que se reparan). Con varios tipos de texto separa los rasgos estables de los que dependen del género. También admite un perfil solo académico. |
 | 2. Escribir | Hace el triage del encargo: tipo, tema, lector, propósito, contexto, tono, extensión, punto de partida, profundidad y requisitos. Traza un rumbo con diagnóstico, pregunta problematizadora, supuestos, tres enfoques, estructura con la extensión repartida por partes, pautas de tono y alertas. Mientras se escribe, la **Brújula** ubica el texto en una escalera de complejidad (Enunciar → Explicar → Relacionar → Problematizar → Proponer), señala problemas y marca el rumbo. Un interlocutor hace preguntas en tiempo real y ofrece sugerencias en la voz del autor: arranques de oración, uso de genes y reparación de mutaciones. Las respuestas se integran como prosa con el léxico del autor y sin añadir ideas, con vista previa editable. |
-| 3. Corregir | Corrección anti-IA de intervención mínima, propuesta por propuesta y con su justificación. Revisa mutaciones del ADN, norma, cohesión y fragmentos, y claridad. Incluye un termómetro de voz (parecido con el ADN), un detector local de muletillas de IA y un detector de párrafos que quedaron como respuestas sueltas. |
-| 4. Citas APA 7 | Verifica artículos con Scite (existencia, DOI, retractaciones, revistas depredadoras) y da formato APA 7. Para libros impresos: datos de la página legal, validación del ISBN y contraste con catálogos mediante búsqueda web. Lista ordenada con sangría francesa y cita en el texto. |
-| 5. Producto final | Arma el documento según el género: portada y referencias APA para lo académico; encabezado, asunto, firma y anexos para cartas y derechos de petición. Trae una lista de verificación previa (extensión, nivel de complejidad, partes, citas huérfanas, datos personales por reemplazar) y exporta a Word o TXT, o copia con formato. |
-| 6. Registro | Bitácora de lo que la IA preguntó, propuso y verificó, y de lo que el autor decidió. Genera una declaración de uso de IA. |
+| 3. Revisar | Corrección anti-IA de intervención mínima, propuesta por propuesta y con su justificación. Revisa errores frecuentes del autor, ortografía y puntuación, conexión entre ideas y claridad. Incluye un termómetro de voz (parecido con el ADN), la facilidad de lectura (índice Fernández Huerta), un detector local de frases que suenan a máquina, un detector de párrafos sueltos, un enlace al detector de IA de SciSpace y el botón para pedir asesoría RIAA personalizada. |
+| 4. Citas APA | Crea la referencia APA 7 de **cualquier fuente** a partir de un enlace, DOI, ISBN o título: artículos, libros, capítulos, páginas web, tesis, informes, noticias, videos y normas. Verifica artículos con Scite cuando el usuario lo tiene conectado y, si no, con búsqueda web. Para libros impresos: datos de la página legal, validación del ISBN y contraste con catálogos. Cruza cada referencia con la base de **Retraction Watch** (Crossref) por DOI y por título, igual que la Brújula del CRAI. La referencia se puede corregir antes de añadirla. |
+| 5. Entregar | Arma el documento según el género: portada y referencias APA para lo académico; encabezado, asunto, firma y anexos para cartas y derechos de petición. Trae una lista de verificación previa (extensión, nivel de complejidad, partes, citas huérfanas, datos personales por reemplazar) y exporta a Word o TXT, o copia con formato. |
+| 6. Mi proceso | Mapa de autoría: cuánto del texto escribió la persona, cuánto pegó y cuánto entró con ayuda de la IA. Bitácora de lo que la IA preguntó, propuso y verificó, y de lo que el autor decidió. Genera una declaración de uso de IA con esos porcentajes. |
+
+Además, el paso 2 tiene un **calendario por etapas**: con la fecha de entrega reparte el tiempo entre entender el encargo, buscar fuentes, escribir, revisar y citar.
+
+La interfaz está en español e inglés (botón ES/EN). Las respuestas de la IA siguen el idioma elegido.
+
+## Ideas tomadas de herramientas similares
+
+- **Assignment Calculator** (University of Minnesota Libraries y otras bibliotecas universitarias): calendario por etapas a partir de la fecha de entrega.
+- **Grammarly Authorship**: mostrar cómo se escribió el texto en lugar de adivinar con un detector.
+- **ZoteroBib**: crear la referencia pegando un enlace, DOI, ISBN o título.
+- **Índice Fernández Huerta**: facilidad de lectura adaptada al español.
+- **Retraction Watch** (Crossref) y la **Brújula CRAI UAO**: revisión de retractaciones y expresiones de preocupación.
 
 ## Principios anti-IA
 
@@ -36,7 +48,7 @@ Cada propuesta de la IA pasa además por un detector local que descarta o advier
 
 ## Arquitectura actual (prototipo)
 
-- **Un solo archivo HTML** con CSS y JavaScript sin dependencias de compilación (`index.html`).
+- **Un solo archivo HTML** con CSS y JavaScript sin dependencias de compilación (`index.html`), más `img/` (ilustración y logos) y `vendor/retractados.js` (lista de Retraction Watch del 4 de diciembre de 2026, tomada de la Brújula).
 - Bibliotecas que se cargan bajo demanda desde cdnjs: `pdf.js 3.11.174` para leer PDF y `mammoth 1.6.0` para leer .docx.
 - Corre como *artifact* de claude.ai y usa sus capacidades:
   - `sample`: llamadas a Claude, con búsqueda web para verificar libros.
