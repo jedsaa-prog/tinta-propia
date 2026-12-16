@@ -24,6 +24,13 @@ Además, el paso 2 tiene un **calendario por etapas**: con la fecha de entrega r
 
 La interfaz está en español e inglés (botón ES/EN). Las respuestas de la IA siguen el idioma elegido.
 
+## Ingreso, encuesta y panel RIAA
+
+- **Ingreso** con el mismo esquema de la Brújula CRAI UAO: tipo de usuario, autorización de datos (Ley 1581 de 2012), nombre, correo y, según el caso, facultad, programa y semestre, unidad académica o dependencia (menú desplegable con las dependencias del Informe de Gestión 2025 de la UAO), programa de egreso o procedencia. La clave de acceso es provisional y se muestra en la misma pantalla, con un botón para usarla. Quien no acepta el tratamiento de datos entra sin dejar nombre ni correo.
+- **Registro de uso**: la herramienta cuenta ingresos y cuántas veces se usa cada función (perfil, preguntas, revisiones, referencias, documentos, asesorías). Nunca guarda los textos.
+- **Encuesta de satisfacción** de cinco preguntas (utilidad de 1 a 5, si el texto sigue sonando al autor, qué sirvió más, recomendación de 0 a 10 y qué mejorar). Aparece al entregar el documento y desde «Mi proceso».
+- **Panel RIAA** (`#panel`): cifras, gráficas por tipo de usuario, facultad o dependencia, programa, funciones, tipos de texto y semanas, resultados de la encuesta y exportación CSV. Solo los editores del artefacto ven los datos de todos; los demás ven los de su navegador.
+
 ## Ideas tomadas de herramientas similares
 
 - **Assignment Calculator** (University of Minnesota Libraries y otras bibliotecas universitarias): calendario por etapas a partir de la fecha de entrega.
